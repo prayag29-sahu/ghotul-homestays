@@ -15,18 +15,22 @@ import { Swiper, SwiperSlide, useSwiper } from "swiper/react";
 
 import Image from "next/image";
 
-import Img2 from "../../../public/Images/Blog/Section2/2.jpg";
-import Img3 from "../../../public/Images/Blog/Section2/3.jpeg";
-import Img4 from "../../../public/Images/Blog/Section2/4.jpeg";
-import Img5 from "../../../public/Images/Blog/Section2/5.jpg";
-import Img6 from "../../../public/Images/Blog/Section2/6.jpg";
-import Img7 from "../../../public/Images/Blog/Section2/7.jpg";
-import Img8 from "../../../public/Images/Blog/Section2/8.jpg";
+import Img1 from "../../../public/Images/Blog/Section2/1.png";
+import Img2 from "../../../public/Images/Blog/Section2/2.png";
+import Img3 from "../../../public/Images/Blog/Section2/3.png";
+import Img4 from "../../../public/Images/Blog/Section2/4.png";
+import Img5 from "../../../public/Images/Blog/Section2/5.png";
+import Img6 from "../../../public/Images/Blog/Section2/6.png";
+import Img7 from "../../../public/Images/Blog/Section2/7.png";
+import Img8 from "../../../public/Images/Blog/Section2/8.png";
+import Img9 from "../../../public/Images/Blog/Section2/9.png";
+import Img10 from "../../../public/Images/Blog/Section2/10.png";
 import Page6 from "@/components/Home/Page6";
 
 // Dummy data
 const images = [
 
+  { src: Img1, title: "Adventurous Travellers’ Moments", link: "See More" },
   { src: Img2, title: "Adventurous Travellers’ Moments", link: "See More" },
   { src: Img3, title: "Nature and Green Serenity", link: "See More" },
   { src: Img4, title: "Tribal Art Sketch Diaries", link: "See More" },
@@ -34,6 +38,8 @@ const images = [
   { src: Img6, title: "Creative Design Templates", link: "See More" },
   { src: Img7, title: "Cozy Rustic Café Vibes", link: "See More" },
   { src: Img8, title: "Community and Common Spaces", link: "See More" },
+  { src: Img9, title: "Community and Common Spaces", link: "See More" },
+  { src: Img10, title: "Community and Common Spaces", link: "See More" },
 
 ];
 
