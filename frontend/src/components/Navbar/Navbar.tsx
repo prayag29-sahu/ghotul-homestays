@@ -109,7 +109,7 @@ export default function Navbar({ user }: NavbarProps) {
                             { label: "Ghotul Tradition", href: "/Traditions" },
                             { label: "Rooms", href: "/rooms" },
                             { label: "Blogs", href: "/blogs" },
-                            { label: "Events", href: "/Eventss" },
+                            // { label: "Events", href: "/Eventss" },
                         ].map((item) => (
                             <li key={item.label}>
                                 <Link
