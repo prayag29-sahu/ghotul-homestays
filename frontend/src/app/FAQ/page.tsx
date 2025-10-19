@@ -337,7 +337,7 @@
 "use client";
 import React from "react";
 // import Link from "next/link";
-import Taj from "../../../public/Images/Home/Footer/7.png";
+import Taj from "../../../public/Images/slide/7.png";
 import Image from "next/image";
 
 const FAQ = () => {

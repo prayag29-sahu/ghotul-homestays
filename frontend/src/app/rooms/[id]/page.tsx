@@ -53,7 +53,7 @@ export default function RoomDetailPage() {
             <div
                 className="relative flex items-center justify-center h-[250px] sm:h-[350px] md:h-[450px] lg:h-[500px] bg-cover bg-center"
                 style={{
-                    backgroundImage: `url("/Images/Home/Footer/7.png")`, // public folder ke andar ka path
+                    backgroundImage: `url("/Images/slide/7.png")`, // public folder ke andar ka path
                 }}
             >
                 {/* Overlay */}
