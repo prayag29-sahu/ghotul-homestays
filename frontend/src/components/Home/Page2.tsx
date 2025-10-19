@@ -163,7 +163,7 @@ const Page2 = () => {
       <div className="w-full flex justify-center">
         <div className="relative group w-full max-w-6xl overflow-hidden  rounded-2xl border-2 border-black dark:border-black shadow-xl dark:shadow-black transition-all duration-500 ease-in-out hover:scale-105">
           <Image
-            src="/Images/Home/NavMain.jpg"
+            src="/Images/Home/Main.png"
             alt="Ghotul Hostel"
             width={1200}
             height={700}
