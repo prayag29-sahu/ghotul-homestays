@@ -3,7 +3,7 @@
 
 import React from "react";
 import Link from "next/link";
-import Taj from "../../../public/Images/Blog/Cover.jpg";
+import Taj from "../../../public/Images/Blog/Cover.png";
 
 import "swiper/css";
 import "swiper/css/pagination";

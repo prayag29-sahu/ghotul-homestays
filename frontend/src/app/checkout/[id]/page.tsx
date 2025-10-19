@@ -296,7 +296,7 @@ export default function CheckoutPage() {
             "A luxurious room with sea view, balcony, and premium amenities.",
         nights: searchParams.get("nights") || "1",
         totalPrice: searchParams.get("totalPrice") || searchParams.get("price"),
-        image: searchParams.get("image") || "/Images/3.jpg",
+        image: searchParams.get("image") || "/Images/RoomDetails/Drom6/1.png",
     };
 
     const checkIn = searchParams.get("checkIn") || "N/A";
@@ -352,7 +352,7 @@ export default function CheckoutPage() {
             <div
                 className="relative h-[350px] sm:h-[450px] md:h-[550px] lg:h-[600px] bg-cover bg-center"
                 style={{
-                    backgroundImage: `url("/Images/Home/Footer/2.png")`,
+                    backgroundImage: `url("/Images/slide/2.png")`,
                 }}
             >
                 {/* Overlay */}

@@ -10,7 +10,7 @@ import { Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 
-import Taj from "../../../public/Images/Blog/Cover.jpg";
+import Taj from "../../../public/Images/Blog/Cover.png";
 
 interface Review {
     name: string;

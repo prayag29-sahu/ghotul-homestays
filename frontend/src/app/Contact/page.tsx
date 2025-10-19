@@ -10,7 +10,7 @@ import {
 } from "@heroicons/react/24/outline";
 
 // Banner image from public folder
-const Taj = "/Images/Home/Footer/5.png";
+const Taj = "/Images/slide/5.png";
 
 const Page = () => {
   const form = useRef<HTMLFormElement>(null);
