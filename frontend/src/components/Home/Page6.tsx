@@ -6,11 +6,11 @@ import { FaPlay } from "react-icons/fa";
 
 const ReelSection: React.FC = () => {
   const reels = [
-    { src: "/Videos/reel1.mp4", link: "/blogs" },
-    { src: "/Videos/reel2.mp4", link: "/blogs" },
-    { src: "/Videos/reel3.mp4", link: "/blogs" },
-    { src: "/Videos/reel4.mp4", link: "/blogs" },
-    { src: "/Videos/reel5.mp4", link: "/blogs" },
+    { src: "/videos/reel1.mp4", link: "/blogs" },
+    { src: "/videos/reel2.mp4", link: "/blogs" },
+    { src: "/videos/reel3.mp4", link: "/blogs" },
+    { src: "/videos/reel4.mp4", link: "/blogs" },
+    { src: "/videos/reel5.mp4", link: "/blogs" },
   ];
 
   return (
