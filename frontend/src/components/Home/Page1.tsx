@@ -208,16 +208,21 @@ const Page1 = () => {
             {!searchOpen && (
                 <button
                     onClick={() => setSearchOpen(true)}
-                    className="absolute bottom-6 left-1/2 -translate-x-1/2 
-               brown-bg p-4 rounded-full 
-               shadow-lg border border-transparent 
-               border-white hover:shadow-[0_0_25px_rgba(255,255,255,0.6)] 
-               hover:opacity-95 hover:scale-110 
-               transition-all duration-300 ease-in-out"
+                    className="
+    absolute 
+    bottom-20 sm:bottom-10 md:bottom-6 lg:bottom-6 
+    left-1/2 -translate-x-1/2 
+    brown-bg p-4 rounded-full 
+    shadow-lg border border-transparent border-white 
+    hover:shadow-[0_0_25px_rgba(255,255,255,0.6)] 
+    hover:opacity-95 hover:scale-110 
+    transition-all duration-300 ease-in-out
+  "
                     aria-label="Open search"
                 >
                     <MagnifyingGlassIcon className="h-6 w-6 text-white" />
                 </button>
+
 
             )}
 
