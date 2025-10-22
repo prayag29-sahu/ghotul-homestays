@@ -56,7 +56,7 @@ export async function POST(req: Request) {
         });
 
         // Build verification link
-        const base = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotul-homestays-demo.vercel.app/";
+        const base = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.cloud/";
         const verificationLink = `${base}/verify?token=${token}`;
 
         // Send Brevo email (transactional)
