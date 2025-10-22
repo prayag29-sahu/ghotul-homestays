@@ -368,7 +368,7 @@ export default function Footer() {
           <address className="not-italic text-gray-400 text-sm mb-6 space-y-2">
             <p>
               <span className="text-white font-semibold">
-                Ghotul Backpackers Hostel & Hangout Space
+                Ghotul Backpackers Hostel
               </span>
             </p>
             <p>Ganeshguri, Zoo Road, Guwahati – 781005, Assam, India</p>
@@ -640,7 +640,7 @@ export default function Footer() {
       <div className="bg-[#202020] py-6">
         <div className="max-w-[1540px] mx-auto flex flex-col md:flex-row justify-between items-center px-6 text-sm text-gray-200">
           <p className="text-center md:text-left">
-            © 2025 Ghotul Backpackers Hostel & Hangout Space | Guwahati, Assam | Designed with ❤️ by
+            © 2025 Ghotul Backpackers Hostel  | Guwahati, Assam | Designed with ❤️ by
             Team Ghotul |
             <a
               href="https://www.termsfeed.com/live/54c7cb64-3d26-472d-975c-0d086b72e19d"
