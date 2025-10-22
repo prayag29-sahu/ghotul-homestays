@@ -22,7 +22,7 @@
 //   <tr>
 //     <td align="center">
 //       <table width="600" cellpadding="0" cellspacing="0" style="background-color: #ffffff; border-radius: 10px; overflow: hidden;">
-        
+
 //         <!-- Logo -->
 //         <tr>
 //           <td align="center" style="padding: 20px 0; background-color: #A34717;">
@@ -99,11 +99,14 @@ export async function POST(req: Request) {
     }
 
     // ✅ 1. Verification email to user
-    const verifyLink = `${process.env.NEXT_PUBLIC_BASE_URL}/verify?token=${token}`;
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.cloud";
+    const verifyLink = `${baseUrl}/verify?token=${token}`;
+
+    // const verifyLink = `${process.env.NEXT_PUBLIC_BASE_URL}/verify?token=${token}`;
     const userMessage = {
       sender: { name: "Ghotul Team", email: OWNER_EMAIL },
       to: [{ email }],
-      subject:  "🔐 Verify Your Ghotul Homestays Account",
+      subject: "🔐 Verify Your Ghotul Homestays Account",
       htmlContent: `
         <div style="font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background-color:#f7f7f7;padding:40px 0;">
     <table align="center" width="100%" cellpadding="0" cellspacing="0"
