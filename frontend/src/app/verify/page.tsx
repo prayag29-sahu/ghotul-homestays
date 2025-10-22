@@ -85,7 +85,7 @@ export default function VerifyPage() {
         }
 
         // Call backend API to verify token
-        fetch(`/api/verify?token=${token}`)
+        fetch(`/api/sendVarificationEmail?token=${token}`)
             .then((res) => res.json())
             .then((data) => {
                 if (data.success) {
