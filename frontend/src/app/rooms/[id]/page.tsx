@@ -365,8 +365,8 @@ export default function RoomDetailPage() {
                                 </button>
                             )}
                         </form> */}
-                        <form className="flex flex-col gap-3">
-                            {/* CHECK-IN */}
+                        {/* <form className="flex flex-col gap-3">
+                          
                             <div>
                                 <label className="block text-xs sm:text-sm brown-text mb-1">
                                     CHECK-IN
@@ -381,7 +381,7 @@ export default function RoomDetailPage() {
                                 />
                             </div>
 
-                            {/* CHECK-OUT */}
+                           
                             <div>
                                 <label className="block text-xs sm:text-sm brown-text mb-1">
                                     CHECK-OUT
@@ -396,7 +396,7 @@ export default function RoomDetailPage() {
                                 />
                             </div>
 
-                            {/* NUMBER OF NIGHTS */}
+                          
                             <div>
                                 <label className="block text-xs sm:text-sm brown-text mb-1">
                                     NUMBER OF NIGHTS
@@ -412,7 +412,6 @@ export default function RoomDetailPage() {
                                 />
                             </div>
 
-                            {/* BOOK BUTTON */}
                             {checkIn &&
                                 checkOut &&
                                 new Date(checkOut) > new Date(checkIn) &&
@@ -455,7 +454,101 @@ export default function RoomDetailPage() {
                                     BOOK NOW
                                 </button>
                             )}
+                        </form> */}
+                        <form className="flex flex-col gap-3">
+                            {/* CHECK-IN */}
+                            <div>
+                                <label className="block text-xs sm:text-sm brown-text mb-1">CHECK-IN</label>
+                                <input
+                                    type="date"
+                                    className="w-full p-2 sm:p-3 light-brown-bg brown-text rounded-md outline-none text-xs sm:text-sm text-white"
+                                    value={checkIn}
+                                    min={new Date().toISOString().split("T")[0]}
+                                    onChange={(e) => setCheckIn(e.target.value)}
+                                    required
+                                />
+                            </div>
+
+                            {/* CHECK-OUT */}
+                            <div>
+                                <label className="block text-xs sm:text-sm brown-text mb-1">CHECK-OUT</label>
+                                <input
+                                    type="date"
+                                    className="w-full p-2 sm:p-3 light-brown-bg brown-text rounded-md outline-none text-xs sm:text-sm text-white"
+                                    value={checkOut}
+                                    min={checkIn || new Date().toISOString().split("T")[0]}
+                                    onChange={(e) => setCheckOut(e.target.value)}
+                                    required
+                                />
+                            </div>
+
+                            {/* NUMBER OF NIGHTS */}
+                            <div>
+                                <label className="block text-xs sm:text-sm brown-text mb-1">NUMBER OF NIGHTS</label>
+                                <input
+                                    type="number"
+                                    min="1"
+                                    value={nights}
+                                    onChange={(e) => setNights(Number(e.target.value))}
+                                    placeholder="Enter number of nights"
+                                    className="w-full p-2 sm:p-3 light-brown-bg brown-text rounded-md outline-none text-xs sm:text-sm text-white"
+                                    required
+                                />
+                            </div>
+
+                            {/* ✅ VALIDATION LOGIC */}
+                            {(() => {
+                                if (!checkIn || !checkOut || nights <= 0) return false;
+
+                                const inDate = new Date(checkIn);
+                                const outDate = new Date(checkOut);
+                                const dayDiff = Math.ceil((outDate.getTime() - inDate.getTime()) / (1000 * 60 * 60 * 24));
+
+                                // Disable if checkout <= checkin OR entered nights doesn’t match actual date diff
+                                if (outDate <= inDate || nights !== dayDiff) return false;
+
+                                return true;
+                            })() ? (
+                                <Link
+                                    href={{
+                                        pathname: `/checkout/${room.id}`,
+                                        query: {
+                                            id: room.id,
+                                            title: room.title,
+                                            price: room.price,
+                                            size: room.size,
+                                            adults: room.adults,
+                                            images: room.image.replaceAll(" ", "%20"), // only encode spaces
+                                            description: room.description,
+                                            checkIn,
+                                            checkOut,
+                                            nights,
+                                            totalPrice: room.price * nights,
+                                        },
+                                    }}
+                                >
+                                    <button
+                                        aria-label="Book now"
+                                        type="button"
+                                        className="w-full py-2 sm:py-3 brown-bg hover:opacity-90 text-white text-sm sm:text-lg rounded-full flex items-center justify-center gap-2 mt-2"
+                                    >
+                                        <BookmarkIcon className="w-5 h-5 sm:w-6 sm:h-6" />
+                                        BOOK NOW
+                                    </button>
+                                </Link>
+                            ) : (
+                                <button
+                                    aria-label="Book now"
+                                    type="button"
+                                    disabled
+                                    className="w-full py-2 sm:py-3 bg-gray-700 cursor-not-allowed text-white text-sm sm:text-lg rounded-full flex items-center justify-center gap-2 mt-2"
+                                >
+                                    <BookmarkIcon className="w-5 h-5 sm:w-6 sm:h-6" />
+                                    BOOK NOW
+                                </button>
+                            )}
                         </form>
+
 
                     </div>
                 </div>

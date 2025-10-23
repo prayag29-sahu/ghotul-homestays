@@ -285,6 +285,8 @@ export default function CheckoutPage() {
     const form = useRef<HTMLFormElement>(null);
     const params = useParams();
     const searchParams = useSearchParams();
+    const image = searchParams.get("images") || "/Images/RoomDetails/Drom6/1.png";
+
 
     const room = {
         id: params.id,
@@ -296,7 +298,7 @@ export default function CheckoutPage() {
             "A luxurious room with sea view, balcony, and premium amenities.",
         nights: searchParams.get("nights") || "1",
         totalPrice: searchParams.get("totalPrice") || searchParams.get("price"),
-        image: searchParams.get("image") || "/Images/RoomDetails/Drom6/1.png",
+        // image: searchParams.get("images") || "/Images/RoomDetails/Drom6/1.png",
     };
 
     const checkIn = searchParams.get("checkIn") || "N/A";
@@ -443,7 +445,7 @@ export default function CheckoutPage() {
 
                     {/* Summary */}
                     <div className="w-full lg:w-[400px] bg-white rounded-2xl shadow-lg p-6">
-                        <img src={room.image} alt={room.title} className="rounded-xl w-full h-48 object-cover mb-4" />
+                        <img src={`/${image}`} alt={room.title} className="rounded-xl w-full h-48 object-cover mb-4" />
                         <h3 className="text-lg font-semibold text-[#3e2c19]">{room.title}</h3>
                         <p className="text-sm text-gray-500 mt-1">{room.roomDetails}</p>
                         <div className="border-t border-gray-200 my-4"></div>
