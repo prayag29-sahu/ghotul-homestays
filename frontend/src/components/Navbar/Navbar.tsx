@@ -250,7 +250,7 @@ export default function Navbar({ user }: NavbarProps) {
                     </div>
 
                     {/* Mobile Right */}
-                    <div className="flex md:hidden items-center gap-4">
+                    {/* <div className="flex md:hidden items-center gap-4">
                         <button
                             aria-label="Login"
                             onClick={() => setShowLogin(true)}
@@ -274,7 +274,76 @@ export default function Navbar({ user }: NavbarProps) {
                                 />
                             )}
                         </button>
+                    </div> */}
+                    {/* Mobile Right */}
+                    <div className="flex md:hidden items-center gap-4">
+                        {user ? (
+                            // Show avatar button on mobile like desktop
+                            <div className="relative inline-block text-left">
+                                <button
+                                    aria-label="User menu"
+                                    onClick={() => setOpen((prev) => !prev)}
+                                    className="w-10 h-10 rounded-full brown-bg text-white flex items-center justify-center font-bold hover:shadow-lg transition hover:scale-[1.05]"
+                                >
+                                    {firstLetter}
+                                </button>
+
+                                {open && (
+                                    <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg border border-gray-200 z-50">
+                                        <div className="py-1">
+                                            <p className="px-4 py-2 text-gray-800 text-sm font-semibold">
+                                                {user.displayName || user.email}
+                                            </p>
+                                            <hr />
+                                            <Link
+                                                href="/"
+                                                className="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100 text-sm"
+                                                onClick={() => setOpen(false)}
+                                            >
+                                                Home
+                                            </Link>
+                                            <button
+                                                aria-label="Logout"
+                                                onClick={() => {
+                                                    handleLogout();
+                                                    setOpen(false);
+                                                }}
+                                                className="w-full text-left px-4 py-2 text-red-600 hover:bg-gray-100 text-sm font-semibold"
+                                            >
+                                                Logout
+                                            </button>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        ) : (
+                            // Show login button if no user
+                            <button
+                                aria-label="Login"
+                                onClick={() => setShowLogin(true)}
+                                className={`font-dm hover:text-[#8B3B0F] ${scrolled ? "text-brown-700" : "text-white"
+                                    }`}
+                            >
+                                Login / Join
+                            </button>
+                        )}
+
+                        <button
+                            aria-label="open menu"
+                            onClick={() => setMenuOpen(!menuOpen)}
+                            className="text-3xl focus:outline-none"
+                        >
+                            {menuOpen ? (
+                                <XMarkIcon className="h-8 w-8 brown-text rounded-full bg-white" />
+                            ) : (
+                                <Bars3Icon
+                                    className={`h-8 w-8 ${scrolled ? "text-gray-800" : "text-white"
+                                        }`}
+                                />
+                            )}
+                        </button>
                     </div>
+
                 </nav>
             </header>
 
