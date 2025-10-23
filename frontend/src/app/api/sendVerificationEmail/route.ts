@@ -109,7 +109,7 @@
 //     }
 
 //     // ✅ 1. Verification email to user
-//     const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.cloud";
+//     const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
 //     const verifyLink = `${baseUrl}/verify?token=${token}`;
 
 //     // const verifyLink = `${process.env.NEXT_PUBLIC_BASE_URL}/verify?token=${token}`;
@@ -126,7 +126,7 @@
   //     <!-- Header -->
   //     <tr>
   //       <td align="center" style="background-color:#8B3B0F;padding:30px 0;">
-  //         <img src="https://ghotulstays.cloud/_next/image?url=%2FImages%2Fghotul-logo.png&w=128&q=75"
+  //         <img src="https://ghotulstays.com/_next/image?url=%2FImages%2Fghotul-logo.png&w=128&q=75"
   //              alt="Ghotul Homestays Logo" width="90"
   //              style="display:block;margin-bottom:10px;" />
   //         <h1 style="color:#fff;font-size:22px;margin:0;">Verify Your Email</h1>
@@ -171,7 +171,7 @@
 
   //         <div style="margin-top:10px;">
   //           <a href="https://instagram.com/ghotulstays" style="margin:0 6px;color:#8B3B0F;text-decoration:none;">Instagram</a> |
-  //           <a href="https://ghotulstays.cloud" style="margin:0 6px;color:#8B3B0F;text-decoration:none;">Website</a>
+  //           <a href="https://ghotulstays.com" style="margin:0 6px;color:#8B3B0F;text-decoration:none;">Website</a>
   //         </div>
 
   //         <p style="margin-top:10px;color:#aaa;">
@@ -243,7 +243,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: false, error: "Missing fields" }, { status: 400 });
     }
 
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.cloud";
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
     const verifyLink = `${baseUrl}/verify?token=${token}`;
 
     // ✅ Email to user
