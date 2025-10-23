@@ -173,6 +173,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
+import router from "next/dist/client/router";
 
 export default function VerifyPage() {
     const searchParams = useSearchParams();
@@ -180,30 +181,60 @@ export default function VerifyPage() {
     const [status, setStatus] = useState("Verifying your email...");
     const [verified, setVerified] = useState<boolean | null>(null);
 
-    useEffect(() => {
-        if (!token) {
-            setStatus("❌ Invalid or missing token in the URL.");
-            setVerified(false);
-            return;
-        }
+    // useEffect(() => {
+    //     if (!token) {
+    //         setStatus("❌ Invalid or missing token in the URL.");
+    //         setVerified(false);
+    //         return;
+    //     }
 
-        // ✅ Call backend API to verify token (mock validation for now)
-        fetch(`/api/verifyEmail?token=${token}`)
-            .then((res) => res.json())
-            .then((data) => {
-                if (data.success) {
-                    setStatus("✅ Email verified successfully!");
-                    setVerified(true);
-                } else {
-                    setStatus("❌ Invalid or expired verification link.");
-                    setVerified(false);
-                }
-            })
-            .catch(() => {
-                setStatus("⚠️ Verification failed due to a network error.");
+    //     // ✅ Call backend API to verify token (mock validation for now)
+    //     fetch(`/api/verifyEmail?token=${token}`)
+    //         .then((res) => res.json())
+    //         .then((data) => {
+    //             if (data.success) {
+    //                 setStatus("✅ Email verified successfully!");
+    //                 setVerified(true);
+    //             } else {
+    //                 setStatus("❌ Invalid or expired verification link.");
+    //                 setVerified(false);
+    //             }
+    //         })
+    //         .catch(() => {
+    //             setStatus("⚠️ Verification failed due to a network error.");
+    //             setVerified(false);
+    //         });
+    // }, [token]);
+
+
+    useEffect(() => {
+    if (!token) {
+        setStatus("❌ Invalid or missing token");
+        setVerified(false);
+        return;
+    }
+
+    fetch(`/api/verifyEmail?token=${token}`)
+        .then((res) => res.json())
+        .then((data) => {
+            if (data.success) {
+                setStatus("✅ Email verified! Redirecting...");
+                setVerified(true);
+
+                setTimeout(() => {
+                    // optional: auto-login or redirect to login page
+                    router.push("/login");
+                }, 3000);
+            } else {
+                setStatus("❌ " + (data.message || "Invalid/expired link"));
                 setVerified(false);
-            });
-    }, [token]);
+            }
+        })
+        .catch(() => {
+            setStatus("⚠️ Network error during verification");
+            setVerified(false);
+        });
+}, [token]);
 
     return (
         <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-[#f8f9fa] to-[#e9ecef] p-6">
