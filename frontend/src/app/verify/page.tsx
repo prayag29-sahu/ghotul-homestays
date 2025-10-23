@@ -71,109 +71,11 @@
 
 
 
-// "use client";
-
-// import { useEffect, useState } from "react";
-// import { useSearchParams } from "next/navigation";
-// import { motion } from "framer-motion";
-
-// export default function VerifyPage() {
-//     const searchParams = useSearchParams();
-//     const token = searchParams.get("token");
-//     const [status, setStatus] = useState("Verifying your email...");
-//     const [verified, setVerified] = useState<boolean | null>(null);
-
-//     useEffect(() => {
-//         if (!token) {
-//             setStatus("❌ Invalid or missing token in the URL.");
-//             setVerified(false);
-//             return;
-//         }
-
-//         // Call backend API to verify token
-//         fetch(`/api/sendVarificationEmail?token=${token}`)
-//             .then((res) => res.json())
-//             .then((data) => {
-//                 if (data.success) {
-//                     setStatus("✅ Email verified successfully!");
-//                     setVerified(true);
-//                 } else {
-//                     setStatus("❌ Invalid or expired verification link.");
-//                     setVerified(false);
-//                 }
-//             })
-//             .catch(() => {
-//                 setStatus("⚠️ Verification failed due to a network error.");
-//                 setVerified(false);
-//             });
-//     }, [token]);
-
-//     return (
-//         <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-[#f8f9fa] to-[#e9ecef] p-6">
-//             <motion.div
-//                 initial={{ opacity: 0, y: 40 }}
-//                 animate={{ opacity: 1, y: 0 }}
-//                 transition={{ duration: 0.6, ease: "easeOut" }}
-//                 className="bg-white/90 backdrop-blur-lg shadow-xl rounded-2xl p-8 max-w-md w-full text-center"
-//             >
-//                 <img
-//                     src="/Images/ghotul-logo.png"
-//                     alt="Ghotul Logo"
-//                     className="w-20 mx-auto mb-4"
-//                 />
-
-//                 <h1 className="text-2xl sm:text-3xl font-bold text-[#A34717] mb-4">
-//                     Email Verification
-//                 </h1>
-
-//                 <p
-//                     className={`text-lg sm:text-xl font-medium ${verified === null
-//                             ? "text-gray-600"
-//                             : verified
-//                                 ? "text-green-600"
-//                                 : "text-red-600"
-//                         }`}
-//                 >
-//                     {status}
-//                 </p>
-
-//                 {verified && (
-//                     <a
-//                         href="/"
-//                         className="mt-8 inline-block bg-[#A34717] hover:bg-[#8d3d12] text-white text-base font-semibold py-2 px-6 rounded-lg transition-all duration-300 shadow-md"
-//                     >
-//                         Go to Homepage
-//                     </a>
-//                 )}
-
-//                 {verified === false && (
-//                     <a
-//                         href="/"
-//                         className="mt-8 inline-block bg-gray-500 hover:bg-gray-600 text-white text-base font-semibold py-2 px-6 rounded-lg transition-all duration-300 shadow-md"
-//                     >
-//                         Return Home
-//                     </a>
-//                 )}
-//             </motion.div>
-
-//             <footer className="mt-8 text-center text-sm text-gray-500">
-//                 © {new Date().getFullYear()} Ghotul Homestays. All rights reserved.
-//             </footer>
-//         </div>
-//     );
-// }
-
-
-
-
-
-
 "use client";
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
-import router from "next/dist/client/router";
 
 export default function VerifyPage() {
     const searchParams = useSearchParams();
@@ -181,60 +83,30 @@ export default function VerifyPage() {
     const [status, setStatus] = useState("Verifying your email...");
     const [verified, setVerified] = useState<boolean | null>(null);
 
-    // useEffect(() => {
-    //     if (!token) {
-    //         setStatus("❌ Invalid or missing token in the URL.");
-    //         setVerified(false);
-    //         return;
-    //     }
-
-    //     // ✅ Call backend API to verify token (mock validation for now)
-    //     fetch(`/api/verifyEmail?token=${token}`)
-    //         .then((res) => res.json())
-    //         .then((data) => {
-    //             if (data.success) {
-    //                 setStatus("✅ Email verified successfully!");
-    //                 setVerified(true);
-    //             } else {
-    //                 setStatus("❌ Invalid or expired verification link.");
-    //                 setVerified(false);
-    //             }
-    //         })
-    //         .catch(() => {
-    //             setStatus("⚠️ Verification failed due to a network error.");
-    //             setVerified(false);
-    //         });
-    // }, [token]);
-
-
     useEffect(() => {
-    if (!token) {
-        setStatus("❌ Invalid or missing token");
-        setVerified(false);
-        return;
-    }
-
-    fetch(`/api/verifyEmail?token=${token}`)
-        .then((res) => res.json())
-        .then((data) => {
-            if (data.success) {
-                setStatus("✅ Email verified! Redirecting...");
-                setVerified(true);
-
-                setTimeout(() => {
-                    // optional: auto-login or redirect to login page
-                    router.push("/login");
-                }, 3000);
-            } else {
-                setStatus("❌ " + (data.message || "Invalid/expired link"));
-                setVerified(false);
-            }
-        })
-        .catch(() => {
-            setStatus("⚠️ Network error during verification");
+        if (!token) {
+            setStatus("❌ Invalid or missing token in the URL.");
             setVerified(false);
-        });
-}, [token]);
+            return;
+        }
+
+        // Call backend API to verify token
+        fetch(`/api/sendVarificationEmail?token=${token}`)
+            .then((res) => res.json())
+            .then((data) => {
+                if (data.success) {
+                    setStatus("✅ Email verified successfully!");
+                    setVerified(true);
+                } else {
+                    setStatus("❌ Invalid or expired verification link.");
+                    setVerified(false);
+                }
+            })
+            .catch(() => {
+                setStatus("⚠️ Verification failed due to a network error.");
+                setVerified(false);
+            });
+    }, [token]);
 
     return (
         <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-[#f8f9fa] to-[#e9ecef] p-6">
@@ -249,9 +121,11 @@ export default function VerifyPage() {
                     alt="Ghotul Logo"
                     className="w-20 mx-auto mb-4"
                 />
+
                 <h1 className="text-2xl sm:text-3xl font-bold text-[#A34717] mb-4">
                     Email Verification
                 </h1>
+
                 <p
                     className={`text-lg sm:text-xl font-medium ${verified === null
                             ? "text-gray-600"
@@ -271,6 +145,7 @@ export default function VerifyPage() {
                         Go to Homepage
                     </a>
                 )}
+
                 {verified === false && (
                     <a
                         href="/"
@@ -287,3 +162,6 @@ export default function VerifyPage() {
         </div>
     );
 }
+
+
+
