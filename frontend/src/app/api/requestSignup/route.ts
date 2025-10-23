@@ -56,7 +56,7 @@ export async function POST(req: Request) {
         });
 
         // Build verification link
-        const base = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.cloud/";
+        const base = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
         const verificationLink = `${base}/verify?token=${token}`;
 
         // Send Brevo email (transactional)
@@ -67,7 +67,7 @@ const html = `
     <table align="center" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.1);">
       <tr>
         <td align="center" style="padding: 30px 0; background-color:#8B3B0F;">
-          <img src="https://ghotulstays.cloud/_next/image?url=%2FImages%2Fghotul-logo.png&w=128&q=75" alt="Ghotul Homestays Logo" width="80" style="display:block;margin-bottom:10px;" />
+          <img src="https://ghotulstays.com/_next/image?url=%2FImages%2Fghotul-logo.png&w=128&q=75" alt="Ghotul Homestays Logo" width="80" style="display:block;margin-bottom:10px;" />
           <h1 style="color:#fff; margin:0; font-size:22px;">Welcome to Ghotul Homestays</h1>
         </td>
       </tr>

@@ -260,7 +260,7 @@ export async function POST(req: Request) {
       <!-- Header -->
       <tr>
         <td align="center" style="background-color:#8B3B0F;padding:30px 0;">
-          <img src="https://ghotulstays.cloud/_next/image?url=%2FImages%2Fghotul-logo.png&w=128&q=75"
+          <img src="https://ghotulstays.com/_next/image?url=%2FImages%2Fghotul-logo.png&w=128&q=75"
                alt="Ghotul Homestays Logo" width="90"
                style="display:block;margin-bottom:10px;" />
           <h1 style="color:#fff;font-size:22px;margin:0;">Verify Your Email</h1>
@@ -305,7 +305,7 @@ export async function POST(req: Request) {
 
           <div style="margin-top:10px;">
             <a href="https://instagram.com/ghotulstays" style="margin:0 6px;color:#8B3B0F;text-decoration:none;">Instagram</a> |
-            <a href="https://ghotulstays.cloud" style="margin:0 6px;color:#8B3B0F;text-decoration:none;">Website</a>
+            <a href="https://ghotulstays.com" style="margin:0 6px;color:#8B3B0F;text-decoration:none;">Website</a>
           </div>
 
           <p style="margin-top:10px;color:#aaa;">
@@ -332,7 +332,7 @@ export async function POST(req: Request) {
       <!-- Header with Logo -->
       <tr>
         <td align="center" style="background-color:#8B3B0F;padding:20px 0;">
-          <img src="https://ghotulstays.cloud/_next/image?url=%2FImages%2Fghotul-logo.png&w=128&q=75" 
+          <img src="https://ghotulstays.com/_next/image?url=%2FImages%2Fghotul-logo.png&w=128&q=75" 
                alt="Ghotul Homestays Logo" width="90" style="display:block;margin-bottom:10px;" />
           <h1 style="color:#fff;font-size:22px;margin:0;">New User Registered</h1>
         </td>
@@ -375,7 +375,7 @@ export async function POST(req: Request) {
           <p style="margin:6px 0;">📧 ghotulind@gmail.com | 📞 +91 9365737060</p>
           <div style="margin-top:10px;">
             <a href="https://instagram.com/ghotulstays" style="margin:0 6px;color:#8B3B0F;text-decoration:none;">Instagram</a> |
-            <a href="https://ghotulstays.cloud" style="margin:0 6px;color:#8B3B0F;text-decoration:none;">Website</a>
+            <a href="https://ghotulstays.com" style="margin:0 6px;color:#8B3B0F;text-decoration:none;">Website</a>
           </div>
           <p style="margin-top:10px;color:#aaa;">© ${new Date().getFullYear()} Ghotul Homestays. All rights reserved.</p>
         </td>

@@ -162,7 +162,7 @@ htmlContent: `
       <!-- Header -->
       <tr>
         <td align="center" style="background-color:#8B3B0F;padding:30px 0;">
-          <img src="https://ghotulstays.cloud/_next/image?url=%2FImages%2Fghotul-logo.png&w=128&q=75" alt="Ghotul Homestays Logo" width="90" style="display:block;margin-bottom:10px;" />
+          <img src="https://ghotulstays.com/_next/image?url=%2FImages%2Fghotul-logo.png&w=128&q=75" alt="Ghotul Homestays Logo" width="90" style="display:block;margin-bottom:10px;" />
           <h1 style="color:#fff;font-size:22px;margin:0;">Booking Confirmation</h1>
         </td>
       </tr>
@@ -187,7 +187,7 @@ htmlContent: `
           Should you need any assistance, our support team is just a message away.</p>
 
           <div style="text-align:center;margin:30px 0;">
-            <a href="https://ghotulstays.cloud/Contact" 
+            <a href="https://ghotulstays.com/Contact" 
               style="background-color:#8B3B0F;color:#fff;padding:14px 30px;border-radius:6px;
               text-decoration:none;font-size:16px;font-weight:bold;display:inline-block;">
               📞 Contact Support
@@ -207,7 +207,7 @@ htmlContent: `
           
           <div style="margin-top:10px;">
             <a href="https://instagram.com/ghotulstays" style="margin:0 6px;color:#8B3B0F;text-decoration:none;">Instagram</a> |
-            <a href="https://ghotulstays.cloud" style="margin:0 6px;color:#8B3B0F;text-decoration:none;">Website</a>
+            <a href="https://ghotulstays.com" style="margin:0 6px;color:#8B3B0F;text-decoration:none;">Website</a>
           </div>
           
           <p style="margin-top:10px;color:#aaa;">© ${new Date().getFullYear()} Ghotul Homestays. All rights reserved.</p>
@@ -243,7 +243,7 @@ htmlContent: `
       <!-- Header -->
       <tr>
         <td align="center" style="background-color:#8B3B0F;padding:30px 0;">
-          <img src="https://ghotulstays.cloud/_next/image?url=%2FImages%2Fghotul-logo.png&w=128&q=75" 
+          <img src="https://ghotulstays.com/_next/image?url=%2FImages%2Fghotul-logo.png&w=128&q=75" 
                alt="Ghotul Homestays Logo" width="90" 
                style="display:block;margin-bottom:10px;" />
           <h1 style="color:#fff;font-size:22px;margin:0;">New Booking Received</h1>
@@ -281,7 +281,7 @@ htmlContent: `
           </p>
 
           <div style="text-align:center;margin:30px 0;">
-            <a href="https://ghotulstays.cloud/admin/dashboard" 
+            <a href="https://ghotulstays.com/admin/dashboard" 
               style="background-color:#8B3B0F;color:#fff;padding:14px 30px;border-radius:6px;
                      text-decoration:none;font-size:16px;font-weight:bold;display:inline-block;">
               🔍 View Booking
@@ -303,7 +303,7 @@ htmlContent: `
 
           <div style="margin-top:10px;">
             <a href="https://instagram.com/ghotulstays" style="margin:0 6px;color:#8B3B0F;text-decoration:none;">Instagram</a> |
-            <a href="https://ghotulstays.cloud" style="margin:0 6px;color:#8B3B0F;text-decoration:none;">Website</a>
+            <a href="https://ghotulstays.com" style="margin:0 6px;color:#8B3B0F;text-decoration:none;">Website</a>
           </div>
 
           <p style="margin-top:10px;color:#aaa;">

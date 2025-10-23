@@ -89,7 +89,7 @@ export async function POST(req: Request) {
     ">
       <!-- Header -->
       <div style="text-align: center; padding: 25px 0; background: #fdf4ef;">
-        <img src="https://ghotulstays.cloud/_next/image?url=%2FImages%2Fghotul-logo.png&w=128&q=75" alt="Ghotul Logo" width="80" style="border-radius: 50%;" />
+        <img src="https://ghotulstays.com/_next/image?url=%2FImages%2Fghotul-logo.png&w=128&q=75" alt="Ghotul Logo" width="80" style="border-radius: 50%;" />
         <h2 style="color: #8B3B0F; margin-top: 10px;">Ghotul Homestays</h2>
         <p style="font-size: 14px; color: #555;">Connecting Culture, Comfort & Community</p>
       </div>
@@ -117,7 +117,7 @@ export async function POST(req: Request) {
       <div style="background: #fdf4ef; text-align: center; padding: 15px 0;">
         <p style="font-size: 13px; color: #777;">
           © ${new Date().getFullYear()} Ghotul Homestays. All Rights Reserved.<br/>
-          <a href="https://ghotul.com" style="color: #8B3B0F; text-decoration: none;">Visit Our Website</a>
+          <a href="https://ghotulstays.com" style="color: #8B3B0F; text-decoration: none;">Visit Our Website</a>
         </p>
       </div>
     </div>
