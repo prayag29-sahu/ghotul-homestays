@@ -1,4 +1,3 @@
-
 import { NextResponse } from "next/server";
 
 export async function GET(req: Request) {
@@ -11,11 +10,3 @@ export async function GET(req: Request) {
     const isValid = token.length > 10; // Example check
     return NextResponse.json({ success: isValid });
 }
-
-
-
-
-
-
-
-
