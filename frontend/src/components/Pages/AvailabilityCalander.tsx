@@ -1,13 +1,26 @@
-
+/* eslint-disable prefer-const */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 
 "use client";
 
 import React, { useState, useEffect } from "react";
-import roomsData from "../../../public/data/Rooms.json"; // <-- import your JSON file (adjust the path as needed)
-import availabilityDataRaw from "./Availability.json";
+import axios from "axios";
 import { IoMdArrowBack, IoMdArrowForward } from "react-icons/io";
 import { useRouter } from "next/navigation";
 import LoginPage from "@/components/Pages/Login";
+
+type Room = {
+    id: string;
+    type: string;
+    title: string;
+    image: string;
+    description: string;
+    adults: number;
+    href: string;
+    size: string;
+    price: number;
+    photos: string[];
+};
 
 type Availability = {
     [date: string]: {
@@ -16,10 +29,8 @@ type Availability = {
 };
 
 type AvailabilityCalendarProps = {
-    onBookingComplete?: () => void; // Callback to parent
+    onBookingComplete?: () => void;
 };
-
-const availabilityData = availabilityDataRaw as unknown as Availability;
 
 function getWeekDates(startDate: Date): string[] {
     const result: string[] = [];
@@ -33,39 +44,59 @@ function getWeekDates(startDate: Date): string[] {
 
 const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingComplete }) => {
     const router = useRouter();
-
+    const [roomsData, setRoomsData] = useState<Room[]>([]);
+    const [availability, setAvailability] = useState<Availability>({});
     const [startDate, setStartDate] = useState(() => {
         const now = new Date();
         now.setHours(0, 0, 0, 0);
         return now;
     });
     const [dates, setDates] = useState<string[]>([]);
-    const [availability, setAvailability] = useState<Availability>({});
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     const [showLoginPopup, setShowLoginPopup] = useState(false);
     const [showLogin, setShowLogin] = useState(false);
     const [showBookingPopup, setShowBookingPopup] = useState(false);
 
-    // ✅ Check login on mount
+    const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+
+    // login check
     useEffect(() => {
         const token = localStorage.getItem("userToken");
         if (token) setIsLoggedIn(true);
     }, []);
 
+    // week dates
     useEffect(() => {
         setDates(getWeekDates(startDate));
     }, [startDate]);
 
+    // fetch rooms + availability
     useEffect(() => {
-        const generated: Availability = {};
-        dates.forEach((date) => {
-            generated[date] = {};
-            roomsData.forEach((room) => {
-                const roomId = String(room.id);
-                generated[date][roomId] = availabilityData?.[date]?.[roomId] ?? false;
-            });
-        });
-        setAvailability(generated);
+        const fetchData = async () => {
+            try {
+                const roomsRes = await axios.get(`${API_URL}/api/rooms`);
+                const rooms = roomsRes.data;
+                setRoomsData(rooms);
+
+                if (!dates.length) return;
+                const start = dates[0];
+                const end = dates[dates.length - 1];
+                const availabilityRes = await axios.get(`${API_URL}/api/availability`, { params: { startDate: start, endDate: end } });
+                const availabilityMap: any = {};
+
+                availabilityRes.data.forEach((item: any) => {
+                    const d = String(item.date);
+                    const rid = String(item.roomId);
+                    if (!availabilityMap[d]) availabilityMap[d] = {};
+                    availabilityMap[d][rid] = item.status;
+                });
+
+                setAvailability(availabilityMap);
+            } catch (e) {
+                console.error("fetch error", e);
+            }
+        };
+        fetchData();
     }, [dates]);
 
     const goToPreviousWeek = () => {
@@ -81,15 +112,9 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
     };
 
     const getStatusColor = (status: boolean) => {
-        if (status === true) return "bg-green-500";
-        if (status === false) return "bg-red-500";
-        return "bg-yellow-400";
-    };
-
-    const countAvailableBeds = (roomData: { [key: string]: boolean }) => {
-        const totalBeds = Object.keys(roomData).length;
-        const availableBeds = Object.values(roomData).filter((v) => v === true).length;
-        return { totalBeds, availableBeds };
+        if (status === true) return "green-color";
+        if (status === false) return "red-color";
+        return "yellow-color";
     };
 
     const handleBookNow = () => {
@@ -97,15 +122,9 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
             setShowLoginPopup(true);
         } else {
             setShowBookingPopup(true);
-
-            // Close the booking popup and redirect after 2s
             setTimeout(() => {
                 setShowBookingPopup(false);
-
-                // ✅ Close parent popup if callback exists
                 if (onBookingComplete) onBookingComplete();
-
-                // ✅ Redirect to /rooms
                 router.push("/rooms");
             }, 2000);
         }
@@ -145,13 +164,16 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
             {/* Legend */}
             <div className="flex flex-wrap gap-4 mb-6 justify-center text-sm sm:text-base">
                 <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 bg-green-500 rounded"></div> Available
+                    <div className="w-4 h-4 green-color rounded"></div> Available
                 </div>
                 <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 bg-yellow-400 rounded"></div> Pending
+                    <div className="w-4 h-4 yellow-color rounded"></div> Pending
                 </div>
                 <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 bg-red-500 rounded"></div> Booked
+                    <div className="w-4 h-4 red-color rounded"></div> Booked
+                </div>
+                <div className="flex items-center gap-2">
+                    <div className="w-4 h-4 bg-blue-200 rounded"></div> Expired
                 </div>
             </div>
 
@@ -177,12 +199,16 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
                             const roomId = String(room.id);
                             const firstDate = dates[0];
                             const sampleData = availability[firstDate]?.[roomId];
+
                             const isPrivate = room.type?.toLowerCase().includes("private");
                             const isSuite = room.type?.toLowerCase().includes("suite");
                             const isDorm = room.type?.toLowerCase().includes("dorm");
 
-                            // Private Rooms
-                            if (isPrivate && typeof sampleData === "object") {
+                            const today = new Date();
+                            today.setHours(0,0,0,0);
+
+                            // 🟢 Private Rooms
+                            if (isPrivate && sampleData && typeof sampleData === "object") {
                                 return Object.keys(sampleData).map((subKey) => (
                                     <tr key={`${room.id}-${subKey}`} className="even:bg-gray-50">
                                         <td className="p-3 border text-left font-semibold">
@@ -191,14 +217,28 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
                                         </td>
                                         {dates.map((date) => {
                                             const roomData = availability[date]?.[roomId];
-                                            const subStatus = typeof roomData === "object" ? !!roomData[subKey] : false;
+                                            const currentDate = new Date(date);
+                                            const isExpired = currentDate < today;
+
+                                            if (isExpired) {
+                                                return (
+                                                    <td key={date} className="p-3 border text-center font-medium bg-blue-200 text-gray-700">
+                                                        Expired
+                                                    </td>
+                                                );
+                                            }
+
+                                            const subStatus =
+                                                roomData && typeof roomData === "object"
+                                                    ? roomData[subKey] ?? true
+                                                    : true;
                                             return <td key={date} className={`p-3 border ${getStatusColor(subStatus)}`}></td>;
                                         })}
                                     </tr>
                                 ));
                             }
 
-                            // Suites
+                            // 🟢 Suites
                             if (isSuite) {
                                 return (
                                     <tr key={room.id} className="even:bg-gray-50">
@@ -208,11 +248,25 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
                                         </td>
                                         {dates.map((date) => {
                                             const roomData = availability[date]?.[roomId];
+                                            const currentDate = new Date(date);
+                                            const isExpired = currentDate < today;
+
+                                            if (isExpired) {
+                                                return (
+                                                    <td key={date} className="p-3 border text-center font-medium bg-blue-200 text-gray-700">
+                                                        Expired
+                                                    </td>
+                                                );
+                                            }
+
                                             let isAvailable = false;
                                             if (typeof roomData === "boolean") isAvailable = roomData;
-                                            else if (typeof roomData === "object") isAvailable = Object.values(roomData).some((v) => v === true);
+                                            else if (roomData && typeof roomData === "object")
+                                                isAvailable = Object.values(roomData).some((v) => v ?? true);
+                                            else isAvailable = true;
+
                                             return (
-                                                <td key={date} className={`p-3 border text-white text-center font-medium ${getStatusColor(isAvailable)}`}>
+                                                <td key={date} className={`p-3 border text-center  font-medium ${getStatusColor(isAvailable)}`}>
                                                     {isAvailable ? "Available" : "Booked"}
                                                 </td>
                                             );
@@ -221,8 +275,8 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
                                 );
                             }
 
-                            // Dorms
-                            if (isDorm && typeof sampleData === "object") {
+                            // 🟢 Dorm Rooms
+                            if (isDorm && sampleData && typeof sampleData === "object") {
                                 return (
                                     <tr key={room.id} className="even:bg-gray-50">
                                         <td className="p-3 border text-left font-semibold">
@@ -231,23 +285,40 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
                                         </td>
                                         {dates.map((date) => {
                                             const roomData = availability[date]?.[roomId];
-                                            if (typeof roomData === "object") {
-                                                const { totalBeds, availableBeds } = countAvailableBeds(roomData);
-                                                const isFullyBooked = availableBeds === 0;
-                                                const bgClass = isFullyBooked ? "bg-red-500" : "bg-green-500";
+                                            const currentDate = new Date(date);
+                                            const isExpired = currentDate < today;
+
+                                            if (isExpired) {
                                                 return (
-                                                    <td key={date} className={`p-3 border text-white text-center font-medium ${bgClass}`}>
+                                                    <td key={date} className="p-3 border text-center font-medium bg-blue-200 text-gray-700">
+                                                        Expired
+                                                    </td>
+                                                );
+                                            }
+
+                                            if (roomData && typeof roomData === "object") {
+                                                const totalBeds = Object.keys(roomData).length;
+                                                const availableBeds = Object.values(roomData).filter((v) => v ?? true).length;
+                                                const isFullyBooked = availableBeds === 0;
+                                                const bgClass = isFullyBooked ? "red-color" : "green-color";
+                                                return (
+                                                    <td key={date} className={`p-3 border text-black text-center font-medium ${bgClass}`}>
                                                         {`${availableBeds}/${totalBeds} beds`}
                                                     </td>
                                                 );
                                             }
-                                            return <td key={date} className="p-3 border bg-yellow-400"></td>;
+
+                                            return (
+                                                <td key={date} className="p-3 border text-black text-center font-medium green-color">
+                                                    All beds available
+                                                </td>
+                                            );
                                         })}
                                     </tr>
                                 );
                             }
 
-                            // Default
+                            // 🟢 Default case
                             return (
                                 <tr key={room.id} className="even:bg-gray-50">
                                     <td className="p-3 border text-left font-semibold">
@@ -256,8 +327,33 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
                                     </td>
                                     {dates.map((date) => {
                                         const roomData = availability[date]?.[roomId];
-                                        const isAvailable = typeof roomData === "boolean" ? roomData : Object.values(roomData || {}).some((v) => v === true);
-                                        return <td key={date} className={`p-3 border ${getStatusColor(isAvailable)}`}></td>;
+                                        const currentDate = new Date(date);
+                                        const isExpired = currentDate < today;
+
+                                        if (isExpired) {
+                                            return (
+                                                <td key={date} className="p-3 border text-center font-medium bg-blue-200 text-gray-700">
+                                                    Expired
+                                                </td>
+                                            );
+                                        }
+
+                                        let isAvailable =
+                                            typeof roomData === "boolean"
+                                                ? roomData
+                                                : roomData && typeof roomData === "object"
+                                                    ? Object.values(roomData).some((v) => v ?? true)
+                                                    : true;
+
+                                        return (
+                                            <td key={date} className={`p-3 border text-center  font-medium ${getStatusColor(isAvailable)}`}>
+                                                {typeof roomData === "object"
+                                                    ? `${Object.values(roomData).filter((v) => v ?? true).length}/${Object.keys(roomData).length} beds`
+                                                    : isAvailable
+                                                        ? "Available"
+                                                        : "Booked"}
+                                            </td>
+                                        );
                                     })}
                                 </tr>
                             );
@@ -311,12 +407,7 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
                         >
                             ✕
                         </button>
-                        <LoginPage
-                            // onLoginSuccess={() => {
-                            //     setIsLoggedIn(true);
-                            //     setShowLogin(false);
-                            // }}
-                        />
+                        <LoginPage />
                     </div>
                 </div>
             )}

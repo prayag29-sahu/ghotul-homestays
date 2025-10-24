@@ -19,6 +19,17 @@ nextjs-portal {
   color:#A34717;
 }
 
+.green-color {
+  background-color: #84b945;
+}
+.red-color {
+  background-color: #dd7d7d;
+}
+.yellow-color{
+  background-color: #e0dc95;
+}
+
+
 .brown-bg{
   color: aliceblue;
   background-color: #A34717;
