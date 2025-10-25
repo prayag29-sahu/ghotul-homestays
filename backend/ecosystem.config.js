@@ -2,16 +2,17 @@ module.exports = {
   apps: [
     {
       name: "ghotul-backend",
-      script: "./routes.ts", // ya aapka main backend file
-      watch: true,          // optional: auto restart on file change
+      script: "./src/server.ts", // ya aapka main TS file
+      interpreter: "ts-node",    // 👈 ts-node use karo
+      watch: true,
       env: {
         NODE_ENV: "production",
         PORT: 5000,
         API_URL: "http://localhost:5000"
       },
-      autorestart: true,    // auto restart on crash
+      autorestart: true,
       max_restarts: 10,
-      restart_delay: 5000   // 5 sec delay before restart
+      restart_delay: 5000
     }
   ]
 };
