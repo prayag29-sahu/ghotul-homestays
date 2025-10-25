@@ -35,8 +35,8 @@ mongoose.connect(MONGO_URI)
 app.use("/api/rooms", roomRoutes);
 app.use("/api/availability", availabilityRoutes);
 
-// Default 404
-app.use("*", (req: Request, res: Response) => {
+// ✅ Fixed catch-all 404
+app.all("*", (req: Request, res: Response) => {
     res.status(404).json({ message: "Route not found" });
 });
 
