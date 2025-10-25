@@ -36,9 +36,11 @@ app.use("/api/rooms", roomRoutes);
 app.use("/api/availability", availabilityRoutes);
 
 // ✅ Fixed catch-all 404
-app.all("*", (req: Request, res: Response) => {
+// Default 404 for unknown routes
+app.all("/*", (req: Request, res: Response) => {
     res.status(404).json({ message: "Route not found" });
 });
+
 
 // Start server
 const PORT = Number(process.env.PORT) || 5000;
