@@ -77,7 +77,6 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
                 const roomsRes = await axios.get(`${API_URL}/api/rooms`);
                 const rooms = roomsRes.data;
                 setRoomsData(rooms);
-
                 if (!dates.length) return;
                 const start = dates[0];
                 const end = dates[dates.length - 1];
