@@ -37,9 +37,10 @@ app.use("/api/availability", availabilityRoutes);
 
 // ✅ Fixed catch-all 404
 // Default 404 for unknown routes
-app.all("/*", (req: Request, res: Response) => {
+app.use((req, res) => {
     res.status(404).json({ message: "Route not found" });
 });
+
 
 
 // Start server
