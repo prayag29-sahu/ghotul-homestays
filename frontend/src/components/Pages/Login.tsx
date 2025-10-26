@@ -448,6 +448,8 @@ interface LoginPageProps {
     onLoginSuccess?: () => void; // callback prop
 }
 
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+
 export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
     const { user } = useAuth();
     const router = useRouter();
@@ -557,7 +559,7 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
             });
 
             // 🔹 Step 4: Send Brevo verification email using Axios
-            const res = await axios.post("/api/sendVerificationEmail", {
+            const res = await axios.post(`${baseUrl}/api/sendVerificationEmail`, {
                 email: trimmedEmail,
                 name: trimmedUsername,
                 token,
@@ -598,25 +600,50 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
             console.log("✅ Logged in user:", { name, email });
 
             // 3️⃣ Call your verification email API (only if email exists)
+            // if (email) {
+            //     const res = await fetch("/api/sendVerificationEmail", {
+            //         method: "POST",
+            //         headers: { "Content-Type": "application/json" },
+            //         body: JSON.stringify({ email, name, token }),
+            //     });
+
+            //     const data = await res.json();
+
+            //     if (data.success) {
+            //         console.log("📧 Verification email sent:", data);
+            //         setPopupType("success");
+            //         setPopupMessage("Login successful! Verification email sent.");
+            //     } else {
+            //         console.error("Email send failed:", data.error);
+            //         setPopupType("error");
+            //         setPopupMessage("Login successful, but failed to send email.");
+            //     }
+            // }
             if (email) {
-                const res = await fetch("/api/sendVerificationEmail", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ email, name, token }),
-                });
+                try {
+                    const res = await axios.post(`${baseUrl}/api/sendVerificationEmail`, {
+                        email: email,      // user.email
+                        name: name,        // user.displayName || "Guest"
+                        token: token,
+                    });
 
-                const data = await res.json();
-
-                if (data.success) {
-                    console.log("📧 Verification email sent:", data);
-                    setPopupType("success");
-                    setPopupMessage("Login successful! Verification email sent.");
-                } else {
-                    console.error("Email send failed:", data.error);
+                    if (res.data.success) {
+                        setPopupType("success");
+                        setPopupMessage("Verification email sent! Please check your inbox.");
+                        onLoginSuccess?.();
+                    } else {
+                        setPopupType("error");
+                        setPopupMessage(res.data.error || "Failed to send verification email.");
+                    }
+                } catch (err: any) {
                     setPopupType("error");
-                    setPopupMessage("Login successful, but failed to send email.");
+                    setPopupMessage(err.message || "Email sending failed.");
                 }
+            } else {
+                setPopupType("error");
+                setPopupMessage("Email not available for verification.");
             }
+
 
             // 4️⃣ Continue your login success flow
             onLoginSuccess?.();
