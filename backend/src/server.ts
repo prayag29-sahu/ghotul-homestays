@@ -1,3 +1,4 @@
+
 // import express, { Request, Response } from "express";
 // import mongoose from "mongoose";
 // import dotenv from "dotenv";
@@ -56,8 +57,8 @@ import mongoose from "mongoose";
 import dotenv from "dotenv";
 import cors from "cors";
 
-import roomRoutes from "./routes/roomRoutes";
-import availabilityRoutes from "./routes/availabilityRoutes";
+import roomRoutes from "./routes/roomRoutes.js";
+import availabilityRoutes from "./routes/availabilityRoutes.js";
 
 dotenv.config();
 
