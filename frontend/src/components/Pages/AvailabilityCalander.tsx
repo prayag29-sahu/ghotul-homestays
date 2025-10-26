@@ -56,8 +56,8 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
     const [showLoginPopup, setShowLoginPopup] = useState(false);
     const [showLogin, setShowLogin] = useState(false);
     const [showBookingPopup, setShowBookingPopup] = useState(false);
-
     const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://69.62.81.52:5000";
+
 
     // login check
     useEffect(() => {
@@ -204,7 +204,7 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
                             const isDorm = room.type?.toLowerCase().includes("dorm");
 
                             const today = new Date();
-                            today.setHours(0,0,0,0);
+                            today.setHours(0, 0, 0, 0);
 
                             // 🟢 Private Rooms
                             if (isPrivate && sampleData && typeof sampleData === "object") {
