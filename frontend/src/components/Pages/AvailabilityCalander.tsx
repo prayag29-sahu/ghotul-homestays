@@ -57,7 +57,7 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
     const [showLogin, setShowLogin] = useState(false);
     const [showBookingPopup, setShowBookingPopup] = useState(false);
 
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+    const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://69.62.81.52:5000";
 
     // login check
     useEffect(() => {
