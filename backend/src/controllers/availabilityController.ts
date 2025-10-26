@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import Availability from "../models/Availability";
+import Availability from "../models/Availability.js";
 
 export const getAvailability = async (req: Request, res: Response) => {
     try {
