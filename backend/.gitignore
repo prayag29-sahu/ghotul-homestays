@@ -13,3 +13,5 @@ build/
 
 # Ignore logs
 *.log
+
+serviceAccountKey.json
