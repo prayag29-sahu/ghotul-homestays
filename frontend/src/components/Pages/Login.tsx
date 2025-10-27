@@ -428,10 +428,17 @@
 import { useState, useEffect, MouseEvent } from "react";
 import { useRouter } from "next/navigation";
 import { FaGoogle, FaFacebook } from "react-icons/fa";
+<<<<<<< HEAD
 import { auth, db } from "@/firebase";
 import { loginWithGoogle, loginWithEmail, handleFacebookLogin } from "@/firebaseauth";
 import { v4 as uuidv4 } from "uuid";
 import { useAuth } from "@/authContext";
+=======
+import { auth, db } from "../../../../backend/src/firebase";
+import { loginWithGoogle, loginWithEmail, handleFacebookLogin } from "../../../../backend/src/firebaseauth";
+import { v4 as uuidv4 } from "uuid";
+import { useAuth } from "../../../../backend/src/authContext";
+>>>>>>> f4c20ec822aab53487583792ba3aac7deb3abdee
 import axios from "axios";
 import {
     signInWithPopup,
