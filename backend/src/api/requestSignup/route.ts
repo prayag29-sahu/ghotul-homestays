@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // src/app/api/requestSignup/route.ts
 import { NextResponse } from "next/server";
-import admin from "@/server/firebaseAdmin";
-import { sendEmail } from "@/lib/brevo";
+import admin from "../../server/firebaseAdmin";
+import { sendEmail } from "../../lib/brevo";
 import { randomUUID } from "crypto";
 
 export async function POST(req: Request) {

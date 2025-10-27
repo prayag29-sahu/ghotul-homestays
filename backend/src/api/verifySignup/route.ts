@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // src/app/api/verifySignup/route.ts
 import { NextResponse } from "next/server";
-import admin from "@/server/firebaseAdmin";
+import admin from "../../server/firebaseAdmin";
 
 export async function POST(req: Request) {
     try {
