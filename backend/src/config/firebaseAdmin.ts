@@ -2,16 +2,12 @@ import admin from "firebase-admin";
 import path from "path";
 
 const serviceAccountPath = path.resolve(__dirname, "../../serviceAccountKey.json");
+const serviceAccount = require(serviceAccountPath);
 
 if (!admin.apps.length) {
   admin.initializeApp({
-    credential: admin.credential.cert({
-      projectId: process.env.FIREBASE_PROJECT_ID,
-      clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-      privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n"),
-    }),
+    credential: admin.credential.cert(serviceAccount),
   });
 }
 
-// ✅ Use default export (so you can import firebaseAdmin easily)
 export default admin;
