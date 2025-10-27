@@ -431,7 +431,7 @@ import { FaGoogle, FaFacebook } from "react-icons/fa";
 import { auth, db } from "../../../../backend/src/firebase";
 import { loginWithGoogle, loginWithEmail, handleFacebookLogin } from "../../../../backend/src/firebaseauth";
 import { v4 as uuidv4 } from "uuid";
-import { useAuth } from "../../../../backend/src/authContext";
+import { useAuth } from "../../authContext";
 
 import axios from "axios";
 import {

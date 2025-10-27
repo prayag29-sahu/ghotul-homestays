@@ -8,7 +8,7 @@ import React, {
     useState,
     ReactNode,
 } from "react";
-import { auth } from "./firebase";
+import { auth } from "../firebase";
 import { onAuthStateChanged, signOut, User } from "firebase/auth";
 
 // Define context type
