@@ -559,7 +559,7 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
             });
 
             // 🔹 Step 4: Send Brevo verification email using Axios
-            const res = await axios.post(`${baseUrl}/api/sendVerificationEmail`, {
+            const res = await axios.post(`${baseUrl}/sendVerificationEmail`, {
                 email: trimmedEmail,
                 name: trimmedUsername,
                 token,
