@@ -67,7 +67,7 @@
 
 
 import express from "express";
-import Availability from "../models/Availability";
+import Availability from "../models/Availability.js";
 
 const router = express.Router();
 
