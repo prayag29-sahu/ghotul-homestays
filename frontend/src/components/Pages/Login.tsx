@@ -1443,35 +1443,66 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
     };
 
     // 🔹 Google Login
-    const handleGoogleLogin = async () => {
-        setIsLoggingIn(true);
-        try {
-            const provider = new GoogleAuthProvider();
-            const result = await signInWithPopup(auth, provider);
-            const user = result.user;
-            const name = user.displayName || "Guest";
-            const email = user.email;
-            const token = uuidv4();
+    // const handleGoogleLogin = async () => {
+    //     setIsLoggingIn(true);
+    //     try {
+    //         const provider = new GoogleAuthProvider();
+    //         const result = await signInWithPopup(auth, provider);
+    //         const user = result.user;
+    //         const name = user.displayName || "Guest";
+    //         const email = user.email;
+    //         const token = uuidv4();
 
-            if (email) {
-                await axios.post(`${baseUrl}/api/sendVerificationEmail`, {
-                    email,
-                    name,
-                    token,
-                });
-            }
+    //         if (email) {
+    //             await axios.post(`${baseUrl}/api/sendVerificationEmail`, {
+    //                 email,
+    //                 name,
+    //                 token,
+    //             });
+    //         }
 
-            showPopup("Login successful!", "success");
-            onLoginSuccess?.();
-            router.push("/");
-        } catch (err: any) {
-            if (err.code === "auth/popup-closed-by-user")
-                showPopup("Popup closed. Please try again.", "error");
-            else showPopup(err.message, "error");
-        } finally {
-            setIsLoggingIn(false);
+    //         showPopup("Login successful!", "success");
+    //         onLoginSuccess?.();
+    //         router.push("/");
+    //     } catch (err: any) {
+    //         if (err.code === "auth/popup-closed-by-user")
+    //             showPopup("Popup closed. Please try again.", "error");
+    //         else showPopup(err.message, "error");
+    //     } finally {
+    //         setIsLoggingIn(false);
+    //     }
+    // };
+// Google Login
+const handleGoogleLogin = async () => {
+    setIsLoggingIn(true);
+    try {
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" }); // Always ask account
+        const result = await signInWithPopup(auth, provider);
+
+        const user = result.user;
+        const name = user.displayName || "Guest";
+        const email = user.email;
+        const token = uuidv4();
+
+        if (email) {
+            await axios.post(`${baseUrl}/api/email/sendVerificationEmail`, {
+                email,
+                name,
+                token,
+            });
         }
-    };
+
+        showPopup("Login successful!", "success");
+        onLoginSuccess?.();
+        router.push("/");
+    } catch (err: any) {
+        console.error(err);
+        showPopup(err.message, "error");
+    } finally {
+        setIsLoggingIn(false);
+    }
+};
 
     // 🔹 Facebook Login
     const handleFacebookLogin = async () => {
