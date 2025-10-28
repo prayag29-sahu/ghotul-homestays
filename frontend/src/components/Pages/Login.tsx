@@ -2729,12 +2729,6 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
 
             // Firebase user also gets email verification link (secondary)
             await sendEmailVerification(firebaseUser);
-            await setDoc(doc(db, "users", firebaseUser.uid), {
-                email: firebaseUser.email,
-                verified: false, // initially false
-                createdAt: new Date(),
-            });
-            alert("Verification email sent! Please check your inbox.");
             await auth.signOut();
 
             // Step 4: Firestore polling for verification
