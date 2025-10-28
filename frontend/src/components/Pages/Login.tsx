@@ -2728,7 +2728,7 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
             const firebaseUser = userCredential.user;
 
             // Firebase user also gets email verification link (secondary)
-            await sendEmailVerification(firebaseUser);
+             await sendEmailVerification(firebaseUser);
             await auth.signOut();
 
             // Step 4: Firestore polling for verification

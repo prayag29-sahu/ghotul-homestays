@@ -17,7 +17,6 @@ import { auth } from "../../firebase";
 import { useRouter } from "next/navigation";
 import LoginPage from "@/components/Pages/Login";
 import Popup from "../Navbar/Popup";
-import { onAuthStateChanged } from "firebase/auth";
 
 interface NavbarProps {
     user: User | null;
@@ -32,27 +31,9 @@ export default function Navbar({ user }: NavbarProps) {
     const [open, setOpen] = useState(false);
     const [popupMessage, setPopupMessage] = useState<string | null>(null);
     const [popupType, setPopupType] = useState<"success" | "error">("success");
-    const [verifiedUser, setVerifiedUser] = useState<User | null>(null);
+
     const router = useRouter();
 
-    useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
-            if (currentUser) {
-                await currentUser.reload(); // refresh latest data from Firebase
-                if (currentUser.emailVerified) {
-                    setVerifiedUser(currentUser);
-                } else {
-                    setVerifiedUser(null);
-                    setPopupMessage("Please verify your email before logging in.");
-                    setPopupType("error");
-                    await signOut(auth);
-                }
-            } else {
-                setVerifiedUser(null);
-            }
-        });
-        return () => unsubscribe();
-    }, []);
     useEffect(() => {
         const handleScroll = () => setScrolled(window.scrollY > 50);
         window.addEventListener("scroll", handleScroll);
@@ -61,9 +42,8 @@ export default function Navbar({ user }: NavbarProps) {
 
     const handleLogout = async () => {
         try {
-            await signOut(auth);
             router.push("/");
-            // await signOut(auth);
+            await signOut(auth);
             setPopupMessage("Logged out successfully");
             setPopupType("success");
         } catch (err) {
@@ -74,8 +54,8 @@ export default function Navbar({ user }: NavbarProps) {
     };
 
     const firstLetter =
-        verifiedUser?.displayName?.charAt(0).toUpperCase() ||
-        verifiedUser?.email?.charAt(0).toUpperCase() ||
+        user?.displayName?.charAt(0).toUpperCase() ||
+        user?.email?.charAt(0).toUpperCase() ||
         "";
 
     return (
@@ -210,7 +190,7 @@ export default function Navbar({ user }: NavbarProps) {
                         className={`hidden md:flex items-center gap-10 transition-all duration-300 ${scrolled ? "text-lg brown-text" : "text-lg text-white"
                             }`}
                     >
-                        {verifiedUser ? (
+                        {user ? (
                             <div className="relative inline-block text-left">
                                 {/* Circle button */}
                                 <button
@@ -226,7 +206,7 @@ export default function Navbar({ user }: NavbarProps) {
                                     <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg border border-gray-200 z-50">
                                         <div className="py-1">
                                             <p className="px-4 py-2 text-gray-800 text-sm font-semibold">
-                                                {verifiedUser.displayName || verifiedUser.email}
+                                                {user.displayName || user.email}
                                             </p>
                                             <hr />
                                             <Link
@@ -297,7 +277,7 @@ export default function Navbar({ user }: NavbarProps) {
                     </div> */}
                     {/* Mobile Right */}
                     <div className="flex md:hidden items-center gap-4">
-                        {verifiedUser ? (
+                        {user ? (
                             // Show avatar button on mobile like desktop
                             <div className="relative inline-block text-left">
                                 <button
@@ -312,7 +292,7 @@ export default function Navbar({ user }: NavbarProps) {
                                     <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg border border-gray-200 z-50">
                                         <div className="py-1">
                                             <p className="px-4 py-2 text-gray-800 text-sm font-semibold">
-                                                {verifiedUser.displayName || verifiedUser.email}
+                                                {user.displayName || user.email}
                                             </p>
                                             <hr />
                                             <Link
