@@ -280,7 +280,7 @@ export default function VerifyPage() {
     useEffect(() => {
         const params = new URLSearchParams(window.location.search);
         const token = params.get("token");
-        const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
+        // const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
 
         if (!token) {
             setMessage("Invalid verification link.");
@@ -288,7 +288,7 @@ export default function VerifyPage() {
             return;
         }
 
-        fetch(`${baseUrl}/api/email/verifyEmail?token=${token}`)
+        fetch(`https://ghotulstays.com/api/email/verifyEmail?token=${token}`)
             .then((res) => res.json())
             .then((data) => {
                 if (data.success) {
@@ -308,7 +308,7 @@ export default function VerifyPage() {
         <div className="flex flex-col items-center justify-center h-screen text-center">
             <h2 className="text-xl font-semibold mb-3">{message}</h2>
             {done && (
-                <a href="/login" className="text-blue-500 underline mt-2">
+                <a href="/https://ghotulstays.com" className="text-blue-500 underline mt-2">
                     Go to Login
                 </a>
             )}
