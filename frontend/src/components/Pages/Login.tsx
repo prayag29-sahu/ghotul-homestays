@@ -419,7 +419,6 @@
 
 
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
 
 
 // /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -2303,7 +2302,16 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
             }
 
             // Step 3: Create Firebase Auth user (in disabled login state)
+            // const userCredential = await createUserWithEmailAndPassword(auth, email, password);
             const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+            const user = userCredential.user;
+            await sendEmailVerification(user);
+            alert("Verification email sent. Please verify before login.");
+            // Immediately logout unverified user
+            await auth.signOut();
+
+            alert("Verification link sent to your email. Please verify before login.");
+
             const firebaseUser = userCredential.user;
 
             // Send Firebase’s native verification too (extra layer)

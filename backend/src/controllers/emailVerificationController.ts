@@ -18,7 +18,8 @@ export const sendVerificationEmail = async (req: Request, res: Response): Promis
         }
 
         const baseUrl = process.env.BASE_URL || "https://ghotulstays.com";
-        const verifyLink = `${baseUrl}/verify?token=${token}`;
+        // const verifyLink = `${baseUrl}/verify?token=${token}`;
+        const verifyLink = `${baseUrl}/verify?email=${encodeURIComponent(email)}&token=${token}`;
 
         // ✅ Email to user
         const userMessage = {
