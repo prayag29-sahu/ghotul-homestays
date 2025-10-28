@@ -1,9 +1,12 @@
 import admin from "firebase-admin";
 import fs from "fs";
 import path from "path";
+import dotenv from "dotenv";
+
+dotenv.config();
 
 /**
- * Function to read Firebase service account credentials safely.
+ * Safely loads Firebase service account credentials from file
  */
 function getServiceAccount() {
   const serviceAccountPath = process.env.FIREBASE_SERVICE_ACCOUNT_PATH;
@@ -27,7 +30,7 @@ function getServiceAccount() {
   return json;
 }
 
-// ✅ Initialize Firebase Admin once
+// ✅ Initialize Firebase Admin once globally
 if (!admin.apps.length) {
   const serviceAccount = getServiceAccount();
 
@@ -38,4 +41,10 @@ if (!admin.apps.length) {
   console.log("✅ Firebase Admin initialized successfully");
 }
 
+// ✅ Create Firestore & Auth instances
+const db = admin.firestore();
+const auth = admin.auth();
+
+// ✅ Export properly
+export { admin, db, auth }; // named exports only (no duplicate default)
 export default admin;

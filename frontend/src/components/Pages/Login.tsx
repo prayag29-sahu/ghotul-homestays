@@ -1345,7 +1345,7 @@ import {
     GoogleAuthProvider,
     FacebookAuthProvider,
 } from "firebase/auth";
-import { doc, setDoc } from "firebase/firestore";
+import { doc, getDoc, setDoc } from "firebase/firestore";
 import Popup from "../Navbar/Popup";
 
 interface LoginPageProps {
@@ -1353,6 +1353,29 @@ interface LoginPageProps {
 }
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+
+const showPersistentPopup = (message: string, type: string) => {
+    // simple reusable persistent popup
+    const popup = document.createElement("div");
+    popup.textContent = message;
+    popup.style.position = "fixed";
+    popup.style.bottom = "30px";
+    popup.style.left = "50%";
+    popup.style.transform = "translateX(-50%)";
+    popup.style.background = type === "info" ? "#ffa500" : "#ff4444";
+    popup.style.color = "#fff";
+    popup.style.padding = "12px 20px";
+    popup.style.borderRadius = "8px";
+    popup.style.fontSize = "15px";
+    popup.style.boxShadow = "0 3px 10px rgba(0,0,0,0.2)";
+    popup.id = "persistentPopup";
+    document.body.appendChild(popup);
+};
+
+const closePopup = () => {
+    const popup = document.getElementById("persistentPopup");
+    if (popup) popup.remove();
+};
 
 export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
     const { user } = useAuth();
@@ -1409,38 +1432,103 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
     };
 
     // 🔹 Email Signup
-    const handleEmailSignup = async () => {
-        if (!email.trim() || !username.trim() || !password.trim()) {
-            return showPopup("Please fill all fields", "error");
+    // const handleEmailSignup = async () => {
+    //     if (!email.trim() || !username.trim() || !password.trim()) {
+    //         return showPopup("Please fill all fields", "error");
+    //     }
+
+    //     setIsLoggingIn(true);
+    //     try {
+    //         const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+    //         const uid = userCredential.user.uid;
+    //         const token = crypto.randomUUID();
+
+    //         await setDoc(doc(db, "users", uid), {
+    //             email,
+    //             username,
+    //             verified: false,
+    //             verifyToken: token,
+    //         });
+
+    //         const res = await axios.post(`${baseUrl}/api/sendVerificationEmail`, {
+    //             email,
+    //             name: username,
+    //             token,
+    //         });
+
+    //         if (res.data.success) showPopup("Verification email sent!", "success");
+    //         else throw new Error(res.data.error || "Failed to send email.");
+    //     } catch (err: any) {
+    //         showPopup(err.message, "error");
+    //     } finally {
+    //         setIsLoggingIn(false);
+    //     }
+    // };
+
+const handleEmailSignup = async () => {
+    if (!email.trim() || !username.trim() || !password.trim()) {
+        return showPopup("Please fill all fields", "error");
+    }
+
+    setIsLoggingIn(true);
+    try {
+        const token = crypto.randomUUID();
+
+        // 🔹 Step 1: Save temporary user record (no Firebase Auth creation yet)
+        await setDoc(doc(db, "users", email), {
+            email,
+            username,
+            verified: false,
+            verifyToken: token,
+        });
+
+        // 🔹 Step 2: Send verification email via backend
+        const res = await axios.post(`${baseUrl}/api/email/sendVerificationEmail`, {
+            email,
+            name: username,
+            token,
+        });
+
+        if (res.data.success) {
+            // ✅ Step 3: Show persistent popup
+            showPersistentPopup(
+                "Verification link sent! Please check your email.",
+                "info"
+            );
+        } else {
+            throw new Error(res.data.error || "Failed to send email.");
         }
 
-        setIsLoggingIn(true);
-        try {
-            const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-            const uid = userCredential.user.uid;
-            const token = crypto.randomUUID();
+        // ✅ Step 4: Wait until verified
+        const interval = setInterval(async () => {
+            const docRef = await getDoc(doc(db, "users", email));
+            if (docRef.exists() && docRef.data().verified) {
+                clearInterval(interval);
+                closePopup();
+                showPopup("Email verified! You can now log in.", "success");
 
-            await setDoc(doc(db, "users", uid), {
-                email,
-                username,
-                verified: false,
-                verifyToken: token,
-            });
+                // ✅ Create Firebase Auth user only after verified
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const uid = userCredential.user.uid;
+                await setDoc(doc(db, "users", uid), {
+                    email,
+                    username,
+                    verified: true,
+                });
+            }
+        }, 5000); // check every 5 sec
 
-            const res = await axios.post(`${baseUrl}/api/sendVerificationEmail`, {
-                email,
-                name: username,
-                token,
-            });
+    } catch (err: any) {
+        console.error(err);
+        showPopup(err.message, "error");
+    } finally {
+        setIsLoggingIn(false);
+    }
+};
 
-            if (res.data.success) showPopup("Verification email sent!", "success");
-            else throw new Error(res.data.error || "Failed to send email.");
-        } catch (err: any) {
-            showPopup(err.message, "error");
-        } finally {
-            setIsLoggingIn(false);
-        }
-    };
+
+
+
 
     // 🔹 Google Login
     // const handleGoogleLogin = async () => {
