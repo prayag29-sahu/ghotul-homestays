@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 
 "use client";
 
@@ -13,17 +14,18 @@ import { IoMdClose } from "react-icons/io";
 import AvailabilityCalendar from "../Pages/AvailabilityCalander";
 import { User } from "firebase/auth";
 import { signOut } from "firebase/auth";
-import { auth } from "../../firebase";
+import { auth, db } from "../../firebase";
 import { useRouter } from "next/navigation";
 import LoginPage from "@/components/Pages/Login";
 import Popup from "../Navbar/Popup";
 import { onAuthStateChanged } from "firebase/auth";
+import { doc, getDoc } from "firebase/firestore";
 
 interface NavbarProps {
     user: User | null;
 }
 
-export default function Navbar({ user }: NavbarProps) {
+export default function Navbar({ }: NavbarProps) {
     const [scrolled, setScrolled] = useState(false);
     const [moreOpen, setMoreOpen] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
@@ -34,24 +36,33 @@ export default function Navbar({ user }: NavbarProps) {
     const [popupType, setPopupType] = useState<"success" | "error">("success");
     const [verifiedUser, setVerifiedUser] = useState<User | null>(null);
     const router = useRouter();
+    const [user, setUser] = useState<User | null>(null);
+    const [verified, setVerified] = useState(false);
 
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
             if (currentUser) {
-                await currentUser.reload(); // refresh latest data from Firebase
-                if (currentUser.emailVerified) {
-                    setVerifiedUser(currentUser);
+                // Refresh data
+                await currentUser.reload();
+                const userRef = doc(db, "users", currentUser.uid);
+                const userSnap = await getDoc(userRef);
+                const userData = userSnap.data();
+
+                if (currentUser.emailVerified && userData?.verified) {
+                    setUser(currentUser);
+                    setVerified(true);
                 } else {
-                    setVerifiedUser(null);
                     setPopupMessage("Please verify your email before logging in.");
                     setPopupType("error");
                     await signOut(auth);
                 }
             } else {
-                setVerifiedUser(null);
+                setUser(null);
+                setVerified(false);
             }
         });
-        return () => unsubscribe();
+
+        return unsubscribe;
     }, []);
     useEffect(() => {
         const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -64,6 +75,8 @@ export default function Navbar({ user }: NavbarProps) {
             await signOut(auth);
             router.push("/");
             // await signOut(auth);
+            setUser(null);
+            setVerified(false);
             setPopupMessage("Logged out successfully");
             setPopupType("success");
         } catch (err) {
@@ -210,7 +223,7 @@ export default function Navbar({ user }: NavbarProps) {
                         className={`hidden md:flex items-center gap-10 transition-all duration-300 ${scrolled ? "text-lg brown-text" : "text-lg text-white"
                             }`}
                     >
-                        {verifiedUser ? (
+                        {user && verified ? (
                             <div className="relative inline-block text-left">
                                 {/* Circle button */}
                                 <button
@@ -226,7 +239,7 @@ export default function Navbar({ user }: NavbarProps) {
                                     <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg border border-gray-200 z-50">
                                         <div className="py-1">
                                             <p className="px-4 py-2 text-gray-800 text-sm font-semibold">
-                                                {verifiedUser.displayName || verifiedUser.email}
+                                                {user.displayName || user.email}
                                             </p>
                                             <hr />
                                             <Link
@@ -297,7 +310,7 @@ export default function Navbar({ user }: NavbarProps) {
                     </div> */}
                     {/* Mobile Right */}
                     <div className="flex md:hidden items-center gap-4">
-                        {verifiedUser ? (
+                        {user && verified ? (
                             // Show avatar button on mobile like desktop
                             <div className="relative inline-block text-left">
                                 <button
@@ -312,7 +325,7 @@ export default function Navbar({ user }: NavbarProps) {
                                     <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg border border-gray-200 z-50">
                                         <div className="py-1">
                                             <p className="px-4 py-2 text-gray-800 text-sm font-semibold">
-                                                {verifiedUser.displayName || verifiedUser.email}
+                                                {user.displayName || user.email}
                                             </p>
                                             <hr />
                                             <Link
