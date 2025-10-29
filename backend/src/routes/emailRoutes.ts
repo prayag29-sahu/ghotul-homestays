@@ -6,7 +6,7 @@ const router = express.Router();
 router.post("/sendOtp", sendOtp);
 router.post("/verifyOtp", verifyOtp);
 
-router.get("/verifyEmail", verifyEmailToken);
+router.get("/sendVerificationEmail", verifyEmailToken);
 
 export default router;
 
