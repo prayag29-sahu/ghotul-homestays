@@ -916,6 +916,8 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
     const [otp, setOtp] = useState("");
     const [isVerifying, setIsVerifying] = useState(false);
     const [isSignupPending, setIsSignupPending] = useState(false); // prevents auto-redirect
+    const [tempUid, setTempUid] = useState<string | null>(null);
+
 
     useEffect(() => {
         if (popupMessage) {
@@ -955,6 +957,47 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
     };
 
     // Email signup flow — creates user, saves unverified record, sends OTP, shows OTP popup
+    // const handleEmailSignup = async () => {
+    //     if (!email.trim() || !username.trim() || !password.trim()) {
+    //         return showPopup("Please fill all fields", "error");
+    //     }
+
+    //     setIsLoggingIn(true);
+    //     setIsSignupPending(true);
+
+    //     try {
+    //         const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+    //         const uid = userCredential.user.uid;
+
+    //         // Save user as unverified
+    //         await setDoc(doc(db, "users", uid), {
+    //             email,
+    //             username,
+    //             verified: false,
+    //             createdAt: new Date().toISOString(),
+    //         });
+
+    //         // Request OTP
+    //         const otpResponse = await axios.post(`${baseUrl}/api/email/sendOtp`, {
+    //             email,
+    //             name: username,
+    //             uid,
+    //         });
+
+    //         if (otpResponse.data.success) {
+    //             showPopup("OTP sent to your email!", "success");
+    //             setShowOtpPopup(true);
+    //         } else {
+    //             throw new Error(otpResponse.data.error || "Failed to send OTP");
+    //         }
+    //     } catch (err: any) {
+    //         showPopup(err.message || "Signup failed", "error");
+    //         setIsSignupPending(false);
+    //     } finally {
+    //         setIsLoggingIn(false);
+    //     }
+    // };
+
     const handleEmailSignup = async () => {
         if (!email.trim() || !username.trim() || !password.trim()) {
             return showPopup("Please fill all fields", "error");
@@ -964,26 +1007,20 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
         setIsSignupPending(true);
 
         try {
-            const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-            const uid = userCredential.user.uid;
+            // Step 1️⃣: Create temporary UID
+            const tempUid = crypto.randomUUID(); // or import { v4 as uuidv4 } from "uuid";
 
-            // Save user as unverified
-            await setDoc(doc(db, "users", uid), {
-                email,
-                username,
-                verified: false,
-                createdAt: new Date().toISOString(),
-            });
-
-            // Request OTP
+            // Step 2️⃣: Ask backend to send OTP
             const otpResponse = await axios.post(`${baseUrl}/api/email/sendOtp`, {
                 email,
                 name: username,
-                uid,
+                uid: tempUid,
             });
 
             if (otpResponse.data.success) {
                 showPopup("OTP sent to your email!", "success");
+                // store tempUid for verify step
+                setTempUid(tempUid);
                 setShowOtpPopup(true);
             } else {
                 throw new Error(otpResponse.data.error || "Failed to send OTP");
@@ -996,31 +1033,73 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
         }
     };
 
+
     // verify OTP
+    // const handleVerifyOtp = async () => {
+    //     if (!otp.trim()) return showPopup("Enter your OTP", "error");
+    //     setIsVerifying(true);
+
+    //     try {
+    //         const uid = auth.currentUser?.uid;
+    //         const res = await axios.post(`${baseUrl}/api/email/verifyOtp`, {
+    //             email,
+    //             uid,
+    //             otp,
+    //         });
+
+    //         if (res.data.success) {
+    //             // mark user verified in firestore (so navbar renders)
+    //             if (uid) {
+    //                 try {
+    //                     await updateDoc(doc(db, "users", uid), { verified: true, verifiedAt: new Date().toISOString() });
+    //                 } catch (e) {
+    //                     // ignore partial failure; server already considered verified
+    //                     console.warn("Could not update user verified flag locally:", e);
+    //                 }
+    //             }
+
+    //             showPopup("Verified — welcome!", "success");
+    //             setShowOtpPopup(false);
+    //             setIsSignupPending(false);
+    //             onLoginSuccess?.();
+    //             router.push("/");
+    //         } else {
+    //             throw new Error(res.data.error || "Invalid OTP");
+    //         }
+    //     } catch (err: any) {
+    //         showPopup(err.message || "Verification failed", "error");
+    //     } finally {
+    //         setIsVerifying(false);
+    //     }
+    // };
     const handleVerifyOtp = async () => {
         if (!otp.trim()) return showPopup("Enter your OTP", "error");
+        if (!tempUid) return showPopup("Session expired, please retry", "error");
+
         setIsVerifying(true);
 
         try {
-            const uid = auth.currentUser?.uid;
             const res = await axios.post(`${baseUrl}/api/email/verifyOtp`, {
                 email,
-                uid,
+                uid: tempUid,
                 otp,
             });
 
             if (res.data.success) {
-                // mark user verified in firestore (so navbar renders)
-                if (uid) {
-                    try {
-                        await updateDoc(doc(db, "users", uid), { verified: true, verifiedAt: new Date().toISOString() });
-                    } catch (e) {
-                        // ignore partial failure; server already considered verified
-                        console.warn("Could not update user verified flag locally:", e);
-                    }
-                }
+                // Step ✅: OTP verified → Now create Firebase Auth user
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const uid = userCredential.user.uid;
 
-                showPopup("Verified — welcome!", "success");
+                // Save final verified user in Firestore
+                await setDoc(doc(db, "users", uid), {
+                    email,
+                    username,
+                    verified: true,
+                    verifiedAt: new Date().toISOString(),
+                    createdAt: new Date().toISOString(),
+                });
+
+                showPopup("Email verified & account created!", "success");
                 setShowOtpPopup(false);
                 setIsSignupPending(false);
                 onLoginSuccess?.();
@@ -1034,6 +1113,7 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
             setIsVerifying(false);
         }
     };
+
 
     // Google login (sends OTP to user and shows popup)
     const handleGoogleLogin = async () => {
@@ -1191,7 +1271,7 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
                             <button onClick={handleVerifyOtp} disabled={isVerifying} className="brown-bg text-white px-5 py-2 rounded-lg font-bold hover:opacity-90 transition">
                                 {isVerifying ? "Verifying..." : "Verify OTP"}
                             </button>
-                            <button onClick={() => { setShowOtpPopup(false); setIsSignupPending(false);  showPopup("Signup cancelled. OTP not verified.", "error");}} className="border border-gray-400 px-5 py-2 rounded-lg text-gray-700 hover:bg-gray-100">
+                            <button onClick={() => { setShowOtpPopup(false); setIsSignupPending(false); showPopup("Signup cancelled. OTP not verified.", "error"); }} className="border border-gray-400 px-5 py-2 rounded-lg text-gray-700 hover:bg-gray-100">
                                 Cancel
                             </button>
                         </div>
