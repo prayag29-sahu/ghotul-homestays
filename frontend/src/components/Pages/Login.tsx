@@ -1191,7 +1191,7 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
                             <button onClick={handleVerifyOtp} disabled={isVerifying} className="brown-bg text-white px-5 py-2 rounded-lg font-bold hover:opacity-90 transition">
                                 {isVerifying ? "Verifying..." : "Verify OTP"}
                             </button>
-                            <button onClick={() => { setShowOtpPopup(false); setIsSignupPending(false); }} className="border border-gray-400 px-5 py-2 rounded-lg text-gray-700 hover:bg-gray-100">
+                            <button onClick={() => { setShowOtpPopup(false); setIsSignupPending(false);  showPopup("Signup cancelled. OTP not verified.", "error");}} className="border border-gray-400 px-5 py-2 rounded-lg text-gray-700 hover:bg-gray-100">
                                 Cancel
                             </button>
                         </div>

@@ -144,46 +144,48 @@ const OWNER_EMAIL = process.env.OWNER_EMAIL || "ghotulind@gmail.com";
 const BASE_URL = process.env.BASE_URL || "https://ghotulstays.com";
 
 if (!BREVO_API_KEY) {
-    console.warn("⚠️ BREVO_API_KEY not set in .env");
+  console.warn("⚠️ BREVO_API_KEY not set in .env");
 }
 
 // 🔹 Helper: Generate a 6-digit OTP
 const generateOtp = (): string =>
-    Math.floor(100000 + Math.random() * 900000).toString();
+  Math.floor(100000 + Math.random() * 900000).toString();
 
 // 🔹 Send OTP to User & Notify Admin
 export const sendOtp = async (req: Request, res: Response): Promise<void> => {
-    try {
-        const { email, name, uid } = req.body;
+  try {
+    const { email, name, uid } = req.body;
+    console.log("verifyOtp received:", req.body);
 
-        if (!email || !name || !uid) {
-            res.status(400).json({ success: false, error: "Missing fields (email, name, uid required)" });
-            return;
-        }
 
-        const otp = generateOtp();
-        const otpExpires = new Date(Date.now() + 5 * 60 * 1000).toISOString(); // expires in 5 min
+    if (!email || !name || !uid) {
+      res.status(400).json({ success: false, error: "Missing fields (email, name, uid required)" });
+      return;
+    }
 
-        // Save user data with OTP in Firestore
-        await db.collection("pendingUsers").doc(uid).set(
-            {
-                email,
-                username: name,
-                uid,
-                otp,
-                otpExpires,
-                verified: false,
-                createdAt: new Date().toISOString(),
-            },
-            { merge: true }
-        );
+    const otp = generateOtp();
+    const otpExpires = new Date(Date.now() + 5 * 60 * 1000).toISOString(); // expires in 5 min
 
-        // 🔹 Message to user
-        const userMessage = {
-            sender: { name: "Ghotul Team", email: OWNER_EMAIL },
-            to: [{ email }],
-            subject: "🔐 Your Ghotul Verification Code",
-            htmlContent: `
+    // Save user data with OTP in Firestore
+    await db.collection("pendingUsers").doc(uid).set(
+      {
+        email,
+        username: name,
+        uid,
+        otp,
+        otpExpires,
+        verified: false,
+        createdAt: new Date().toISOString(),
+      },
+      { merge: true }
+    );
+
+    // 🔹 Message to user
+    const userMessage = {
+      sender: { name: "Ghotul Team", email: OWNER_EMAIL },
+      to: [{ email }],
+      subject: "🔐 Your Ghotul Verification Code",
+      htmlContent: `
         <div style="font-family:Arial,Helvetica,sans-serif;background:#f7f7f7;padding:20px 0;">
           <table align="center" width="100%" style="max-width:600px;background:#fff;border-radius:8px;overflow:hidden;">
             <tr>
@@ -212,14 +214,14 @@ export const sendOtp = async (req: Request, res: Response): Promise<void> => {
           </table>
         </div>
       `,
-        };
+    };
 
-        // 🔹 Message to Admin
-        const adminMessage = {
-            sender: { name: "Ghotul Registration Bot", email: OWNER_EMAIL },
-            to: [{ email: OWNER_EMAIL }],
-            subject: "🆕 New User Requested Verification OTP",
-            htmlContent: `
+    // 🔹 Message to Admin
+    const adminMessage = {
+      sender: { name: "Ghotul Registration Bot", email: OWNER_EMAIL },
+      to: [{ email: OWNER_EMAIL }],
+      subject: "🆕 New User Requested Verification OTP",
+      htmlContent: `
         <div style="font-family:Arial,sans-serif;background-color:#f7f7f7;padding:40px 0;">
           <table align="center" width="100%" cellpadding="0" cellspacing="0" 
             style="max-width:650px;background:#ffffff;border-radius:12px;overflow:hidden;
@@ -247,98 +249,99 @@ export const sendOtp = async (req: Request, res: Response): Promise<void> => {
           </table>
         </div>
       `,
-        };
+    };
 
-        // 🔹 Send both emails concurrently
-        await Promise.all([
-            axios.post("https://api.brevo.com/v3/smtp/email", userMessage, {
-                headers: {
-                    "api-key": BREVO_API_KEY,
-                    "Content-Type": "application/json",
-                },
-            }),
-            axios.post("https://api.brevo.com/v3/smtp/email", adminMessage, {
-                headers: {
-                    "api-key": BREVO_API_KEY,
-                    "Content-Type": "application/json",
-                },
-            }),
-        ]);
+    // 🔹 Send both emails concurrently
+    await Promise.all([
+      axios.post("https://api.brevo.com/v3/smtp/email", userMessage, {
+        headers: {
+          "api-key": BREVO_API_KEY,
+          "Content-Type": "application/json",
+        },
+      }),
+      axios.post("https://api.brevo.com/v3/smtp/email", adminMessage, {
+        headers: {
+          "api-key": BREVO_API_KEY,
+          "Content-Type": "application/json",
+        },
+      }),
+    ]);
 
-        res.status(200).json({ success: true, message: "OTP sent successfully (user + admin notified)" });
-    } catch (err: any) {
-        console.error("❌ sendOtp error:", err?.response?.data || err.message || err);
-        res.status(500).json({ success: false, error: "Failed to send OTP" });
-    }
+    res.status(200).json({ success: true, message: "OTP sent successfully (user + admin notified)" });
+  } catch (err: any) {
+    console.error("❌ sendOtp error:", err?.response?.data || err.message || err);
+    res.status(500).json({ success: false, error: "Failed to send OTP" });
+  }
 };
 
 // 🔹 Verify OTP
 export const verifyOtp = async (req: Request, res: Response): Promise<void> => {
-    try {
-        const { email, uid, otp } = req.body;
+  try {
+    const { email, uid, otp } = req.body;
 
-        if (!email || !uid || !otp) {
-            res.status(400).json({ success: false, error: "Missing fields" });
-            return;
-        }
-
-        const docRef = db.collection("pendingUsers").doc(uid);
-        const snapshot = await docRef.get();
-
-        if (!snapshot.exists) {
-            res.status(400).json({ success: false, error: "Pending user not found" });
-            return;
-        }
-
-        const data = snapshot.data();
-        if (!data) {
-            res.status(400).json({ success: false, error: "User data missing" });
-            return;
-        }
-
-        if (data.verified === true) {
-            res.status(200).json({ success: true, message: "Already verified" });
-            return;
-        }
-
-        const now = new Date();
-        const expiresAt = data.otpExpires ? new Date(data.otpExpires) : null;
-
-        if (!expiresAt || now > expiresAt) {
-            res.status(400).json({ success: false, error: "OTP expired" });
-            return;
-        }
-
-        if (data.otp !== otp) {
-            res.status(400).json({ success: false, error: "Invalid OTP" });
-            return;
-        }
-
-        // ✅ Mark as verified
-        await docRef.update({
-            verified: true,
-            verifiedAt: new Date().toISOString(),
-            otp: null,
-            otpExpires: null,
-        });
-
-        // ✅ Move user to final 'users' collection
-        await db.collection("users").doc(uid).set(
-            {
-                uid,
-                email: data.email,
-                username: data.username,
-                verified: true,
-                createdAt: new Date().toISOString(),
-            },
-            { merge: true }
-        );
-
-        res.status(200).json({ success: true, message: "OTP verified successfully" });
-    } catch (err: any) {
-        console.error("❌ verifyOtp error:", err?.response?.data || err.message || err);
-        res.status(500).json({ success: false, error: "Internal Server Error" });
+    if (!email || !uid || !otp) {
+      res.status(400).json({ success: false, error: "Missing fields" });
+      return;
     }
+    console.log("verifyOtp received:", req.body);
+
+    const docRef = db.collection("pendingUsers").doc(uid);
+    const snapshot = await docRef.get();
+
+    if (!snapshot.exists) {
+      res.status(400).json({ success: false, error: "Pending user not found" });
+      return;
+    }
+
+    const data = snapshot.data();
+    if (!data) {
+      res.status(400).json({ success: false, error: "User data missing" });
+      return;
+    }
+
+    if (data.verified === true) {
+      res.status(200).json({ success: true, message: "Already verified" });
+      return;
+    }
+
+    const now = new Date();
+    const expiresAt = data.otpExpires ? new Date(data.otpExpires) : null;
+
+    if (!expiresAt || now > expiresAt) {
+      res.status(400).json({ success: false, error: "OTP expired" });
+      return;
+    }
+
+    if (data.otp !== otp) {
+      res.status(400).json({ success: false, error: "Invalid OTP" });
+      return;
+    }
+
+    // ✅ Mark as verified
+    await docRef.update({
+      verified: true,
+      verifiedAt: new Date().toISOString(),
+      otp: null,
+      otpExpires: null,
+    });
+
+    // ✅ Move user to final 'users' collection
+    await db.collection("users").doc(uid).set(
+      {
+        uid,
+        email: data.email,
+        username: data.username,
+        verified: true,
+        createdAt: new Date().toISOString(),
+      },
+      { merge: true }
+    );
+
+    res.status(200).json({ success: true, message: "OTP verified successfully" });
+  } catch (err: any) {
+    console.error("❌ verifyOtp error:", err?.response?.data || err.message || err);
+    res.status(500).json({ success: false, error: "Internal Server Error" });
+  }
 };
 
 
@@ -393,7 +396,7 @@ export const verifyOtp = async (req: Request, res: Response): Promise<void> => {
 //                             <td style="padding:30px;color:#333;">
 //                                 <p style="font-size:16px;margin-bottom:12px;">Hi <strong>${name}</strong>,</p>
 //                                 <p style="font-size:15px;line-height:1.6;">
-//                                     Welcome to <strong>Ghotul Homestays</strong>! 🌿  
+//                                     Welcome to <strong>Ghotul Homestays</strong>! 🌿
 //                                     Please verify your email address to activate your account.
 //                                 </p>
 //                                 <div style="text-align:center;margin:30px 0;">
@@ -425,12 +428,12 @@ export const verifyOtp = async (req: Request, res: Response): Promise<void> => {
 //       subject: "New User Registered",
 //       htmlContent: `
 //                 <div style="font-family:Arial,sans-serif;background-color:#f7f7f7;padding:40px 0;">
-//                     <table align="center" width="100%" cellpadding="0" cellspacing="0" 
+//                     <table align="center" width="100%" cellpadding="0" cellspacing="0"
 //                         style="max-width:650px;background:#ffffff;border-radius:12px;overflow:hidden;
 //                             box-shadow:0 4px 20px rgba(0,0,0,0.1);">
 //                         <tr>
 //                             <td align="center" style="background-color:#8B3B0F;padding:20px 0;">
-//                                 <img src="https://ghotulstays.com/_next/image?url=%2FImages%2Fghotul-logo.png&w=128&q=75" 
+//                                 <img src="https://ghotulstays.com/_next/image?url=%2FImages%2Fghotul-logo.png&w=128&q=75"
 //                                     alt="Ghotul Homestays Logo" width="90" style="display:block;margin-bottom:10px;" />
 //                                 <h1 style="color:#fff;font-size:22px;margin:0;">New User Registered</h1>
 //                             </td>
