@@ -15,7 +15,7 @@ import { User } from "firebase/auth";
 import { signOut } from "firebase/auth";
 import { auth } from "../../firebase";
 import { useRouter } from "next/navigation";
-import LoginPage from "@/components/Pages/Login";
+import LoginPage from "../Pages/Login";
 import Popup from "../Navbar/Popup";
 
 interface NavbarProps {
