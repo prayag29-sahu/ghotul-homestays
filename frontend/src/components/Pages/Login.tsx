@@ -422,6 +422,8 @@ import {
 import { doc, setDoc } from "firebase/firestore";
 import Popup from "../Navbar/Popup";
 import { v4 as uuidv4 } from "uuid";
+import { motion, AnimatePresence } from "framer-motion";
+
 
 interface LoginPageProps {
     onLoginSuccess?: () => void;
@@ -583,7 +585,7 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
             }
         } catch (err: any) {
             console.error("Verification Error:", err);
-            setOtpError("Something went wrong. Please try again.");
+            setOtpError("❌ Invalid OTP enter. Please try again.");
             showPopup(err?.response?.data?.error || err?.message || "Verification failed", "error");
         } finally {
             setIsVerifying(false);
@@ -690,8 +692,8 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
     // ---------- JSX ----------
     return (
         <div className="flex items-center justify-center min-h-[70vh] bg-white px-4">
-            <div className="relative w-full max-w-md bg-white rounded-2xl shadow-lg">
-                {/* Tabs */}
+            {/* <div className="relative w-full max-w-md bg-white rounded-2xl shadow-lg">
+               
                 <div className="flex w-full">
                     <button onClick={() => setIsLogin(true)} className={`w-1/2 py-4 font-bold text-lg transition ${isLogin ? "brown-bg text-white" : "bg-white text-gray-800"}`}>Log in</button>
                     <button onClick={() => setIsLogin(false)} className={`w-1/2 py-4 font-bold text-lg transition ${!isLogin ? "brown-bg text-white" : "bg-white text-gray-800"}`}>Sign up</button>
@@ -699,7 +701,7 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
 
                 {popupMessage && <Popup message={popupMessage} type={popupType} onClose={() => setPopupMessage(null)} />}
 
-                {/* Form */}
+            
                 <div className="px-6 py-4 space-y-4">
                     {!isLogin && <input type="text" placeholder="Username" value={username} onChange={(e) => setUsername(e.target.value)} className="w-full border rounded-lg p-3 outline-none focus:ring-2 focus:ring-brown-500" />}
 
@@ -743,11 +745,202 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
                         <button onClick={handleFacebookLogin} className="flex items-center gap-2 border rounded-lg px-4 py-2 hover:bg-gray-100 transition"><FaFacebook className="text-blue-600" /> Facebook</button>
                     </div>
                 </div>
-            </div>
+            </div> */}
+
+            <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ type: "spring", stiffness: 120, damping: 15 }}
+                className="relative w-full max-w-md bg-white/90 backdrop-blur-md rounded-2xl shadow-2xl border border-gray-200 overflow-hidden transition-all duration-300 hover:shadow-brown-200"
+            >
+                {/* Tabs */}
+                <motion.div
+                    layout
+                    transition={{ type: "spring", duration: 0.5 }}
+                    className="flex w-full bg-gray-100"
+                >
+                    <motion.button
+                        whileTap={{ scale: 0.95 }}
+                        onClick={() => setIsLogin(true)}
+                        className={`w-1/2 py-4 font-semibold text-base sm:text-lg transition-all duration-300 ${isLogin
+                                ? "bg-gradient-to-r from-brown-700 to-brown-500 text-white"
+                                : "bg-white text-gray-700 hover:bg-gray-50"
+                            }`}
+                    >
+                        Log In
+                    </motion.button>
+                    <motion.button
+                        whileTap={{ scale: 0.95 }}
+                        onClick={() => setIsLogin(false)}
+                        className={`w-1/2 py-4 font-semibold text-base sm:text-lg transition-all duration-300 ${!isLogin
+                                ? "bg-gradient-to-r from-brown-700 to-brown-500 text-white"
+                                : "bg-white text-gray-700 hover:bg-gray-50"
+                            }`}
+                    >
+                        Sign Up
+                    </motion.button>
+                </motion.div>
+
+                {/* Popup Animation */}
+                <AnimatePresence>
+                    {popupMessage && (
+                        <motion.div
+                            initial={{ opacity: 0, y: -10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -10 }}
+                            transition={{ duration: 0.3 }}
+                        >
+                            <Popup
+                                message={popupMessage}
+                                type={popupType}
+                                onClose={() => setPopupMessage(null)}
+                            />
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+
+                {/* Form Animation */}
+                <AnimatePresence mode="wait">
+                    <motion.div
+                        key={isLogin ? "login" : "signup"}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -20 }}
+                        transition={{ duration: 0.4 }}
+                        className="px-6 py-8 space-y-5 sm:space-y-6"
+                    >
+                        {!isLogin && (
+                            <motion.input
+                                whileFocus={{ scale: 1.02 }}
+                                type="text"
+                                placeholder="Full Name"
+                                value={username}
+                                onChange={(e) => setUsername(e.target.value)}
+                                className="w-full border border-gray-300 rounded-xl p-3 sm:p-4 outline-none focus:ring-2 focus:ring-brown-500 focus:border-brown-500 text-gray-800 text-sm sm:text-base placeholder-gray-400"
+                            />
+                        )}
+
+                        <motion.input
+                            whileFocus={{ scale: 1.02 }}
+                            type="email"
+                            placeholder="Email address"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            className="w-full border border-gray-300 rounded-xl p-3 sm:p-4 outline-none focus:ring-2 focus:ring-brown-500 focus:border-brown-500 text-gray-800 text-sm sm:text-base placeholder-gray-400"
+                        />
+
+                        <motion.div className="relative" whileHover={{ scale: 1.01 }}>
+                            <input
+                                type={showPassword ? "text" : "password"}
+                                placeholder="Password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                className="w-full border border-gray-300 rounded-xl p-3 sm:p-4 outline-none focus:ring-2 focus:ring-brown-500 focus:border-brown-500 text-gray-800 text-sm sm:text-base placeholder-gray-400 pr-12"
+                            />
+                            <button
+                                onClick={() => setShowPassword(!showPassword)}
+                                type="button"
+                                className="absolute right-4 top-3.5 sm:top-4 text-gray-500 hover:text-brown-600 transition"
+                            >
+                                {showPassword ? <FaEyeSlash size={18} /> : <FaEye size={18} />}
+                            </button>
+                        </motion.div>
+
+                        {!isLogin && (
+                            <motion.p
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                className="text-xs sm:text-sm text-gray-500"
+                            >
+                                Password strength:{" "}
+                                <span
+                                    className={
+                                        getPasswordStrength(password) === "Weak"
+                                            ? "text-red-500"
+                                            : getPasswordStrength(password) === "Medium"
+                                                ? "text-yellow-500"
+                                                : "text-green-600"
+                                    }
+                                >
+                                    {getPasswordStrength(password)}
+                                </span>
+                            </motion.p>
+                        )}
+
+                        {isLogin && (
+                            <motion.div
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                transition={{ delay: 0.1 }}
+                                className="flex justify-between items-center text-xs sm:text-sm"
+                            >
+                                <label className="flex items-center gap-2 cursor-pointer">
+                                    <input
+                                        type="checkbox"
+                                        checked={rememberMe}
+                                        onChange={(e) => setRememberMe(e.target.checked)}
+                                        className="accent-brown-600"
+                                    />
+                                    <span className="text-gray-700">Remember me</span>
+                                </label>
+                                <button
+                                    onClick={handleForgotPassword}
+                                    className="text-brown-600 hover:underline font-medium"
+                                >
+                                    Forgot Password?
+                                </button>
+                            </motion.div>
+                        )}
+
+                        <motion.button
+                            whileTap={{ scale: 0.95 }}
+                            whileHover={{ scale: 1.03 }}
+                            onClick={isLogin ? handleEmailLogin : handleEmailSignup}
+                            disabled={isLoggingIn}
+                            className="w-full bg-gradient-to-r from-brown-700 to-brown-500 text-white py-3 sm:py-3.5 rounded-xl font-semibold text-sm sm:text-base hover:opacity-90 transition-all disabled:opacity-60"
+                        >
+                            {isLoggingIn ? "Processing..." : isLogin ? "Log In" : "Create Account"}
+                        </motion.button>
+
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            className="flex items-center gap-3"
+                        >
+                            <hr className="flex-1 border-gray-300" />
+                            <span className="text-gray-500 text-xs sm:text-sm">or</span>
+                            <hr className="flex-1 border-gray-300" />
+                        </motion.div>
+
+                        <motion.div
+                            className="flex justify-center gap-3 sm:gap-4 flex-wrap"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: 0.2 }}
+                        >
+                            <motion.button
+                                whileHover={{ scale: 1.05 }}
+                                onClick={handleGoogleLogin}
+                                className="flex items-center gap-2 border border-gray-300 rounded-xl px-4 sm:px-5 py-2 sm:py-2.5 hover:bg-gray-50 transition text-sm sm:text-base"
+                            >
+                                <FaGoogle className="text-red-500" /> Google
+                            </motion.button>
+                            <motion.button
+                                whileHover={{ scale: 1.05 }}
+                                onClick={handleFacebookLogin}
+                                className="flex items-center gap-2 border border-gray-300 rounded-xl px-4 sm:px-5 py-2 sm:py-2.5 hover:bg-gray-50 transition text-sm sm:text-base"
+                            >
+                                <FaFacebook className="text-blue-600" /> Facebook
+                            </motion.button>
+                        </motion.div>
+                    </motion.div>
+                </AnimatePresence>
+            </motion.div>
+
 
             {/* ✅ OTP popup with real-world invalid otp paragraph */}
             {showOtpPopup && (
-                <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                <div className="fixed inset-0 light-brown-bg bg-opacity-50 flex items-center justify-center z-50">
                     <div className="bg-white rounded-xl shadow-lg p-6 w-[90%] max-w-sm text-center">
                         <h2 className="text-xl font-bold mb-4 text-gray-800">Verify Your Email</h2>
                         <p className="text-gray-600 mb-3">Enter the 6-digit OTP sent to your email.</p>
