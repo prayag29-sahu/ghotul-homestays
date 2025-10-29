@@ -1072,9 +1072,50 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
     //         setIsVerifying(false);
     //     }
     // };
+    // const handleVerifyOtp = async () => {
+    //     if (!otp.trim()) return showPopup("Enter your OTP", "error");
+    //     if (!tempUid) return showPopup("Session expired, please retry", "error");
+
+    //     setIsVerifying(true);
+
+    //     try {
+    //         const res = await axios.post(`${baseUrl}/api/email/verifyOtp`, {
+    //             email,
+    //             uid: tempUid,
+    //             otp,
+    //         });
+
+    //         if (res.data.success) {
+    //             // Step ✅: OTP verified → Now create Firebase Auth user
+    //             const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+    //             const uid = userCredential.user.uid;
+
+    //             // Save final verified user in Firestore
+    //             await setDoc(doc(db, "users", uid), {
+    //                 email,
+    //                 username,
+    //                 verified: true,
+    //                 verifiedAt: new Date().toISOString(),
+    //                 createdAt: new Date().toISOString(),
+    //             });
+
+    //             showPopup("Email verified & account created!", "success");
+    //             setShowOtpPopup(false);
+    //             setIsSignupPending(false);
+    //             onLoginSuccess?.();
+    //             router.push("/");
+    //         } else {
+    //             throw new Error(res.data.error || "Invalid OTP");
+    //         }
+    //     } catch (err: any) {
+    //         showPopup(err.message || "Verification failed", "error");
+    //     } finally {
+    //         setIsVerifying(false);
+    //     }
+    // };
     const handleVerifyOtp = async () => {
         if (!otp.trim()) return showPopup("Enter your OTP", "error");
-        if (!tempUid) return showPopup("Session expired, please retry", "error");
+        if (!tempUid) return showPopup("Session expired, please retry signup", "error");
 
         setIsVerifying(true);
 
@@ -1082,15 +1123,14 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
             const res = await axios.post(`${baseUrl}/api/email/verifyOtp`, {
                 email,
                 uid: tempUid,
-                otp,
+                otp: otp.trim(),
             });
 
             if (res.data.success) {
-                // Step ✅: OTP verified → Now create Firebase Auth user
+                // ✅ OTP verified on backend → create Firebase user
                 const userCredential = await createUserWithEmailAndPassword(auth, email, password);
                 const uid = userCredential.user.uid;
 
-                // Save final verified user in Firestore
                 await setDoc(doc(db, "users", uid), {
                     email,
                     username,
@@ -1100,15 +1140,17 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
                 });
 
                 showPopup("Email verified & account created!", "success");
-                setShowOtpPopup(false);
+                setShowOtpPopup(false);   // ✅ Close popup
                 setIsSignupPending(false);
+                setOtp("");               // ✅ Clear OTP field
                 onLoginSuccess?.();
                 router.push("/");
             } else {
-                throw new Error(res.data.error || "Invalid OTP");
+                showPopup(res.data.error || "Invalid OTP", "error");
             }
         } catch (err: any) {
-            showPopup(err.message || "Verification failed", "error");
+            console.error("Verification Error:", err);
+            showPopup("Verification failed. Please try again.", "error");
         } finally {
             setIsVerifying(false);
         }
@@ -1266,7 +1308,8 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
                     <div className="bg-white rounded-xl shadow-lg p-6 w-[90%] max-w-sm text-center">
                         <h2 className="text-xl font-bold mb-4 text-gray-800">Verify Your Email</h2>
                         <p className="text-gray-600 mb-3">Enter the 6-digit OTP sent to your email.</p>
-                        <input type="text" maxLength={6} value={otp} onChange={(e) => setOtp(e.target.value)} className="border border-gray-300 w-full rounded-lg text-center py-2 text-lg tracking-widest font-semibold focus:ring-2 focus:ring-brown-500 outline-none" placeholder="------" />
+                        <input type="text" onKeyDown={(e) => { if (e.key === "Enter") handleVerifyOtp(); }}
+                            maxLength={6} value={otp} onChange={(e) => setOtp(e.target.value)} className="border border-gray-300 w-full rounded-lg text-center py-2 text-lg tracking-widest font-semibold focus:ring-2 focus:ring-brown-500 outline-none" placeholder="------" />
                         <div className="flex justify-center gap-3 mt-5">
                             <button onClick={handleVerifyOtp} disabled={isVerifying} className="brown-bg text-white px-5 py-2 rounded-lg font-bold hover:opacity-90 transition">
                                 {isVerifying ? "Verifying..." : "Verify OTP"}
