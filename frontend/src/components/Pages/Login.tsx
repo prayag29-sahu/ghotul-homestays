@@ -2289,10 +2289,10 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
             });
 
             // Step 2: Send Brevo verification mail via backend
-            const res = await axios.post(`${baseUrl}/api/email/sendVerificationEmail`, {
+            const res = await axios.post(`${baseUrl}/api/email/sendOtp`, {
                 email,
-                name: username,
-                token,
+                name: username || "Guest",
+                token: token || "",
             });
 
             if (res.data.success) {
