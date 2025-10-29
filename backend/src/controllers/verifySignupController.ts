@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import admin from "../server/firebaseAdmin.js"; // adjust path if needed
+import admin from "../config/firebaseAdmin.js"; // adjust path if needed
 
 // ✅ Verify Signup Controller
 export const verifySignup = async (req: Request, res: Response): Promise<void> => {

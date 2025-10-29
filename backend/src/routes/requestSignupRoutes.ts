@@ -1,7 +1,7 @@
 import express from "express";
 import { randomUUID } from "crypto";
 import dotenv from "dotenv";
-import admin from "../server/firebaseAdmin.js"; // ✅ adjust path as per your backend folder
+import admin from "../config/firebaseAdmin.js"; // ✅ adjust path as per your backend folder
 import { sendEmail } from "../lib/brevo.js"; // ✅ same, adjust if needed
 
 dotenv.config();
