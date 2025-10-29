@@ -519,11 +519,14 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
         if (!email.trim() || !username.trim() || !password.trim()) {
             return showPopup("Please fill all fields", "error");
         }
+        console.log("Signup Debug:", { email, username, password });
+
 
         setIsLoggingIn(true);
         try {
             const userCredential = await createUserWithEmailAndPassword(auth, email, password);
             const uid = userCredential.user.uid;
+            console.log("Firebase UID:", uid);
 
             // Step 1: Request backend to send OTP
             const otpResponse = await axios.post(`${baseUrl}/api/email/sendOtp`, {
@@ -589,10 +592,10 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
             const token = uuidv4();
 
             if (email) {
-                await axios.post(`${baseUrl}/api/email/sendVerificationEmail`, {
+                await axios.post(`${baseUrl}/api/email/sendOtp`, {
                     email,
                     name,
-                    token,
+                    uid: token,
                 });
             }
             console.log("sending email to", email);
@@ -620,7 +623,7 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
             const token = uuidv4();
 
             if (email) {
-                await axios.post(`${baseUrl}/api/sendVerificationEmail`, {
+                await axios.post(`${baseUrl}/api/email/sendOtp`, {
                     email,
                     name,
                     token,
