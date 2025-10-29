@@ -1,2156 +1,4 @@
 
-// // /* eslint-disable @typescript-eslint/no-unused-vars */
-// // /* eslint-disable @typescript-eslint/no-explicit-any */
-// // "use client";
-
-// // import { useState, useEffect, MouseEvent } from "react";
-// // import { useRouter } from "next/navigation";
-// // import { FaGoogle, FaFacebook } from "react-icons/fa";
-// // import { auth, db } from "@/firebase";
-// // import {
-// //     loginWithGoogle,
-// //     loginWithEmail,
-// //     handleFacebookLogin,
-// // } from "@/firebaseauth";
-// // import { useAuth } from "@/authContext";
-// // import axios from "axios";
-// // import {
-// //     signInWithPopup,
-// //     sendPasswordResetEmail,
-// //     createUserWithEmailAndPassword,
-// //     User,
-// //     FacebookAuthProvider,
-// // } from "firebase/auth";
-// // import Popup from "../Navbar/Popup";
-// // import { doc, setDoc } from "firebase/firestore";
-
-// // interface LoginPageProps {
-// //     onLoginSuccess?: () => void; // callback prop
-// // }
-
-// // export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
-// //     const { user } = useAuth();
-// //     const router = useRouter();
-
-// //     const [isLogin, setIsLogin] = useState(true);
-// //     const [isLoggingIn, setIsLoggingIn] = useState(false);
-// //     const [email, setEmail] = useState("");
-// //     const [password, setPassword] = useState("");
-// //     const [username, setUsername] = useState("");
-// //     const [showPassword, setShowPassword] = useState(false);
-// //     const [rememberMe, setRememberMe] = useState(false);
-// //     const [popupMessage, setPopupMessage] = useState<string | null>(null);
-// //     const [popupType, setPopupType] = useState<"success" | "error">("success");
-
-// //     const facebookProvider = new FacebookAuthProvider();
-
-// //     /** Auto-dismiss popup */
-// //     useEffect(() => {
-// //         if (popupMessage) {
-// //             const timer = setTimeout(() => setPopupMessage(null), 5000);
-// //             return () => clearTimeout(timer);
-// //         }
-// //     }, [popupMessage]);
-
-// //     /** Redirect if user is logged in */
-// //     useEffect(() => {
-// //         if (user) {
-// //             onLoginSuccess?.(); // notify parent
-// //             router.push("/");
-// //         }
-// //     }, [user, router, onLoginSuccess]);
-
-// //     /** 🔹 Email/Password Login */
-// //     const handleEmailLogin = async () => {
-// //         if (!email || !password) {
-// //             setPopupType("error");
-// //             setPopupMessage("Please enter email and password");
-// //             return;
-// //         }
-// //         setIsLoggingIn(true);
-// //         try {
-// //             await loginWithEmail(email, password);
-// //             setPopupType("success");
-// //             setPopupMessage("Login successful!");
-// //             onLoginSuccess?.();
-// //         } catch (err: any) {
-// //             setPopupType("error");
-// //             setPopupMessage(err.message);
-// //         } finally {
-// //             setIsLoggingIn(false);
-// //         }
-// //     };
-
-// //     /** 🔹 Email/Password Signup */
-// //     const handleEmailSignup = async () => {
-// //         const trimmedEmail = email.trim();
-// //         const trimmedUsername = username.trim();
-// //         const trimmedPassword = password.trim();
-
-// //         if (!trimmedEmail || !trimmedUsername || !trimmedPassword) {
-// //             setPopupType("error");
-// //             setPopupMessage("Please enter email, username, and password");
-// //             return;
-// //         }
-// //         if (!/^\S+@\S+\.\S+$/.test(trimmedEmail)) {
-// //             setPopupType("error");
-// //             setPopupMessage("Invalid email format.");
-// //             return;
-// //         }
-// //         if (trimmedUsername.length < 3) {
-// //             setPopupType("error");
-// //             setPopupMessage("Username must be at least 3 characters long.");
-// //             return;
-// //         }
-// //         if (trimmedPassword.length < 6) {
-// //             setPopupType("error");
-// //             setPopupMessage("Password must be at least 6 characters long.");
-// //             return;
-// //         }
-
-// //         setIsLoggingIn(true);
-// //         try {
-// //             // 🔹 Step 1: Create Firebase user
-// //             const userCredential = await createUserWithEmailAndPassword(
-// //                 auth,
-// //                 trimmedEmail,
-// //                 trimmedPassword
-// //             );
-// //             const uid = userCredential.user.uid;
-
-// //             // 🔹 Step 2: Generate verification token
-// //             const token = crypto.randomUUID();
-
-// //             // 🔹 Step 3: Save user in Firestore
-// //             await setDoc(doc(db, "users", uid), {
-// //                 email: trimmedEmail,
-// //                 username: trimmedUsername,
-// //                 verified: false,
-// //                 verifyToken: token,
-// //             });
-
-// //             // 🔹 Step 4: Send Brevo verification email using Axios
-// //             const res = await axios.post("/api/sendVerificationEmail", {
-// //                 email: trimmedEmail,
-// //                 name: trimmedUsername,
-// //                 token,
-// //             });
-
-// //             if (res.data.success) {
-// //                 setPopupType("success");
-// //                 setPopupMessage("Verification email sent! Please check your inbox.");
-// //                 onLoginSuccess?.();
-// //             } else {
-// //                 setPopupType("error");
-// //                 setPopupMessage(res.data.error || "Failed to send verification email.");
-// //             }
-// //         } catch (err: any) {
-// //             console.error("Signup error:", err);
-// //             setPopupType("error");
-// //             setPopupMessage(err.message || "Signup failed.");
-// //         } finally {
-// //             setIsLoggingIn(false);
-// //         }
-// //     };
-
-// //     /** 🔹 Google Login */
-// //     const handleGoogleLogin = async () => {
-// //         setIsLoggingIn(true);
-// //         try {
-// //             await loginWithGoogle();
-// //             setPopupType("success");
-// //             setPopupMessage("Login successful!");
-// //             onLoginSuccess?.();
-// //         } catch (err: any) {
-// //             setPopupType("error");
-// //             setPopupMessage(err.message);
-// //         } finally {
-// //             setIsLoggingIn(false);
-// //         }
-// //     };
-
-// //     /** 🔹 Facebook Login */
-// //     const onFacebookLogin = async (event: MouseEvent<HTMLButtonElement>) => {
-// //         event.preventDefault();
-// //         setIsLoggingIn(true);
-// //         try {
-// //             await handleFacebookLogin();
-// //             setPopupType("success");
-// //             setPopupMessage("Login successful!");
-// //             onLoginSuccess?.();
-// //         } catch (err: any) {
-// //             setPopupType("error");
-// //             setPopupMessage(err.message);
-// //         } finally {
-// //             setIsLoggingIn(false);
-// //         }
-// //     };
-
-// //     /** 🔹 Forgot Password */
-// //     const handleForgotPassword = async () => {
-// //         if (!email) {
-// //             setPopupType("error");
-// //             setPopupMessage("Please enter your email to reset password.");
-// //             return;
-// //         }
-// //         try {
-// //             await sendPasswordResetEmail(auth, email);
-// //             setPopupType("success");
-// //             setPopupMessage("Password reset email sent! Check your inbox.");
-// //         } catch (err: any) {
-// //             setPopupType("error");
-// //             setPopupMessage(err.message);
-// //         }
-// //     };
-
-// //     /** 🔹 Password strength indicator */
-// //     const getPasswordStrength = (pwd: string) => {
-// //         if (pwd.length < 6) return "Weak";
-// //         if (pwd.match(/[A-Z]/) && pwd.match(/[0-9]/)) return "Strong";
-// //         return "Medium";
-// //     };
-
-// //     return (
-// //         <div className="flex items-center justify-center min-h-[70vh] bg-white px-4">
-// //             <div className="relative w-full max-w-md bg-white rounded-2xl shadow-lg">
-// //                 {/* Toggle Login / Signup */}
-// //                 <div className="flex w-full">
-// //                     <button
-// //                         onClick={() => setIsLogin(true)}
-// //                         className={`w-1/2 py-4 font-bold text-lg ${isLogin ? "brown-bg text-white" : "bg-white text-gray-800"
-// //                             }`}
-// //                     >
-// //                         Log in
-// //                     </button>
-// //                     <button
-// //                         onClick={() => setIsLogin(false)}
-// //                         className={`w-1/2 py-4 font-bold text-lg ${!isLogin ? "brown-bg text-white" : "bg-white text-gray-800"
-// //                             }`}
-// //                     >
-// //                         Sign up
-// //                     </button>
-// //                 </div>
-
-// //                 {/* Popup */}
-// //                 {popupMessage && (
-// //                     <Popup
-// //                         message={popupMessage}
-// //                         type={popupType}
-// //                         onClose={() => setPopupMessage(null)}
-// //                     />
-// //                 )}
-
-// //                 {isLoggingIn && (
-// //                     <div className="flex justify-center items-center mt-2 gap-2">
-// //                         <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-gray-900"></div>
-// //                         <span className="font-semibold">
-// //                             {isLogin ? "Logging in..." : "Signing up..."}
-// //                         </span>
-// //                     </div>
-// //                 )}
-
-// //                 {/* Forms */}
-// //                 <div className="px-6 py-4">
-// //                     {isLogin ? (
-// //                         <form className="flex flex-col space-y-4">
-// //                             <input
-// //                                 type="email"
-// //                                 value={email}
-// //                                 onChange={(e) => setEmail(e.target.value)}
-// //                                 placeholder="Enter email"
-// //                                 className="w-full rounded-full bg-gray-200 px-6 py-3 font-semibold outline-none"
-// //                             />
-
-// //                             <div className="relative">
-// //                                 <input
-// //                                     type={showPassword ? "text" : "password"}
-// //                                     value={password}
-// //                                     onChange={(e) => setPassword(e.target.value)}
-// //                                     placeholder="Enter password"
-// //                                     className="w-full rounded-full bg-gray-200 px-6 py-3 font-semibold outline-none"
-// //                                 />
-// //                                 <button
-// //                                     type="button"
-// //                                     onClick={() => setShowPassword(!showPassword)}
-// //                                     className="absolute right-4 top-3 text-sm font-medium text-gray-600"
-// //                                 >
-// //                                     {showPassword ? "Hide" : "Show"}
-// //                                 </button>
-// //                             </div>
-
-// //                             <div className="flex justify-between items-center">
-// //                                 <label className="flex items-center gap-2 text-sm">
-// //                                     <input
-// //                                         type="checkbox"
-// //                                         checked={rememberMe}
-// //                                         onChange={() => setRememberMe(!rememberMe)}
-// //                                         className="accent-brown-bg"
-// //                                     />
-// //                                     Remember me
-// //                                 </label>
-// //                                 <button
-// //                                     type="button"
-// //                                     onClick={handleForgotPassword}
-// //                                     className="text-sm text-blue-600 hover:underline"
-// //                                 >
-// //                                     Forgot Password?
-// //                                 </button>
-// //                             </div>
-
-// //                             <button
-// //                                 type="button"
-// //                                 onClick={handleEmailLogin}
-// //                                 disabled={isLoggingIn}
-// //                                 className="w-full rounded-full brown-bg text-white py-3 font-bold text-lg"
-// //                             >
-// //                                 Login
-// //                             </button>
-
-// //                             <hr className="my-2" />
-
-// //                             {!user && (
-// //                                 <SocialButtons
-// //                                     handleGoogleLogin={handleGoogleLogin}
-// //                                     onFacebookLogin={onFacebookLogin}
-// //                                     isLoggingIn={isLoggingIn}
-// //                                     user={user}
-// //                                 />
-// //                             )}
-// //                         </form>
-// //                     ) : (
-// //                         <form className="flex flex-col space-y-4">
-// //                             <input
-// //                                 type="email"
-// //                                 value={email}
-// //                                 onChange={(e) => setEmail(e.target.value)}
-// //                                 placeholder="Enter email"
-// //                                 className="w-full rounded-full bg-gray-200 px-6 py-3 font-semibold outline-none"
-// //                             />
-// //                             <input
-// //                                 type="text"
-// //                                 value={username}
-// //                                 onChange={(e) => setUsername(e.target.value)}
-// //                                 placeholder="Choose username"
-// //                                 className="w-full rounded-full bg-gray-200 px-6 py-3 font-semibold outline-none"
-// //                             />
-// //                             <div className="relative">
-// //                                 <input
-// //                                     type={showPassword ? "text" : "password"}
-// //                                     value={password}
-// //                                     onChange={(e) => setPassword(e.target.value)}
-// //                                     placeholder="Create password"
-// //                                     className="w-full rounded-full bg-gray-200 px-6 py-3 font-semibold outline-none"
-// //                                 />
-// //                                 <button
-// //                                     type="button"
-// //                                     onClick={() => setShowPassword(!showPassword)}
-// //                                     className="absolute right-4 top-3 text-sm font-medium text-gray-600"
-// //                                 >
-// //                                     {showPassword ? "Hide" : "Show"}
-// //                                 </button>
-// //                             </div>
-// //                             <p className="text-sm text-gray-500">
-// //                                 Strength: {getPasswordStrength(password)}
-// //                             </p>
-// //                             <button
-// //                                 type="button"
-// //                                 onClick={handleEmailSignup}
-// //                                 disabled={isLoggingIn}
-// //                                 className="w-full rounded-full brown-bg text-white py-3 font-bold text-lg"
-// //                             >
-// //                                 Create account
-// //                             </button>
-
-// //                             <hr className="my-2" />
-
-// //                             {!user && (
-// //                                 <SocialButtons
-// //                                     handleGoogleLogin={handleGoogleLogin}
-// //                                     onFacebookLogin={onFacebookLogin}
-// //                                     isLoggingIn={isLoggingIn}
-// //                                     user={user}
-// //                                 />
-// //                             )}
-// //                         </form>
-// //                     )}
-// //                 </div>
-// //             </div>
-// //         </div>
-// //     );
-// // }
-
-// // /** 🔹 Social Buttons */
-// // function SocialButtons({
-// //     handleGoogleLogin,
-// //     onFacebookLogin,
-// //     isLoggingIn,
-// //     user,
-// // }: {
-// //     handleGoogleLogin: () => void;
-// //     onFacebookLogin: (event: MouseEvent<HTMLButtonElement>) => void;
-// //     isLoggingIn: boolean;
-// //     user: User | null;
-// // }) {
-// //     return (
-// //         <div className="flex flex-col space-y-3">
-// //             <button
-// //                 type="button"
-// //                 onClick={handleGoogleLogin}
-// //                 disabled={!!user || isLoggingIn}
-// //                 className={`flex items-center justify-center gap-3 rounded-full border border-gray-300 py-2.5 font-bold text-lg hover:shadow-md transition ${!!user || isLoggingIn ? "opacity-50 cursor-not-allowed" : ""
-// //                     }`}
-// //             >
-// //                 <FaGoogle className="text-red-600" />
-// //                 Sign in with Google
-// //             </button>
-// //             <button
-// //                 type="button"
-// //                 onClick={onFacebookLogin}
-// //                 disabled={!!user || isLoggingIn}
-// //                 className={`flex items-center justify-center gap-3 rounded-full border border-gray-300 py-2.5 font-bold text-lg hover:shadow-md transition ${!!user || isLoggingIn ? "opacity-50 cursor-not-allowed" : ""
-// //                     }`}
-// //             >
-// //                 <FaFacebook className="text-sky-600" />
-// //                 Sign in with Facebook
-// //             </button>
-// //         </div>
-// //     );
-// // }
-
-
-
-
-
-// // /* eslint-disable @typescript-eslint/no-explicit-any */
-// // "use client";
-
-// // import { useState, useEffect, MouseEvent } from "react";
-// // import { useRouter } from "next/navigation";
-// // import { FaGoogle, FaFacebook } from "react-icons/fa";
-// // import { auth, db } from "../../../../backend/src/firebase";
-// // import { loginWithGoogle, loginWithEmail, handleFacebookLogin } from "../../../../backend/src/firebaseauth";
-// // import { v4 as uuidv4 } from "uuid";
-// // import { useAuth } from "../../authContext";
-
-// // import axios from "axios";
-// // import {
-// //     signInWithPopup,
-// //     sendPasswordResetEmail,
-// //     createUserWithEmailAndPassword,
-// //     User,
-// //     FacebookAuthProvider,
-// //     GoogleAuthProvider,
-// // } from "firebase/auth";
-// // import Popup from "../Navbar/Popup";
-// // import { doc, setDoc } from "firebase/firestore";
-
-// // interface LoginPageProps {
-// //     onLoginSuccess?: () => void; // callback prop
-// // }
-
-// // const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
-
-// // export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
-// //     const { user } = useAuth();
-// //     const router = useRouter();
-
-// //     const [isLogin, setIsLogin] = useState(true);
-// //     const [isLoggingIn, setIsLoggingIn] = useState(false);
-// //     const [email, setEmail] = useState("");
-// //     const [password, setPassword] = useState("");
-// //     const [username, setUsername] = useState("");
-// //     const [showPassword, setShowPassword] = useState(false);
-// //     const [rememberMe, setRememberMe] = useState(false);
-
-// //     const [popupMessage, setPopupMessage] = useState<string | null>(null);
-// //     const [popupType, setPopupType] = useState<"success" | "error">("success");
-
-// //     const facebookProvider = new FacebookAuthProvider();
-
-// //     /** Auto-dismiss popup */
-// //     useEffect(() => {
-// //         if (popupMessage) {
-// //             const timer = setTimeout(() => setPopupMessage(null), 5000);
-// //             return () => clearTimeout(timer);
-// //         }
-// //     }, [popupMessage]);
-
-// //     /** Redirect if user is logged in */
-// //     useEffect(() => {
-// //         if (user) {
-// //             onLoginSuccess?.(); // notify parent
-// //             router.push("/");
-// //         }
-// //     }, [user, router, onLoginSuccess]);
-
-// //     /** 🔹 Email/Password Login */
-// //     const handleEmailLogin = async () => {
-// //         if (!email || !password) {
-// //             setPopupType("error");
-// //             setPopupMessage("Please enter email and password");
-// //             return;
-// //         }
-// //         setIsLoggingIn(true);
-// //         try {
-// //             await loginWithEmail(email, password);
-// //             setPopupType("success");
-// //             setPopupMessage("Login successful!");
-// //             onLoginSuccess?.();
-// //         } catch (err: any) {
-// //             setPopupType("error");
-// //             setPopupMessage(err.message);
-// //         } finally {
-// //             setIsLoggingIn(false);
-// //         }
-// //     };
-
-// //     /** 🔹 Email/Password Signup */
-
-
-// //     const handleEmailSignup = async () => {
-// //         const trimmedEmail = email.trim();
-// //         const trimmedUsername = username.trim();
-// //         const trimmedPassword = password.trim();
-
-// //         if (!trimmedEmail || !trimmedUsername || !trimmedPassword) {
-// //             setPopupType("error");
-// //             setPopupMessage("Please enter email, username, and password");
-// //             return;
-// //         }
-
-// //         if (!/^\S+@\S+\.\S+$/.test(trimmedEmail)) {
-// //             setPopupType("error");
-// //             setPopupMessage("Invalid email format.");
-// //             return;
-// //         }
-
-// //         if (trimmedUsername.length < 3) {
-// //             setPopupType("error");
-// //             setPopupMessage("Username must be at least 3 characters long.");
-// //             return;
-// //         }
-
-// //         if (trimmedPassword.length < 6) {
-// //             setPopupType("error");
-// //             setPopupMessage("Password must be at least 6 characters long.");
-// //             return;
-// //         }
-
-// //         setIsLoggingIn(true);
-
-// //         try {
-// //             // 🔹 Step 1: Create Firebase user
-// //             const userCredential = await createUserWithEmailAndPassword(
-// //                 auth,
-// //                 trimmedEmail,
-// //                 trimmedPassword
-// //             );
-// //             const uid = userCredential.user.uid;
-
-// //             // 🔹 Step 2: Generate verification token
-// //             const token = crypto.randomUUID();
-
-// //             // 🔹 Step 3: Save user in Firestore
-// //             await setDoc(doc(db, "users", uid), {
-// //                 email: trimmedEmail,
-// //                 username: trimmedUsername,
-// //                 verified: false,
-// //                 verifyToken: token,
-// //             });
-
-// //             // 🔹 Step 4: Send Brevo verification email using Axios
-// //             const res = await axios.post(`${baseUrl}/api/sendVerificationEmail`, {
-// //                 email: trimmedEmail,
-// //                 name: trimmedUsername,
-// //                 token,
-// //             });
-
-// //             if (res.data.success) {
-// //                 setPopupType("success");
-// //                 setPopupMessage("Verification email sent! Please check your inbox.");
-// //                 onLoginSuccess?.();
-// //             } else {
-// //                 setPopupType("error");
-// //                 setPopupMessage(res.data.error || "Failed to send verification email.");
-// //             }
-// //         } catch (err: any) {
-// //             console.error("Signup error:", err);
-// //             setPopupType("error");
-// //             setPopupMessage(err.message || "Signup failed.");
-// //         } finally {
-// //             setIsLoggingIn(false);
-// //         }
-// //     };
-
-
-
-// //     const handleGoogleLogin = async () => {
-// //         setIsLoggingIn(true);
-// //         try {
-// //             // 1️⃣ Sign in with Google
-// //             const provider = new GoogleAuthProvider();
-// //             const result = await signInWithPopup(auth, provider);
-// //             const user = result.user;
-
-// //             // 2️⃣ Extract user details
-// //             const name = user.displayName || "Guest";
-// //             const email = user.email;
-// //             const token = uuidv4(); // you can also use user.uid if you want
-
-// //             console.log("✅ Logged in user:", { name, email });
-
-// //             // 3️⃣ Call your verification email API (only if email exists)
-// //             // if (email) {
-// //             //     const res = await fetch("/api/sendVerificationEmail", {
-// //             //         method: "POST",
-// //             //         headers: { "Content-Type": "application/json" },
-// //             //         body: JSON.stringify({ email, name, token }),
-// //             //     });
-
-// //             //     const data = await res.json();
-
-// //             //     if (data.success) {
-// //             //         console.log("📧 Verification email sent:", data);
-// //             //         setPopupType("success");
-// //             //         setPopupMessage("Login successful! Verification email sent.");
-// //             //     } else {
-// //             //         console.error("Email send failed:", data.error);
-// //             //         setPopupType("error");
-// //             //         setPopupMessage("Login successful, but failed to send email.");
-// //             //     }
-// //             // }
-// //             if (email) {
-// //                 try {
-// //                     const res = await axios.post(`${baseUrl}/api/sendVerificationEmail`, {
-// //                         email: email,      // user.email
-// //                         name: name,        // user.displayName || "Guest"
-// //                         token: token,
-// //                     });
-
-// //                     if (res.data.success) {
-// //                         setPopupType("success");
-// //                         setPopupMessage("Verification email sent! Please check your inbox.");
-// //                         onLoginSuccess?.();
-// //                     } else {
-// //                         setPopupType("error");
-// //                         setPopupMessage(res.data.error || "Failed to send verification email.");
-// //                     }
-// //                 } catch (err: any) {
-// //                     setPopupType("error");
-// //                     setPopupMessage(err.message || "Email sending failed.");
-// //                 }
-// //             } else {
-// //                 setPopupType("error");
-// //                 setPopupMessage("Email not available for verification.");
-// //             }
-
-
-// //             // 4️⃣ Continue your login success flow
-// //             onLoginSuccess?.();
-// //         } catch (err: any) {
-// //             console.error("❌ Login error:", err);
-// //             setPopupType("error");
-// //             setPopupMessage(err.message);
-// //         } finally {
-// //             setIsLoggingIn(false);
-// //         }
-// //     };
-// //     /** 🔹 Microsoft Login */
-// //     // const onFacebookLogin = async (event: MouseEvent<HTMLButtonElement>) => {
-// //     //     event.preventDefault();
-// //     //     setIsLoggingIn(true);
-// //     //     try {
-// //     //         await signInWithPopup(auth, microsoftProvider);
-// //     //         setPopupType("success");
-// //     //         setPopupMessage("Login successful!");
-// //     //         onLoginSuccess?.();
-// //     //     } catch (err: any) {
-// //     //         setPopupType("error");
-// //     //         setPopupMessage(err.message);
-// //     //     } finally {
-// //     //         setIsLoggingIn(false);
-// //     //     }
-// //     // };
-
-
-
-
-
-
-// //     const handleFacebookLogin = async () => {
-// //         setIsLoggingIn(true);
-// //         try {
-// //             // 1️⃣ Sign in with Facebook
-// //             const provider = new FacebookAuthProvider();
-// //             const result = await signInWithPopup(auth, provider);
-// //             const user = result.user;
-
-// //             // 2️⃣ Extract user details
-// //             const name = user.displayName || "Guest";
-// //             const email = user.email;
-// //             const token = uuidv4(); // unique verification token
-
-// //             // console.log("✅ Facebook Logged in user:", { name, email });
-
-// //             // 3️⃣ Send verification email (only if email exists)
-// //             if (email) {
-// //                 const res = await fetch("/api/sendVerificationEmail", {
-// //                     method: "POST",
-// //                     headers: { "Content-Type": "application/json" },
-// //                     body: JSON.stringify({ email, name, token }),
-// //                 });
-
-// //                 const data = await res.json();
-
-// //                 if (data.success) {
-// //                     // console.log("📧 Verification email sent:", data);
-// //                     setPopupType("success");
-// //                     setPopupMessage("Facebook login successful! Verification email sent.");
-// //                 } else {
-// //                     console.error("Email send failed:", data.error);
-// //                     setPopupType("error");
-// //                     setPopupMessage("Login successful, but failed to send email.");
-// //                 }
-// //             } else {
-// //                 // console.warn("⚠️ Facebook user has no email associated.");
-// //                 setPopupType("error");
-// //                 setPopupMessage("Login successful, but email not available for verification.");
-// //             }
-
-// //             // 4️⃣ Continue your login success flow
-// //             onLoginSuccess?.();
-// //         } catch (err: any) {
-// //             // console.error("❌ Facebook Login error:", err);
-// //             setPopupType("error");
-// //             setPopupMessage(err.message);
-// //         } finally {
-// //             setIsLoggingIn(false);
-// //         }
-// //     };
-
-
-// //     /** 🔹 Forgot Password */
-// //     const handleForgotPassword = async () => {
-// //         if (!email) {
-// //             setPopupType("error");
-// //             setPopupMessage("Please enter your email to reset password.");
-// //             return;
-// //         }
-// //         try {
-// //             await sendPasswordResetEmail(auth, email);
-// //             setPopupType("success");
-// //             setPopupMessage("Password reset email sent! Check your inbox.");
-// //         } catch (err: any) {
-// //             setPopupType("error");
-// //             setPopupMessage(err.message);
-// //         }
-// //     };
-
-// //     /** 🔹 Password strength indicator */
-// //     const getPasswordStrength = (pwd: string) => {
-// //         if (pwd.length < 6) return "Weak";
-// //         if (pwd.match(/[A-Z]/) && pwd.match(/[0-9]/)) return "Strong";
-// //         return "Medium";
-// //     };
-
-
-
-
-// //     return (
-// //         <div className="flex items-center justify-center min-h-[70vh] bg-white px-4">
-// //             <div className="relative w-full max-w-md bg-white rounded-2xl shadow-lg">
-// //                 {/* Toggle Login / Signup */}
-// //                 <div className="flex w-full">
-// //                     <button
-// //                         aria-label="Toggle Login and Signup"
-// //                         onClick={() => setIsLogin(true)}
-// //                         className={`w-1/2 py-4 font-bold text-lg ${isLogin ? "brown-bg text-white" : "bg-white text-gray-800"}`}
-// //                     >
-// //                         Log in
-// //                     </button>
-// //                     <button
-// //                         aria-label="Toggle signup"
-// //                         onClick={() => setIsLogin(false)}
-// //                         className={`w-1/2 py-4 font-bold text-lg ${!isLogin ? "brown-bg text-white" : "bg-white text-gray-800"}`}
-// //                     >
-// //                         Sign up
-// //                     </button>
-// //                 </div>
-
-// //                 {/* Popup */}
-// //                 {popupMessage && (
-// //                     <Popup
-// //                         message={popupMessage}
-// //                         type={popupType}
-// //                         onClose={() => setPopupMessage(null)}
-// //                     />
-// //                 )}
-
-// //                 {isLoggingIn && (
-// //                     <div className="flex justify-center items-center mt-2 gap-2">
-// //                         <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-gray-900"></div>
-// //                         <span className="font-semibold">
-// //                             {isLogin ? "Logging in..." : "Signing up..."}
-// //                         </span>
-// //                     </div>
-// //                 )}
-
-// //                 {/* Forms */}
-// //                 <div className="px-6 py-4">
-// //                     {isLogin ? (
-// //                         <form className="flex flex-col space-y-4">
-// //                             <input
-// //                                 type="email"
-// //                                 value={email}
-// //                                 onChange={(e) => setEmail(e.target.value)}
-// //                                 placeholder="Enter email"
-// //                                 className="w-full rounded-full bg-gray-200 px-6 py-3 font-semibold outline-none"
-// //                             />
-// //                             <div className="relative">
-// //                                 <input
-// //                                     type={showPassword ? "text" : "password"}
-// //                                     value={password}
-// //                                     onChange={(e) => setPassword(e.target.value)}
-// //                                     placeholder="Enter password"
-// //                                     className="w-full rounded-full bg-gray-200 px-6 py-3 font-semibold outline-none"
-// //                                 />
-// //                                 <button
-// //                                     aria-label="show password"
-// //                                     type="button"
-// //                                     onClick={() => setShowPassword(!showPassword)}
-// //                                     className="absolute right-4 top-3 text-sm font-medium text-gray-600"
-// //                                 >
-// //                                     {showPassword ? "Hide" : "Show"}
-// //                                 </button>
-// //                             </div>
-// //                             <div className="flex justify-between items-center">
-// //                                 <label className="flex items-center gap-2 text-sm">
-// //                                     <input
-// //                                         type="checkbox"
-// //                                         checked={rememberMe}
-// //                                         onChange={() => setRememberMe(!rememberMe)}
-// //                                         className="accent-brown-bg"
-// //                                     />
-// //                                     Remember me
-// //                                 </label>
-// //                                 <button
-// //                                     aria-label="Forgot password"
-// //                                     type="button"
-// //                                     onClick={handleForgotPassword}
-// //                                     className="text-sm text-blue-600 hover:underline"
-// //                                 >
-// //                                     Forgot Password?
-// //                                 </button>
-// //                             </div>
-// //                             <button
-// //                                 aria-label="Login"
-// //                                 type="button"
-// //                                 onClick={handleEmailLogin}
-// //                                 disabled={isLoggingIn}
-// //                                 className="w-full rounded-full brown-bg text-white py-3 font-bold text-lg"
-// //                             >
-// //                                 Login
-// //                             </button>
-// //                             <hr className="my-2" />
-// //                             {!user && (
-// //                                 <SocialButtons
-// //                                     aria-label="Login with social"
-// //                                     handleGoogleLogin={handleGoogleLogin}
-// //                                     onFacebookLogin={handleFacebookLogin}
-// //                                     isLoggingIn={isLoggingIn}
-// //                                     user={user}
-// //                                 />
-// //                             )}
-// //                         </form>
-// //                     ) : (
-// //                         <form className="flex flex-col space-y-4">
-// //                             <input
-// //                                 type="email"
-// //                                 value={email}
-// //                                 onChange={(e) => setEmail(e.target.value)}
-// //                                 placeholder="Enter email"
-// //                                 className="w-full rounded-full bg-gray-200 px-6 py-3 font-semibold outline-none"
-// //                             />
-// //                             <input
-// //                                 type="text"
-// //                                 value={username}
-// //                                 onChange={(e) => setUsername(e.target.value)}
-// //                                 placeholder="Choose username"
-// //                                 className="w-full rounded-full bg-gray-200 px-6 py-3 font-semibold outline-none"
-// //                             />
-// //                             <div className="relative">
-// //                                 <input
-// //                                     type={showPassword ? "text" : "password"}
-// //                                     value={password}
-// //                                     onChange={(e) => setPassword(e.target.value)}
-// //                                     placeholder="Create password"
-// //                                     className="w-full rounded-full bg-gray-200 px-6 py-3 font-semibold outline-none"
-// //                                 />
-// //                                 <button
-// //                                     aria-label="show password"
-// //                                     type="button"
-// //                                     onClick={() => setShowPassword(!showPassword)}
-// //                                     className="absolute right-4 top-3 text-sm font-medium text-gray-600"
-// //                                 >
-// //                                     {showPassword ? "Hide" : "Show"}
-// //                                 </button>
-// //                             </div>
-// //                             <p className="text-sm text-gray-500">
-// //                                 Strength: {getPasswordStrength(password)}
-// //                             </p>
-// //                             <button
-// //                                 aria-label="create account"
-// //                                 type="button"
-// //                                 onClick={handleEmailSignup}
-// //                                 disabled={isLoggingIn}
-// //                                 className="w-full rounded-full brown-bg text-white py-3 font-bold text-lg"
-// //                             >
-// //                                 Create account
-// //                             </button>
-// //                             <hr className="my-2" />
-// //                             {!user && (
-// //                                 <SocialButtons
-// //                                     aria-label="Login social"
-// //                                     handleGoogleLogin={handleGoogleLogin}
-// //                                     onFacebookLogin={handleFacebookLogin}
-// //                                     isLoggingIn={isLoggingIn}
-// //                                     user={user}
-// //                                 />
-// //                             )}
-// //                         </form>
-// //                     )}
-// //                 </div>
-// //             </div>
-// //         </div>
-// //     );
-// // }
-
-// // /** 🔹 Social Buttons */
-// // function SocialButtons({
-// //     handleGoogleLogin,
-// //     onFacebookLogin,
-// //     isLoggingIn,
-// //     user,
-// // }: {
-// //     handleGoogleLogin: () => void;
-// //     onFacebookLogin: (event: MouseEvent<HTMLButtonElement>) => void;
-// //     isLoggingIn: boolean;
-// //     user: User | null;
-// // }) {
-// //     return (
-// //         <div className="flex flex-col space-y-3">
-// //             <button
-// //                 aria-label="Sign in with Google"
-// //                 type="button"
-// //                 onClick={handleGoogleLogin}
-// //                 disabled={!!user || isLoggingIn}
-// //                 className={`flex items-center justify-center gap-3 rounded-full border border-gray-300 py-2.5 font-bold text-lg hover:shadow-md transition ${!!user || isLoggingIn ? "opacity-50 cursor-not-allowed" : ""}`}
-// //             >
-// //                 <FaGoogle className="text-red-600" /> Sign in with Google
-// //             </button>
-// //             <button
-// //                 aria-label="Sign in with Facebook"
-// //                 type="button"
-// //                 onClick={onFacebookLogin}
-// //                 disabled={!!user || isLoggingIn}
-// //                 className={`flex items-center justify-center gap-3 rounded-full border border-gray-300 py-2.5 font-bold text-lg hover:shadow-md transition ${!!user || isLoggingIn ? "opacity-50 cursor-not-allowed" : ""}`}
-// //             >
-// //                 <FaFacebook className="text-sky-600" /> Sign in with Facebook
-// //             </button>
-// //         </div>
-// //     );
-// // }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// // /* eslint-disable @typescript-eslint/no-explicit-any */
-// // "use client";
-
-// // import { useState, useEffect } from "react";
-// // import { useRouter } from "next/navigation";
-// // import { FaGoogle, FaFacebook, FaEye, FaEyeSlash } from "react-icons/fa";
-// // import { auth, db } from "@/firebase/client"; // ✅ frontend firebase config
-// // import { v4 as uuidv4 } from "uuid";
-// // import { useAuth } from "../../authContext";
-// // import axios from "axios";
-// // import {
-// //     signInWithPopup,
-// //     sendPasswordResetEmail,
-// //     createUserWithEmailAndPassword,
-// //     signInWithEmailAndPassword,
-// //     User,
-// //     GoogleAuthProvider,
-// //     FacebookAuthProvider,
-// // } from "firebase/auth";
-// // import { doc, setDoc } from "firebase/firestore";
-// // import Popup from "../Navbar/Popup";
-
-// // interface LoginPageProps {
-// //     onLoginSuccess?: () => void;
-// // }
-
-// // const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
-
-// // export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
-// //     const { user } = useAuth();
-// //     const router = useRouter();
-
-// //     const [isLogin, setIsLogin] = useState(true);
-// //     const [isLoggingIn, setIsLoggingIn] = useState(false);
-// //     const [email, setEmail] = useState("");
-// //     const [password, setPassword] = useState("");
-// //     const [username, setUsername] = useState("");
-// //     const [showPassword, setShowPassword] = useState(false);
-// //     const [rememberMe, setRememberMe] = useState(false);
-// //     const [popupMessage, setPopupMessage] = useState<string | null>(null);
-// //     const [popupType, setPopupType] = useState<"success" | "error">("success");
-
-// //     // Auto clear popup
-// //     useEffect(() => {
-// //         if (popupMessage) {
-// //             const timer = setTimeout(() => setPopupMessage(null), 5000);
-// //             return () => clearTimeout(timer);
-// //         }
-// //     }, [popupMessage]);
-
-// //     // Redirect if logged in
-// //     useEffect(() => {
-// //         if (user) {
-// //             onLoginSuccess?.();
-// //             router.push("/");
-// //         }
-// //     }, [user, router, onLoginSuccess]);
-
-// //     // 🔹 Email Login
-// //     const handleEmailLogin = async () => {
-// //         if (!email || !password) {
-// //             return showPopup("Please enter email and password", "error");
-// //         }
-
-// //         setIsLoggingIn(true);
-// //         try {
-// //             await signInWithEmailAndPassword(auth, email, password);
-// //             if (rememberMe) localStorage.setItem("rememberEmail", email);
-// //             showPopup("Login successful!", "success");
-// //             onLoginSuccess?.();
-// //             router.push("/");
-// //         } catch (err: any) {
-// //             showPopup(err.message, "error");
-// //         } finally {
-// //             setIsLoggingIn(false);
-// //         }
-// //     };
-
-// //     // 🔹 Signup
-// //     const handleEmailSignup = async () => {
-// //         if (!email.trim() || !username.trim() || !password.trim()) {
-// //             return showPopup("Please fill all fields", "error");
-// //         }
-
-// //         setIsLoggingIn(true);
-// //         try {
-// //             const userCredential = await createUserWithEmailAndPassword(
-// //                 auth,
-// //                 email,
-// //                 password
-// //             );
-// //             const uid = userCredential.user.uid;
-// //             const token = crypto.randomUUID();
-
-// //             await setDoc(doc(db, "users", uid), {
-// //                 email,
-// //                 username,
-// //                 verified: false,
-// //                 verifyToken: token,
-// //             });
-
-// //             const res = await axios.post(`${baseUrl}/api/sendVerificationEmail`, {
-// //                 email,
-// //                 name: username,
-// //                 token,
-// //             });
-
-// //             if (res.data.success) {
-// //                 showPopup("Verification email sent!", "success");
-// //             } else {
-// //                 throw new Error(res.data.error || "Failed to send email.");
-// //             }
-// //         } catch (err: any) {
-// //             showPopup(err.message, "error");
-// //         } finally {
-// //             setIsLoggingIn(false);
-// //         }
-// //     };
-
-// //     // 🔹 Google Login
-// //     const handleGoogleLogin = async () => {
-// //         setIsLoggingIn(true);
-// //         try {
-// //             const provider = new GoogleAuthProvider();
-// //             const result = await signInWithPopup(auth, provider);
-// //             const user = result.user;
-// //             const name = user.displayName || "Guest";
-// //             const email = user.email;
-// //             const token = uuidv4();
-
-// //             if (email) {
-// //                 await axios.post(`${baseUrl}/api/sendVerificationEmail`, {
-// //                     email,
-// //                     name,
-// //                     token,
-// //                 });
-// //             }
-
-// //             showPopup("Login successful!", "success");
-// //             onLoginSuccess?.();
-// //             router.push("/");
-// //         } catch (err: any) {
-// //             if (err.code === "auth/popup-closed-by-user")
-// //                 showPopup("Popup closed. Please try again.", "error");
-// //             else showPopup(err.message, "error");
-// //         } finally {
-// //             setIsLoggingIn(false);
-// //         }
-// //     };
-
-// //     // 🔹 Facebook Login
-// //     const handleFacebookLogin = async () => {
-// //         setIsLoggingIn(true);
-// //         try {
-// //             const provider = new FacebookAuthProvider();
-// //             const result = await signInWithPopup(auth, provider);
-// //             const user = result.user;
-// //             const name = user.displayName || "Guest";
-// //             const email = user.email;
-// //             const token = uuidv4();
-
-// //             if (email) {
-// //                 await axios.post(`${baseUrl}/api/sendVerificationEmail`, {
-// //                     email,
-// //                     name,
-// //                     token,
-// //                 });
-// //             }
-
-// //             showPopup("Login successful!", "success");
-// //             onLoginSuccess?.();
-// //             router.push("/");
-// //         } catch (err: any) {
-// //             if (err.code === "auth/popup-closed-by-user")
-// //                 showPopup("Popup closed. Please try again.", "error");
-// //             else showPopup(err.message, "error");
-// //         } finally {
-// //             setIsLoggingIn(false);
-// //         }
-// //     };
-
-// //     // 🔹 Forgot Password
-// //     const handleForgotPassword = async () => {
-// //         if (!email) {
-// //             return showPopup("Enter your email to reset password", "error");
-// //         }
-// //         try {
-// //             await sendPasswordResetEmail(auth, email);
-// //             showPopup("Password reset email sent!", "success");
-// //         } catch (err: any) {
-// //             showPopup(err.message, "error");
-// //         }
-// //     };
-
-// //     const showPopup = (msg: string, type: "success" | "error") => {
-// //         setPopupMessage(msg);
-// //         setPopupType(type);
-// //     };
-
-// //     const getPasswordStrength = (pwd: string) => {
-// //         if (pwd.length < 6) return "Weak";
-// //         if (pwd.match(/[A-Z]/) && pwd.match(/[0-9]/)) return "Strong";
-// //         return "Medium";
-// //     };
-
-// //     return (
-// //         <div className="flex items-center justify-center min-h-[70vh] bg-white px-4">
-// //             <div className="relative w-full max-w-md bg-white rounded-2xl shadow-lg">
-// //                 {/* Tabs */}
-// //                 <div className="flex w-full">
-// //                     <button
-// //                         onClick={() => setIsLogin(true)}
-// //                         className={`w-1/2 py-4 font-bold text-lg transition ${isLogin ? "brown-bg text-white" : "bg-white text-gray-800"
-// //                             }`}
-// //                     >
-// //                         Log in
-// //                     </button>
-// //                     <button
-// //                         onClick={() => setIsLogin(false)}
-// //                         className={`w-1/2 py-4 font-bold text-lg transition ${!isLogin ? "brown-bg text-white" : "bg-white text-gray-800"
-// //                             }`}
-// //                     >
-// //                         Sign up
-// //                     </button>
-// //                 </div>
-
-// //                 {/* Popup */}
-// //                 {popupMessage && (
-// //                     <Popup
-// //                         message={popupMessage}
-// //                         type={popupType}
-// //                         onClose={() => setPopupMessage(null)}
-// //                     />
-// //                 )}
-
-// //                 {/* Form */}
-// //                 <div className="px-6 py-4 space-y-4">
-// //                     {!isLogin && (
-// //                         <input
-// //                             type="text"
-// //                             placeholder="Username"
-// //                             value={username}
-// //                             onChange={(e) => setUsername(e.target.value)}
-// //                             className="w-full border rounded-lg p-3 outline-none focus:ring-2 focus:ring-brown-500"
-// //                         />
-// //                     )}
-// //                     <input
-// //                         type="email"
-// //                         placeholder="Email"
-// //                         value={email}
-// //                         onChange={(e) => setEmail(e.target.value)}
-// //                         className="w-full border rounded-lg p-3 outline-none focus:ring-2 focus:ring-brown-500"
-// //                     />
-// //                     <div className="relative">
-// //                         <input
-// //                             type={showPassword ? "text" : "password"}
-// //                             placeholder="Password"
-// //                             value={password}
-// //                             onChange={(e) => setPassword(e.target.value)}
-// //                             className="w-full border rounded-lg p-3 outline-none focus:ring-2 focus:ring-brown-500"
-// //                         />
-// //                         <button
-// //                             onClick={() => setShowPassword(!showPassword)}
-// //                             type="button"
-// //                             className="absolute right-4 top-3 text-gray-500"
-// //                         >
-// //                             {showPassword ? <FaEyeSlash /> : <FaEye />}
-// //                         </button>
-// //                     </div>
-
-// //                     {!isLogin && (
-// //                         <p className="text-sm text-gray-500">
-// //                             Password strength:{" "}
-// //                             <span
-// //                                 className={
-// //                                     getPasswordStrength(password) === "Weak"
-// //                                         ? "text-red-500"
-// //                                         : getPasswordStrength(password) === "Medium"
-// //                                             ? "text-yellow-500"
-// //                                             : "text-green-600"
-// //                                 }
-// //                             >
-// //                                 {getPasswordStrength(password)}
-// //                             </span>
-// //                         </p>
-// //                     )}
-
-// //                     {/* Remember + Forgot */}
-// //                     {isLogin && (
-// //                         <div className="flex justify-between items-center text-sm">
-// //                             <label className="flex items-center gap-2">
-// //                                 <input
-// //                                     type="checkbox"
-// //                                     checked={rememberMe}
-// //                                     onChange={(e) => setRememberMe(e.target.checked)}
-// //                                 />
-// //                                 Remember me
-// //                             </label>
-// //                             <button
-// //                                 onClick={handleForgotPassword}
-// //                                 className="text-brown-600 hover:underline"
-// //                             >
-// //                                 Forgot Password?
-// //                             </button>
-// //                         </div>
-// //                     )}
-
-// //                     {/* Main Button */}
-// //                     <button
-// //                         onClick={isLogin ? handleEmailLogin : handleEmailSignup}
-// //                         disabled={isLoggingIn}
-// //                         className="w-full brown-bg text-white py-3 rounded-lg font-bold hover:opacity-90 transition"
-// //                     >
-// //                         {isLoggingIn
-// //                             ? "Processing..."
-// //                             : isLogin
-// //                                 ? "Log In"
-// //                                 : "Create Account"}
-// //                     </button>
-
-// //                     {/* Divider */}
-// //                     <div className="flex items-center gap-3">
-// //                         <hr className="flex-1 border-gray-300" />
-// //                         <span className="text-gray-500 text-sm">or</span>
-// //                         <hr className="flex-1 border-gray-300" />
-// //                     </div>
-
-// //                     {/* Social Login */}
-// //                     <div className="flex justify-center gap-4">
-// //                         <button
-// //                             onClick={handleGoogleLogin}
-// //                             className="flex items-center gap-2 border rounded-lg px-4 py-2 hover:bg-gray-100 transition"
-// //                         >
-// //                             <FaGoogle className="text-red-500" /> Google
-// //                         </button>
-// //                         <button
-// //                             onClick={handleFacebookLogin}
-// //                             className="flex items-center gap-2 border rounded-lg px-4 py-2 hover:bg-gray-100 transition"
-// //                         >
-// //                             <FaFacebook className="text-blue-600" /> Facebook
-// //                         </button>
-// //                     </div>
-// //                 </div>
-// //             </div>
-// //         </div>
-// //     );
-// // }
-
-
-
-
-
-
-
-// // /* eslint-disable @typescript-eslint/no-explicit-any */
-// // "use client";
-
-// // import { useState, useEffect } from "react";
-// // import { useRouter } from "next/navigation";
-// // import { FaGoogle, FaFacebook, FaEye, FaEyeSlash } from "react-icons/fa";
-// // import { auth, db } from "@/firebase/client";
-// // import { v4 as uuidv4 } from "uuid";
-// // import { useAuth } from "../../authContext";
-// // import axios from "axios";
-// // import {
-// //     signInWithPopup,
-// //     sendPasswordResetEmail,
-// //     createUserWithEmailAndPassword,
-// //     signInWithEmailAndPassword,
-// //     GoogleAuthProvider,
-// //     FacebookAuthProvider,
-// // } from "firebase/auth";
-// // import { doc, getDoc, setDoc } from "firebase/firestore";
-// // import Popup from "../Navbar/Popup";
-
-// // interface LoginPageProps {
-// //     onLoginSuccess?: () => void;
-// // }
-
-// // const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
-
-// // const showPersistentPopup = (message: string, type: string) => {
-// //     // simple reusable persistent popup
-// //     const popup = document.createElement("div");
-// //     popup.textContent = message;
-// //     popup.style.position = "fixed";
-// //     popup.style.bottom = "30px";
-// //     popup.style.left = "50%";
-// //     popup.style.transform = "translateX(-50%)";
-// //     popup.style.background = type === "info" ? "#ffa500" : "#ff4444";
-// //     popup.style.color = "#fff";
-// //     popup.style.padding = "12px 20px";
-// //     popup.style.borderRadius = "8px";
-// //     popup.style.fontSize = "15px";
-// //     popup.style.boxShadow = "0 3px 10px rgba(0,0,0,0.2)";
-// //     popup.id = "persistentPopup";
-// //     document.body.appendChild(popup);
-// // };
-
-// // const closePopup = () => {
-// //     const popup = document.getElementById("persistentPopup");
-// //     if (popup) popup.remove();
-// // };
-
-// // export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
-// //     const { user } = useAuth();
-// //     const router = useRouter();
-
-// //     const [isLogin, setIsLogin] = useState(true);
-// //     const [isLoggingIn, setIsLoggingIn] = useState(false);
-// //     const [email, setEmail] = useState("");
-// //     const [password, setPassword] = useState("");
-// //     const [username, setUsername] = useState("");
-// //     const [showPassword, setShowPassword] = useState(false);
-// //     const [rememberMe, setRememberMe] = useState(false);
-// //     const [popupMessage, setPopupMessage] = useState<string | null>(null);
-// //     const [popupType, setPopupType] = useState<"success" | "error">("success");
-
-// //     // Auto close popup
-// //     useEffect(() => {
-// //         if (popupMessage) {
-// //             const timer = setTimeout(() => setPopupMessage(null), 5000);
-// //             return () => clearTimeout(timer);
-// //         }
-// //     }, [popupMessage]);
-
-// //     // Redirect if already logged in
-// //     useEffect(() => {
-// //         if (user) {
-// //             onLoginSuccess?.();
-// //             router.push("/");
-// //         }
-// //     }, [user, router, onLoginSuccess]);
-
-// //     // 🔹 Show popup helper
-// //     const showPopup = (msg: string, type: "success" | "error") => {
-// //         setPopupMessage(msg);
-// //         setPopupType(type);
-// //     };
-
-// //     // 🔹 Email Login
-// //     const handleEmailLogin = async () => {
-// //         if (!email || !password) return showPopup("Please enter email and password", "error");
-
-// //         setIsLoggingIn(true);
-// //         try {
-// //             await signInWithEmailAndPassword(auth, email, password);
-// //             if (rememberMe) localStorage.setItem("rememberEmail", email);
-// //             showPopup("Login successful!", "success");
-// //             onLoginSuccess?.();
-// //             router.push("/");
-// //         } catch (err: any) {
-// //             showPopup(err.message, "error");
-// //         } finally {
-// //             setIsLoggingIn(false);
-// //         }
-// //     };
-
-// //     // 🔹 Email Signup
-// //     // const handleEmailSignup = async () => {
-// //     //     if (!email.trim() || !username.trim() || !password.trim()) {
-// //     //         return showPopup("Please fill all fields", "error");
-// //     //     }
-
-// //     //     setIsLoggingIn(true);
-// //     //     try {
-// //     //         const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-// //     //         const uid = userCredential.user.uid;
-// //     //         const token = crypto.randomUUID();
-
-// //     //         await setDoc(doc(db, "users", uid), {
-// //     //             email,
-// //     //             username,
-// //     //             verified: false,
-// //     //             verifyToken: token,
-// //     //         });
-
-// //     //         const res = await axios.post(`${baseUrl}/api/sendVerificationEmail`, {
-// //     //             email,
-// //     //             name: username,
-// //     //             token,
-// //     //         });
-
-// //     //         if (res.data.success) showPopup("Verification email sent!", "success");
-// //     //         else throw new Error(res.data.error || "Failed to send email.");
-// //     //     } catch (err: any) {
-// //     //         showPopup(err.message, "error");
-// //     //     } finally {
-// //     //         setIsLoggingIn(false);
-// //     //     }
-// //     // };
-
-// // const handleEmailSignup = async () => {
-// //     if (!email.trim() || !username.trim() || !password.trim()) {
-// //         return showPopup("Please fill all fields", "error");
-// //     }
-
-// //     setIsLoggingIn(true);
-// //     try {
-// //         const token = crypto.randomUUID();
-
-// //         // 🔹 Step 1: Save temporary user record (no Firebase Auth creation yet)
-// //         await setDoc(doc(db, "users", email), {
-// //             email,
-// //             username,
-// //             verified: false,
-// //             verifyToken: token,
-// //         });
-
-// //         // 🔹 Step 2: Send verification email via backend
-// //         const res = await axios.post(`${baseUrl}/api/email/sendVerificationEmail`, {
-// //             email,
-// //             name: username,
-// //             token,
-// //         });
-
-// //         if (res.data.success) {
-// //             // ✅ Step 3: Show persistent popup
-// //             showPersistentPopup(
-// //                 "Verification link sent! Please check your email.",
-// //                 "info"
-// //             );
-// //         } else {
-// //             throw new Error(res.data.error || "Failed to send email.");
-// //         }
-
-// //         // ✅ Step 4: Wait until verified
-// //         const interval = setInterval(async () => {
-// //             const docRef = await getDoc(doc(db, "users", email));
-// //             if (docRef.exists() && docRef.data().verified) {
-// //                 clearInterval(interval);
-// //                 closePopup();
-// //                 showPopup("Email verified! You can now log in.", "success");
-
-// //                 // ✅ Create Firebase Auth user only after verified
-// //                 const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-// //                 const uid = userCredential.user.uid;
-// //                 await setDoc(doc(db, "users", uid), {
-// //                     email,
-// //                     username,
-// //                     verified: true,
-// //                 });
-// //             }
-// //         }, 5000); // check every 5 sec
-
-// //     } catch (err: any) {
-// //         console.error(err);
-// //         showPopup(err.message, "error");
-// //     } finally {
-// //         setIsLoggingIn(false);
-// //     }
-// // };
-
-
-
-
-
-// //     // 🔹 Google Login
-// //     // const handleGoogleLogin = async () => {
-// //     //     setIsLoggingIn(true);
-// //     //     try {
-// //     //         const provider = new GoogleAuthProvider();
-// //     //         const result = await signInWithPopup(auth, provider);
-// //     //         const user = result.user;
-// //     //         const name = user.displayName || "Guest";
-// //     //         const email = user.email;
-// //     //         const token = uuidv4();
-
-// //     //         if (email) {
-// //     //             await axios.post(`${baseUrl}/api/sendVerificationEmail`, {
-// //     //                 email,
-// //     //                 name,
-// //     //                 token,
-// //     //             });
-// //     //         }
-
-// //     //         showPopup("Login successful!", "success");
-// //     //         onLoginSuccess?.();
-// //     //         router.push("/");
-// //     //     } catch (err: any) {
-// //     //         if (err.code === "auth/popup-closed-by-user")
-// //     //             showPopup("Popup closed. Please try again.", "error");
-// //     //         else showPopup(err.message, "error");
-// //     //     } finally {
-// //     //         setIsLoggingIn(false);
-// //     //     }
-// //     // };
-// // // Google Login
-// // const handleGoogleLogin = async () => {
-// //     setIsLoggingIn(true);
-// //     try {
-// //         const provider = new GoogleAuthProvider();
-// //         provider.setCustomParameters({ prompt: "select_account" }); // Always ask account
-// //         const result = await signInWithPopup(auth, provider);
-
-// //         const user = result.user;
-// //         const name = user.displayName || "Guest";
-// //         const email = user.email;
-// //         const token = uuidv4();
-
-// //         if (email) {
-// //             await axios.post(`${baseUrl}/api/email/sendVerificationEmail`, {
-// //                 email,
-// //                 name,
-// //                 token,
-// //             });
-// //         }
-
-// //         showPopup("Login successful!", "success");
-// //         onLoginSuccess?.();
-// //         router.push("/");
-// //     } catch (err: any) {
-// //         console.error(err);
-// //         showPopup(err.message, "error");
-// //     } finally {
-// //         setIsLoggingIn(false);
-// //     }
-// // };
-
-// //     // 🔹 Facebook Login
-// //     const handleFacebookLogin = async () => {
-// //         setIsLoggingIn(true);
-// //         try {
-// //             const provider = new FacebookAuthProvider();
-// //             const result = await signInWithPopup(auth, provider);
-// //             const user = result.user;
-// //             const name = user.displayName || "Guest";
-// //             const email = user.email;
-// //             const token = uuidv4();
-
-// //             if (email) {
-// //                 await axios.post(`${baseUrl}/api/sendVerificationEmail`, {
-// //                     email,
-// //                     name,
-// //                     token,
-// //                 });
-// //             }
-
-// //             showPopup("Login successful!", "success");
-// //             onLoginSuccess?.();
-// //             router.push("/");
-// //         } catch (err: any) {
-// //             if (err.code === "auth/popup-closed-by-user")
-// //                 showPopup("Popup closed. Please try again.", "error");
-// //             else showPopup(err.message, "error");
-// //         } finally {
-// //             setIsLoggingIn(false);
-// //         }
-// //     };
-
-// //     // 🔹 Forgot Password
-// //     const handleForgotPassword = async () => {
-// //         if (!email) return showPopup("Enter your email to reset password", "error");
-
-// //         try {
-// //             await sendPasswordResetEmail(auth, email);
-// //             showPopup("Password reset email sent!", "success");
-// //         } catch (err: any) {
-// //             showPopup(err.message, "error");
-// //         }
-// //     };
-
-// //     // 🔹 Password Strength Checker
-// //     const getPasswordStrength = (pwd: string) => {
-// //         if (pwd.length < 6) return "Weak";
-// //         if (pwd.match(/[A-Z]/) && pwd.match(/[0-9]/)) return "Strong";
-// //         return "Medium";
-// //     };
-
-// //     return (
-// //         <div className="flex items-center justify-center min-h-[70vh] bg-white px-4">
-// //             <div className="relative w-full max-w-md bg-white rounded-2xl shadow-lg">
-// //                 {/* Tabs */}
-// //                 <div className="flex w-full">
-// //                     <button
-// //                         onClick={() => setIsLogin(true)}
-// //                         className={`w-1/2 py-4 font-bold text-lg transition ${isLogin ? "brown-bg text-white" : "bg-white text-gray-800"
-// //                             }`}
-// //                     >
-// //                         Log in
-// //                     </button>
-// //                     <button
-// //                         onClick={() => setIsLogin(false)}
-// //                         className={`w-1/2 py-4 font-bold text-lg transition ${!isLogin ? "brown-bg text-white" : "bg-white text-gray-800"
-// //                             }`}
-// //                     >
-// //                         Sign up
-// //                     </button>
-// //                 </div>
-
-// //                 {/* Popup */}
-// //                 {popupMessage && (
-// //                     <Popup message={popupMessage} type={popupType} onClose={() => setPopupMessage(null)} />
-// //                 )}
-
-// //                 {/* Form */}
-// //                 <div className="px-6 py-4 space-y-4">
-// //                     {!isLogin && (
-// //                         <input
-// //                             type="text"
-// //                             placeholder="Username"
-// //                             value={username}
-// //                             onChange={(e) => setUsername(e.target.value)}
-// //                             className="w-full border rounded-lg p-3 outline-none focus:ring-2 focus:ring-brown-500"
-// //                         />
-// //                     )}
-
-// //                     <input
-// //                         type="email"
-// //                         placeholder="Email"
-// //                         value={email}
-// //                         onChange={(e) => setEmail(e.target.value)}
-// //                         className="w-full border rounded-lg p-3 outline-none focus:ring-2 focus:ring-brown-500"
-// //                     />
-
-// //                     <div className="relative">
-// //                         <input
-// //                             type={showPassword ? "text" : "password"}
-// //                             placeholder="Password"
-// //                             value={password}
-// //                             onChange={(e) => setPassword(e.target.value)}
-// //                             className="w-full border rounded-lg p-3 outline-none focus:ring-2 focus:ring-brown-500"
-// //                         />
-// //                         <button
-// //                             onClick={() => setShowPassword(!showPassword)}
-// //                             type="button"
-// //                             className="absolute right-4 top-3 text-gray-500"
-// //                         >
-// //                             {showPassword ? <FaEyeSlash /> : <FaEye />}
-// //                         </button>
-// //                     </div>
-
-// //                     {!isLogin && (
-// //                         <p className="text-sm text-gray-500">
-// //                             Password strength:{" "}
-// //                             <span
-// //                                 className={
-// //                                     getPasswordStrength(password) === "Weak"
-// //                                         ? "text-red-500"
-// //                                         : getPasswordStrength(password) === "Medium"
-// //                                             ? "text-yellow-500"
-// //                                             : "text-green-600"
-// //                                 }
-// //                             >
-// //                                 {getPasswordStrength(password)}
-// //                             </span>
-// //                         </p>
-// //                     )}
-
-// //                     {isLogin && (
-// //                         <div className="flex justify-between items-center text-sm">
-// //                             <label className="flex items-center gap-2">
-// //                                 <input
-// //                                     type="checkbox"
-// //                                     checked={rememberMe}
-// //                                     onChange={(e) => setRememberMe(e.target.checked)}
-// //                                 />
-// //                                 Remember me
-// //                             </label>
-// //                             <button onClick={handleForgotPassword} className="text-brown-600 hover:underline">
-// //                                 Forgot Password?
-// //                             </button>
-// //                         </div>
-// //                     )}
-
-// //                     <button
-// //                         onClick={isLogin ? handleEmailLogin : handleEmailSignup}
-// //                         disabled={isLoggingIn}
-// //                         className="w-full brown-bg text-white py-3 rounded-lg font-bold hover:opacity-90 transition"
-// //                     >
-// //                         {isLoggingIn ? "Processing..." : isLogin ? "Log In" : "Create Account"}
-// //                     </button>
-
-// //                     <div className="flex items-center gap-3">
-// //                         <hr className="flex-1 border-gray-300" />
-// //                         <span className="text-gray-500 text-sm">or</span>
-// //                         <hr className="flex-1 border-gray-300" />
-// //                     </div>
-
-// //                     <div className="flex justify-center gap-4">
-// //                         <button
-// //                             onClick={handleGoogleLogin}
-// //                             className="flex items-center gap-2 border rounded-lg px-4 py-2 hover:bg-gray-100 transition"
-// //                         >
-// //                             <FaGoogle className="text-red-500" /> Google
-// //                         </button>
-// //                         <button
-// //                             onClick={handleFacebookLogin}
-// //                             className="flex items-center gap-2 border rounded-lg px-4 py-2 hover:bg-gray-100 transition"
-// //                         >
-// //                             <FaFacebook className="text-blue-600" /> Facebook
-// //                         </button>
-// //                     </div>
-// //                 </div>
-// //             </div>
-// //         </div>
-// //     );
-// // }
-
-
-
-
-
-// // /* eslint-disable @typescript-eslint/no-explicit-any */
-// // "use client";
-
-// // import { useState, useEffect } from "react";
-// // import { useRouter } from "next/navigation";
-// // import { FaGoogle, FaFacebook, FaEye, FaEyeSlash } from "react-icons/fa";
-// // import { auth, db } from "@/firebase/client";
-// // import { v4 as uuidv4 } from "uuid";
-// // import { useAuth } from "../../authContext";
-// // import axios from "axios";
-// // import {
-// //     signInWithPopup,
-// //     sendPasswordResetEmail,
-// //     createUserWithEmailAndPassword,
-// //     signInWithEmailAndPassword,
-// //     GoogleAuthProvider,
-// //     FacebookAuthProvider,
-// // } from "firebase/auth";
-// // import { doc, getDoc, setDoc } from "firebase/firestore";
-// // import Popup from "../Navbar/Popup";
-
-// // interface LoginPageProps {
-// //     onLoginSuccess?: () => void;
-// // }
-
-// // const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
-
-// // const showPersistentPopup = (message: string, type: string) => {
-// //     const popup = document.createElement("div");
-// //     popup.textContent = message;
-// //     popup.style.position = "fixed";
-// //     popup.style.bottom = "30px";
-// //     popup.style.left = "50%";
-// //     popup.style.transform = "translateX(-50%)";
-// //     popup.style.background = type === "info" ? "#ffa500" : "#ff4444";
-// //     popup.style.color = "#fff";
-// //     popup.style.padding = "12px 20px";
-// //     popup.style.borderRadius = "8px";
-// //     popup.style.fontSize = "15px";
-// //     popup.style.boxShadow = "0 3px 10px rgba(0,0,0,0.2)";
-// //     popup.id = "persistentPopup";
-// //     document.body.appendChild(popup);
-// // };
-
-// // const closePopup = () => {
-// //     const popup = document.getElementById("persistentPopup");
-// //     if (popup) popup.remove();
-// // };
-
-// // export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
-// //     const { user } = useAuth();
-// //     const router = useRouter();
-
-// //     const [isLogin, setIsLogin] = useState(true);
-// //     const [isLoggingIn, setIsLoggingIn] = useState(false);
-// //     const [email, setEmail] = useState("");
-// //     const [password, setPassword] = useState("");
-// //     const [username, setUsername] = useState("");
-// //     const [showPassword, setShowPassword] = useState(false);
-// //     const [rememberMe, setRememberMe] = useState(false);
-// //     const [popupMessage, setPopupMessage] = useState<string | null>(null);
-// //     const [popupType, setPopupType] = useState<"success" | "error">("success");
-
-// //     useEffect(() => {
-// //         if (popupMessage) {
-// //             const timer = setTimeout(() => setPopupMessage(null), 5000);
-// //             return () => clearTimeout(timer);
-// //         }
-// //     }, [popupMessage]);
-
-// //     useEffect(() => {
-// //         if (user) {
-// //             onLoginSuccess?.();
-// //             router.push("/");
-// //         }
-// //     }, [user, router, onLoginSuccess]);
-
-// //     const showPopup = (msg: string, type: "success" | "error") => {
-// //         setPopupMessage(msg);
-// //         setPopupType(type);
-// //     };
-
-// //     // 🔹 LOGIN (only for verified users)
-// //     const handleEmailLogin = async () => {
-// //         if (!email || !password) return showPopup("Please enter email and password", "error");
-
-// //         setIsLoggingIn(true);
-// //         try {
-// //             // 🔍 Check Firestore verification first
-// //             const userDoc = await getDoc(doc(db, "users", email));
-// //             if (!userDoc.exists() || !userDoc.data().verified) {
-// //                 return showPopup("Please verify your email before logging in.", "error");
-// //             }
-
-// //             await signInWithEmailAndPassword(auth, email, password);
-// //             if (rememberMe) localStorage.setItem("rememberEmail", email);
-// //             showPopup("Login successful!", "success");
-// //             onLoginSuccess?.();
-// //             router.push("/");
-// //         } catch (err: any) {
-// //             showPopup(err.message, "error");
-// //         } finally {
-// //             setIsLoggingIn(false);
-// //         }
-// //     };
-
-// //     // 🔹 SIGNUP (with email verification)
-// //     const handleEmailSignup = async () => {
-// //         if (!email.trim() || !username.trim() || !password.trim()) {
-// //             return showPopup("Please fill all fields", "error");
-// //         }
-
-// //         setIsLoggingIn(true);
-// //         try {
-// //             const token = crypto.randomUUID();
-
-// //             // Step 1: Save pending record
-// //             await setDoc(doc(db, "users", email), {
-// //                 email,
-// //                 username,
-// //                 verified: false,
-// //                 verifyToken: token,
-// //             });
-
-// //             // Step 2: Send verification email
-// //             const res = await axios.post(`${baseUrl}/api/email/sendVerificationEmail`, {
-// //                 email,
-// //                 name: username,
-// //                 token,
-// //             });
-
-// //             if (res.data.success) {
-// //                 showPersistentPopup("Verification link sent! Check your email.", "info");
-// //             } else {
-// //                 throw new Error(res.data.error || "Failed to send email.");
-// //             }
-
-// //             // Step 3: Poll Firestore for verification
-// //             const interval = setInterval(async () => {
-// //                 const docRef = await getDoc(doc(db, "users", email));
-// //                 if (docRef.exists() && docRef.data().verified) {
-// //                     clearInterval(interval);
-// //                     closePopup();
-// //                     showPopup("Email verified! You can now log in.", "success");
-
-// //                     // Step 4: Create Firebase Auth user after verification
-// //                     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-// //                     const uid = userCredential.user.uid;
-// //                     await setDoc(doc(db, "users", uid), {
-// //                         email,
-// //                         username,
-// //                         verified: true,
-// //                     });
-// //                 }
-// //             }, 5000);
-// //         } catch (err: any) {
-// //             console.error(err);
-// //             showPopup(err.message, "error");
-// //         } finally {
-// //             setIsLoggingIn(false);
-// //         }
-// //     };
-
-// //     // 🔹 Google Login
-// //     const handleGoogleLogin = async () => {
-// //         setIsLoggingIn(true);
-// //         try {
-// //             const provider = new GoogleAuthProvider();
-// //             provider.setCustomParameters({ prompt: "select_account" });
-// //             const result = await signInWithPopup(auth, provider);
-
-// //             const user = result.user;
-// //             const name = user.displayName || "Guest";
-// //             const email = user.email;
-// //             const token = uuidv4();
-
-// //             if (email) {
-// //                 await axios.post(`${baseUrl}/api/email/sendVerificationEmail`, {
-// //                     email,
-// //                     name,
-// //                     token,
-// //                 });
-// //             }
-
-// //             showPopup("Login successful!", "success");
-// //             onLoginSuccess?.();
-// //             router.push("/");
-// //         } catch (err: any) {
-// //             console.error(err);
-// //             showPopup(err.message, "error");
-// //         } finally {
-// //             setIsLoggingIn(false);
-// //         }
-// //     };
-
-// //     const handleFacebookLogin = async () => {
-// //         setIsLoggingIn(true);
-// //         try {
-// //             const provider = new FacebookAuthProvider();
-// //             const result = await signInWithPopup(auth, provider);
-// //             const user = result.user;
-// //             const name = user.displayName || "Guest";
-// //             const email = user.email;
-// //             const token = uuidv4();
-
-// //             if (email) {
-// //                 await axios.post(`${baseUrl}/api/email/sendVerificationEmail`, {
-// //                     email,
-// //                     name,
-// //                     token,
-// //                 });
-// //             }
-
-// //             showPopup("Login successful!", "success");
-// //             onLoginSuccess?.();
-// //             router.push("/");
-// //         } catch (err: any) {
-// //             if (err.code === "auth/popup-closed-by-user")
-// //                 showPopup("Popup closed. Please try again.", "error");
-// //             else showPopup(err.message, "error");
-// //         } finally {
-// //             setIsLoggingIn(false);
-// //         }
-// //     };
-
-// //     const handleForgotPassword = async () => {
-// //         if (!email) return showPopup("Enter your email to reset password", "error");
-// //         try {
-// //             await sendPasswordResetEmail(auth, email);
-// //             showPopup("Password reset email sent!", "success");
-// //         } catch (err: any) {
-// //             showPopup(err.message, "error");
-// //         }
-// //     };
-
-// //     const getPasswordStrength = (pwd: string) => {
-// //         if (pwd.length < 6) return "Weak";
-// //         if (pwd.match(/[A-Z]/) && pwd.match(/[0-9]/)) return "Strong";
-// //         return "Medium";
-// //     };
-
-// //     return (
-// //         <div className="flex items-center justify-center min-h-[70vh] bg-white px-4">
-// //             <div className="relative w-full max-w-md bg-white rounded-2xl shadow-lg">
-// //                 {/* Tabs */}
-// //                 <div className="flex w-full">
-// //                     <button
-// //                         onClick={() => setIsLogin(true)}
-// //                         className={`w-1/2 py-4 font-bold text-lg transition ${isLogin ? "brown-bg text-white" : "bg-white text-gray-800"
-// //                             }`}
-// //                     >
-// //                         Log in
-// //                     </button>
-// //                     <button
-// //                         onClick={() => setIsLogin(false)}
-// //                         className={`w-1/2 py-4 font-bold text-lg transition ${!isLogin ? "brown-bg text-white" : "bg-white text-gray-800"
-// //                             }`}
-// //                     >
-// //                         Sign up
-// //                     </button>
-// //                 </div>
-
-// //                 {popupMessage && (
-// //                     <Popup message={popupMessage} type={popupType} onClose={() => setPopupMessage(null)} />
-// //                 )}
-
-// //                 {/* Form */}
-// //                 <div className="px-6 py-4 space-y-4">
-// //                     {!isLogin && (
-// //                         <input
-// //                             type="text"
-// //                             placeholder="Username"
-// //                             value={username}
-// //                             onChange={(e) => setUsername(e.target.value)}
-// //                             className="w-full border rounded-lg p-3 outline-none focus:ring-2 focus:ring-brown-500"
-// //                         />
-// //                     )}
-
-// //                     <input
-// //                         type="email"
-// //                         placeholder="Email"
-// //                         value={email}
-// //                         onChange={(e) => setEmail(e.target.value)}
-// //                         className="w-full border rounded-lg p-3 outline-none focus:ring-2 focus:ring-brown-500"
-// //                     />
-
-// //                     <div className="relative">
-// //                         <input
-// //                             type={showPassword ? "text" : "password"}
-// //                             placeholder="Password"
-// //                             value={password}
-// //                             onChange={(e) => setPassword(e.target.value)}
-// //                             className="w-full border rounded-lg p-3 outline-none focus:ring-2 focus:ring-brown-500"
-// //                         />
-// //                         <button
-// //                             onClick={() => setShowPassword(!showPassword)}
-// //                             type="button"
-// //                             className="absolute right-4 top-3 text-gray-500"
-// //                         >
-// //                             {showPassword ? <FaEyeSlash /> : <FaEye />}
-// //                         </button>
-// //                     </div>
-
-// //                     {!isLogin && (
-// //                         <p className="text-sm text-gray-500">
-// //                             Password strength:{" "}
-// //                             <span
-// //                                 className={
-// //                                     getPasswordStrength(password) === "Weak"
-// //                                         ? "text-red-500"
-// //                                         : getPasswordStrength(password) === "Medium"
-// //                                             ? "text-yellow-500"
-// //                                             : "text-green-600"
-// //                                 }
-// //                             >
-// //                                 {getPasswordStrength(password)}
-// //                             </span>
-// //                         </p>
-// //                     )}
-
-// //                     {isLogin && (
-// //                         <div className="flex justify-between items-center text-sm">
-// //                             <label className="flex items-center gap-2">
-// //                                 <input
-// //                                     type="checkbox"
-// //                                     checked={rememberMe}
-// //                                     onChange={(e) => setRememberMe(e.target.checked)}
-// //                                 />
-// //                                 Remember me
-// //                             </label>
-// //                             <button onClick={handleForgotPassword} className="text-brown-600 hover:underline">
-// //                                 Forgot Password?
-// //                             </button>
-// //                         </div>
-// //                     )}
-
-// //                     <button
-// //                         onClick={isLogin ? handleEmailLogin : handleEmailSignup}
-// //                         disabled={isLoggingIn}
-// //                         className="w-full brown-bg text-white py-3 rounded-lg font-bold hover:opacity-90 transition"
-// //                     >
-// //                         {isLoggingIn ? "Processing..." : isLogin ? "Log In" : "Create Account"}
-// //                     </button>
-
-// //                     <div className="flex items-center gap-3">
-// //                         <hr className="flex-1 border-gray-300" />
-// //                         <span className="text-gray-500 text-sm">or</span>
-// //                         <hr className="flex-1 border-gray-300" />
-// //                     </div>
-
-// //                     <div className="flex justify-center gap-4">
-// //                         <button
-// //                             onClick={handleGoogleLogin}
-// //                             className="flex items-center gap-2 border rounded-lg px-4 py-2 hover:bg-gray-100 transition"
-// //                         >
-// //                             <FaGoogle className="text-red-500" /> Google
-// //                         </button>
-// //                         <button
-// //                             onClick={handleFacebookLogin}
-// //                             className="flex items-center gap-2 border rounded-lg px-4 py-2 hover:bg-gray-100 transition"
-// //                         >
-// //                             <FaFacebook className="text-blue-600" /> Facebook
-// //                         </button>
-// //                     </div>
-// //                 </div>
-// //             </div>
-// //         </div>
-// //     );
-// // }
-
-
-
-
 
 
 
@@ -2169,40 +17,17 @@
 //     sendPasswordResetEmail,
 //     createUserWithEmailAndPassword,
 //     signInWithEmailAndPassword,
-//     sendEmailVerification,
 //     GoogleAuthProvider,
 //     FacebookAuthProvider,
 // } from "firebase/auth";
-// import { doc, getDoc, setDoc } from "firebase/firestore";
+// import { doc, setDoc } from "firebase/firestore";
 // import Popup from "../Navbar/Popup";
 
 // interface LoginPageProps {
 //     onLoginSuccess?: () => void;
 // }
 
-// const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
-
-// const showPersistentPopup = (message: string, type: string) => {
-//     const popup = document.createElement("div");
-//     popup.textContent = message;
-//     popup.style.position = "fixed";
-//     popup.style.bottom = "30px";
-//     popup.style.left = "50%";
-//     popup.style.transform = "translateX(-50%)";
-//     popup.style.background = type === "info" ? "#ffa500" : "#ff4444";
-//     popup.style.color = "#fff";
-//     popup.style.padding = "12px 20px";
-//     popup.style.borderRadius = "8px";
-//     popup.style.fontSize = "15px";
-//     popup.style.boxShadow = "0 3px 10px rgba(0,0,0,0.2)";
-//     popup.id = "persistentPopup";
-//     document.body.appendChild(popup);
-// };
-
-// const closePopup = () => {
-//     const popup = document.getElementById("persistentPopup");
-//     if (popup) popup.remove();
-// };
+// const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
 
 // export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
 //     const { user } = useAuth();
@@ -2218,6 +43,7 @@
 //     const [popupMessage, setPopupMessage] = useState<string | null>(null);
 //     const [popupType, setPopupType] = useState<"success" | "error">("success");
 
+//     // Auto close popup
 //     useEffect(() => {
 //         if (popupMessage) {
 //             const timer = setTimeout(() => setPopupMessage(null), 5000);
@@ -2225,6 +51,7 @@
 //         }
 //     }, [popupMessage]);
 
+//     // Redirect if already logged in
 //     useEffect(() => {
 //         if (user) {
 //             onLoginSuccess?.();
@@ -2232,33 +59,19 @@
 //         }
 //     }, [user, router, onLoginSuccess]);
 
+//     // 🔹 Show popup helper
 //     const showPopup = (msg: string, type: "success" | "error") => {
 //         setPopupMessage(msg);
 //         setPopupType(type);
 //     };
 
-//     // ✅ LOGIN — allow only verified users
+//     // 🔹 Email Login
 //     const handleEmailLogin = async () => {
-//         if (!email || !password)
-//             return showPopup("Please enter email and password", "error");
+//         if (!email || !password) return showPopup("Please enter email and password", "error");
 
 //         setIsLoggingIn(true);
 //         try {
-//             const userDoc = await getDoc(doc(db, "users", email));
-//             if (!userDoc.exists() || !userDoc.data().verified) {
-//                 return showPopup("Please verify your email before logging in.", "error");
-//             }
-
-//             const userCredential = await signInWithEmailAndPassword(auth, email, password);
-//             const firebaseUser = userCredential.user;
-
-//             // Firebase verification double-check
-//             if (!firebaseUser.emailVerified) {
-//                 showPopup("Please verify your email using the link sent to you.", "error");
-//                 await auth.signOut();
-//                 return;
-//             }
-
+//             await signInWithEmailAndPassword(auth, email, password);
 //             if (rememberMe) localStorage.setItem("rememberEmail", email);
 //             showPopup("Login successful!", "success");
 //             onLoginSuccess?.();
@@ -2270,7 +83,7 @@
 //         }
 //     };
 
-//     // ✅ SIGNUP — save pending user + Brevo + Firebase verification
+//     // 🔹 Email Signup
 //     const handleEmailSignup = async () => {
 //         if (!email.trim() || !username.trim() || !password.trim()) {
 //             return showPopup("Please fill all fields", "error");
@@ -2278,76 +91,68 @@
 
 //         setIsLoggingIn(true);
 //         try {
+//             const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+//             const uid = userCredential.user.uid;
 //             const token = crypto.randomUUID();
 
-//             // Step 1: Save Firestore record as unverified
-//             await setDoc(doc(db, "users", email), {
+//             await setDoc(doc(db, "users", uid), {
 //                 email,
 //                 username,
 //                 verified: false,
 //                 verifyToken: token,
 //             });
 
-//             // Step 2: Send Brevo verification mail via backend
-//             const res = await axios.post(`${baseUrl}/api/email/sendVerificationEmail`, {
+//             const res = await axios.post(`${baseUrl}/api/sendVerificationEmail`, {
 //                 email,
 //                 name: username,
 //                 token,
 //             });
 
-//             if (res.data.success) {
-//                 showPersistentPopup("Verification link sent! Check your email.", "info");
-//             } else {
-//                 throw new Error(res.data.error || "Failed to send verification email.");
-//             }
-
-//             // Step 3: Create Firebase Auth user (in disabled login state)
-//             // const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-//             const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-//             const user = userCredential.user;
-//             await sendEmailVerification(user);
-//             alert("Verification email sent. Please verify before login.");
-//             // Immediately logout unverified user
-//             await auth.signOut();
-
-//             alert("Verification link sent to your email. Please verify before login.");
-
-//             const firebaseUser = userCredential.user;
-
-//             // Send Firebase’s native verification too (extra layer)
-//             await sendEmailVerification(firebaseUser);
-
-//             // Step 4: Poll Firestore until verified
-//             const interval = setInterval(async () => {
-//                 const docRef = await getDoc(doc(db, "users", email));
-//                 if (docRef.exists() && docRef.data().verified) {
-//                     clearInterval(interval);
-//                     closePopup();
-//                     showPopup("✅ Email verified! You can now log in.", "success");
-
-//                     // Update Firestore with uid
-//                     const uid = firebaseUser.uid;
-//                     await setDoc(doc(db, "users", uid), {
-//                         email,
-//                         username,
-//                         verified: true,
-//                     });
-//                 }
-//             }, 5000);
+//             if (res.data.success) showPopup("Verification email sent!", "success");
+//             else throw new Error(res.data.error || "Failed to send email.");
 //         } catch (err: any) {
-//             console.error("Signup Error:", err);
 //             showPopup(err.message, "error");
 //         } finally {
 //             setIsLoggingIn(false);
 //         }
 //     };
 
-//     // ✅ Google Login
+//     // 🔹 Google Login
+//     // const handleGoogleLogin = async () => {
+//     //     setIsLoggingIn(true);
+//     //     try {
+//     //         const provider = new GoogleAuthProvider();
+//     //         const result = await signInWithPopup(auth, provider);
+//     //         const user = result.user;
+//     //         const name = user.displayName || "Guest";
+//     //         const email = user.email;
+//     //         const token = uuidv4();
+
+//     //         if (email) {
+//     //             await axios.post(`${baseUrl}/api/sendVerificationEmail`, {
+//     //                 email,
+//     //                 name,
+//     //                 token,
+//     //             });
+//     //         }
+
+//     //         showPopup("Login successful!", "success");
+//     //         onLoginSuccess?.();
+//     //         router.push("/");
+//     //     } catch (err: any) {
+//     //         if (err.code === "auth/popup-closed-by-user")
+//     //             showPopup("Popup closed. Please try again.", "error");
+//     //         else showPopup(err.message, "error");
+//     //     } finally {
+//     //         setIsLoggingIn(false);
+//     //     }
+//     // };
+//     // Google Login
 //     const handleGoogleLogin = async () => {
 //         setIsLoggingIn(true);
 //         try {
 //             const provider = new GoogleAuthProvider();
-//             provider.setCustomParameters({ prompt: "select_account" });
+//             provider.setCustomParameters({ prompt: "select_account" }); // Always ask account
 //             const result = await signInWithPopup(auth, provider);
 
 //             const user = result.user;
@@ -2374,7 +179,7 @@
 //         }
 //     };
 
-//     // ✅ Facebook Login
+//     // 🔹 Facebook Login
 //     const handleFacebookLogin = async () => {
 //         setIsLoggingIn(true);
 //         try {
@@ -2386,7 +191,7 @@
 //             const token = uuidv4();
 
 //             if (email) {
-//                 await axios.post(`${baseUrl}/api/email/sendVerificationEmail`, {
+//                 await axios.post(`${baseUrl}/api/sendVerificationEmail`, {
 //                     email,
 //                     name,
 //                     token,
@@ -2405,9 +210,10 @@
 //         }
 //     };
 
-//     // ✅ Forgot Password
+//     // 🔹 Forgot Password
 //     const handleForgotPassword = async () => {
 //         if (!email) return showPopup("Enter your email to reset password", "error");
+
 //         try {
 //             await sendPasswordResetEmail(auth, email);
 //             showPopup("Password reset email sent!", "success");
@@ -2416,6 +222,7 @@
 //         }
 //     };
 
+//     // 🔹 Password Strength Checker
 //     const getPasswordStrength = (pwd: string) => {
 //         if (pwd.length < 6) return "Weak";
 //         if (pwd.match(/[A-Z]/) && pwd.match(/[0-9]/)) return "Strong";
@@ -2443,12 +250,9 @@
 //                     </button>
 //                 </div>
 
+//                 {/* Popup */}
 //                 {popupMessage && (
-//                     <Popup
-//                         message={popupMessage}
-//                         type={popupType}
-//                         onClose={() => setPopupMessage(null)}
-//                     />
+//                     <Popup message={popupMessage} type={popupType} onClose={() => setPopupMessage(null)} />
 //                 )}
 
 //                 {/* Form */}
@@ -2515,10 +319,7 @@
 //                                 />
 //                                 Remember me
 //                             </label>
-//                             <button
-//                                 onClick={handleForgotPassword}
-//                                 className="text-brown-600 hover:underline"
-//                             >
+//                             <button onClick={handleForgotPassword} className="text-brown-600 hover:underline">
 //                                 Forgot Password?
 //                             </button>
 //                         </div>
@@ -2529,11 +330,7 @@
 //                         disabled={isLoggingIn}
 //                         className="w-full brown-bg text-white py-3 rounded-lg font-bold hover:opacity-90 transition"
 //                     >
-//                         {isLoggingIn
-//                             ? "Processing..."
-//                             : isLogin
-//                                 ? "Log In"
-//                                 : "Create Account"}
+//                         {isLoggingIn ? "Processing..." : isLogin ? "Log In" : "Create Account"}
 //                     </button>
 
 //                     <div className="flex items-center gap-3">
@@ -2561,6 +358,11 @@
 //         </div>
 //     );
 // }
+
+
+
+
+
 
 
 
@@ -2606,6 +408,39 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
     const [popupMessage, setPopupMessage] = useState<string | null>(null);
     const [popupType, setPopupType] = useState<"success" | "error">("success");
 
+    // 🔹 Add these new states near the top (after other useState hooks)
+    const [showOtpPopup, setShowOtpPopup] = useState(false);
+    const [otp, setOtp] = useState("");
+    const [isVerifying, setIsVerifying] = useState(false);
+
+    // 🔹 Function to handle OTP verification
+    const handleVerifyOtp = async () => {
+        if (!otp.trim()) return showPopup("Enter your OTP", "error");
+
+        setIsVerifying(true);
+        try {
+            const uid = auth.currentUser?.uid;
+            const res = await axios.post(`${baseUrl}/api/email/verifyOtp`, {
+                email,
+                uid,
+                otp,
+            });
+
+            if (res.data.success) {
+                showPopup("Email verified successfully!", "success");
+                setShowOtpPopup(false);
+                router.push("/");
+            } else {
+                throw new Error(res.data.error || "Invalid OTP");
+            }
+        } catch (err: any) {
+            showPopup(err.message, "error");
+        } finally {
+            setIsVerifying(false);
+        }
+    };
+
+
     // Auto close popup
     useEffect(() => {
         if (popupMessage) {
@@ -2647,6 +482,39 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
     };
 
     // 🔹 Email Signup
+    // const handleEmailSignup = async () => {
+    //     if (!email.trim() || !username.trim() || !password.trim()) {
+    //         return showPopup("Please fill all fields", "error");
+    //     }
+
+    //     setIsLoggingIn(true);
+    //     try {
+    //         const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+    //         const uid = userCredential.user.uid;
+    //         const token = crypto.randomUUID();
+
+    //         await setDoc(doc(db, "users", uid), {
+    //             email,
+    //             username,
+    //             verified: false,
+    //             verifyToken: token,
+    //         });
+
+    //         const res = await axios.post(`${baseUrl}/api/sendVerificationEmail`, {
+    //             email,
+    //             name: username,
+    //             token,
+    //         });
+
+    //         if (res.data.success) showPopup("Verification email sent!", "success");
+    //         else throw new Error(res.data.error || "Failed to send email.");
+    //     } catch (err: any) {
+    //         showPopup(err.message, "error");
+    //     } finally {
+    //         setIsLoggingIn(false);
+    //     }
+    // };
+    // 🔹 Email Signup with OTP popup flow
     const handleEmailSignup = async () => {
         if (!email.trim() || !username.trim() || !password.trim()) {
             return showPopup("Please fill all fields", "error");
@@ -2656,23 +524,20 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
         try {
             const userCredential = await createUserWithEmailAndPassword(auth, email, password);
             const uid = userCredential.user.uid;
-            const token = crypto.randomUUID();
 
-            await setDoc(doc(db, "users", uid), {
-                email,
-                username,
-                verified: false,
-                verifyToken: token,
-            });
-
-            const res = await axios.post(`${baseUrl}/api/sendOtp`, {
+            // Step 1: Request backend to send OTP
+            const otpResponse = await axios.post(`${baseUrl}/api/email/sendOtp`, {
                 email,
                 name: username,
-                token,
+                uid,
             });
 
-            if (res.data.success) showPopup("Verification email sent!", "success");
-            else throw new Error(res.data.error || "Failed to send email.");
+            if (otpResponse.data.success) {
+                showPopup("OTP sent to your email!", "success");
+                setShowOtpPopup(true); // 🔹 Show OTP popup next
+            } else {
+                throw new Error(otpResponse.data.error || "Failed to send OTP");
+            }
         } catch (err: any) {
             showPopup(err.message, "error");
         } finally {
@@ -2724,7 +589,7 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
             const token = uuidv4();
 
             if (email) {
-                await axios.post(`${baseUrl}/api/email/sendOtp`, {
+                await axios.post(`${baseUrl}/api/email/sendVerificationEmail`, {
                     email,
                     name,
                     token,
@@ -2754,7 +619,7 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
             const token = uuidv4();
 
             if (email) {
-                await axios.post(`${baseUrl}/api/sendOtp`, {
+                await axios.post(`${baseUrl}/api/sendVerificationEmail`, {
                     email,
                     name,
                     token,
@@ -2918,6 +783,39 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
                     </div>
                 </div>
             </div>
+            {/* OTP Verification Popup */}
+            {showOtpPopup && (
+                <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                    <div className="bg-white rounded-xl shadow-lg p-6 w-[90%] max-w-sm text-center">
+                        <h2 className="text-xl font-bold mb-4 text-gray-800">Verify Your Email</h2>
+                        <p className="text-gray-600 mb-3">Enter the 6-digit OTP sent to your email.</p>
+                        <input
+                            type="text"
+                            maxLength={6}
+                            value={otp}
+                            onChange={(e) => setOtp(e.target.value)}
+                            className="border border-gray-300 w-full rounded-lg text-center py-2 text-lg tracking-widest font-semibold focus:ring-2 focus:ring-brown-500 outline-none"
+                            placeholder="------"
+                        />
+                        <div className="flex justify-center gap-3 mt-5">
+                            <button
+                                onClick={handleVerifyOtp}
+                                disabled={isVerifying}
+                                className="brown-bg text-white px-5 py-2 rounded-lg font-bold hover:opacity-90 transition"
+                            >
+                                {isVerifying ? "Verifying..." : "Verify OTP"}
+                            </button>
+                            <button
+                                onClick={() => setShowOtpPopup(false)}
+                                className="border border-gray-400 px-5 py-2 rounded-lg text-gray-700 hover:bg-gray-100"
+                            >
+                                Cancel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
         </div>
     );
 }
@@ -2926,760 +824,3 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
 
 
 
-
-
-// /* eslint-disable @typescript-eslint/no-explicit-any */
-// "use client";
-
-// import { useState, useEffect } from "react";
-// import { useRouter } from "next/navigation";
-// import { FaGoogle, FaFacebook, FaEye, FaEyeSlash } from "react-icons/fa";
-// import { auth, db } from "@/firebase/client";
-// import { v4 as uuidv4 } from "uuid";
-// import { useAuth } from "../../authContext";
-// import axios from "axios";
-// import {
-//     signInWithPopup,
-//     sendPasswordResetEmail,
-//     createUserWithEmailAndPassword,
-//     signInWithEmailAndPassword,
-//     GoogleAuthProvider,
-//     FacebookAuthProvider,
-//     Auth,
-//     signOut as firebaseSignOut,
-// } from "firebase/auth";
-// import { doc, getDoc, setDoc } from "firebase/firestore";
-// import Popup from "../Navbar/Popup";
-
-// interface LoginPageProps {
-//     onLoginSuccess?: () => void;
-// }
-
-// const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
-
-// const showPersistentPopup = (message: string, type: "info" | "error" | "success") => {
-//     const popup = document.createElement("div");
-//     popup.textContent = message;
-//     popup.style.position = "fixed";
-//     popup.style.bottom = "30px";
-//     popup.style.left = "50%";
-//     popup.style.transform = "translateX(-50%)";
-//     popup.style.background =
-//         type === "info" ? "#ffa500" : type === "error" ? "#ff4444" : "#28a745";
-//     popup.style.color = "#fff";
-//     popup.style.padding = "12px 20px";
-//     popup.style.borderRadius = "8px";
-//     popup.style.fontSize = "15px";
-//     popup.style.boxShadow = "0 3px 10px rgba(0,0,0,0.2)";
-//     popup.id = "persistentPopup";
-//     document.body.appendChild(popup);
-// };
-
-// const closePopup = () => {
-//     const popup = document.getElementById("persistentPopup");
-//     if (popup) popup.remove();
-// };
-
-// export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
-//     const { user } = useAuth();
-//     const router = useRouter();
-
-//     const [isLogin, setIsLogin] = useState(true);
-//     const [isLoggingIn, setIsLoggingIn] = useState(false);
-//     const [email, setEmail] = useState("");
-//     const [password, setPassword] = useState("");
-//     const [username, setUsername] = useState("");
-//     const [showPassword, setShowPassword] = useState(false);
-//     const [rememberMe, setRememberMe] = useState(false);
-//     const [popupMessage, setPopupMessage] = useState<string | null>(null);
-//     const [popupType, setPopupType] = useState<"success" | "error" | "info">("success");
-
-//     // ✅ OTP Verification states
-//     const [signupInProgress, setSignupInProgress] = useState(false);
-//     const [otpModalOpen, setOtpModalOpen] = useState(false);
-//     const [signupUid, setSignupUid] = useState("");
-//     const [otpCode, setOtpCode] = useState("");
-
-//     useEffect(() => {
-//         // Prevent redirect during OTP flow
-//         if (user && !signupInProgress) {
-//             onLoginSuccess?.();
-//             router.push("/");
-//         }
-//     }, [user, router, onLoginSuccess, signupInProgress]);
-
-//     useEffect(() => {
-//         if (popupMessage) {
-//             const timer = setTimeout(() => setPopupMessage(null), 5000);
-//             return () => clearTimeout(timer);
-//         }
-//     }, [popupMessage]);
-
-//     const showPopup = (msg: string, type: "success" | "error" | "info") => {
-//         setPopupMessage(msg);
-//         setPopupType(type);
-//     };
-
-//     // ✅ LOGIN FUNCTION
-//     const handleEmailLogin = async () => {
-//         if (!email || !password) return showPopup("Please enter email and password", "error");
-//         setIsLoggingIn(true);
-//         try {
-//             const userDoc = await getDoc(doc(db, "users", email));
-//             if (!userDoc.exists() || !userDoc.data().verified) {
-//                 return showPopup("Please verify your email before logging in.", "error");
-//             }
-
-//             const userCredential = await signInWithEmailAndPassword(auth, email, password);
-//             const firebaseUser = userCredential.user;
-//             if (!firebaseUser.emailVerified) {
-//                 showPopup("Please verify your email using the link sent to you.", "error");
-//                 await auth.signOut();
-//                 return;
-//             }
-
-//             if (rememberMe) localStorage.setItem("rememberEmail", email);
-//             showPopup("Login successful!", "success");
-//             onLoginSuccess?.();
-//             router.push("/");
-//         } catch (err: any) {
-//             showPopup(err.message, "error");
-//         } finally {
-//             setIsLoggingIn(false);
-//         }
-//     };
-
-//     // ✅ SIGNUP + OTP FLOW
-//     const handleEmailSignup = async () => {
-//         if (!email.trim() || !username.trim() || !password.trim()) {
-//             return showPopup("Please fill all fields", "error");
-//         }
-
-//         setIsLoggingIn(true);
-//         setSignupInProgress(true);
-
-//         try {
-//             // Step 1: Create Firebase user
-//             const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-//             const uid = userCredential.user.uid;
-
-//             // Step 2: Save to Firestore (unverified)
-//             await setDoc(doc(db, "pendingUsers", uid), {
-//                 email,
-//                 username,
-//                 verified: false,
-//                 createdAt: new Date().toISOString(),
-//             });
-
-//             // Step 3: Send OTP email
-//             const res = await axios.post(`${baseUrl}/api/email/sendOtp`, { email, name: username, uid });
-//             if (!res.data?.success) throw new Error(res.data?.error || "Failed to send OTP");
-
-//             await firebaseSignOut(auth);
-
-//             // Step 4: Open OTP Modal
-//             setSignupUid(uid);
-//             setOtpModalOpen(true);
-//             showPersistentPopup("Verification code sent! Check your email.", "info");
-//         } catch (err: any) {
-//             console.error("Signup Error:", err);
-//             showPopup(err?.message || "Signup failed", "error");
-//             setSignupInProgress(false);
-//         } finally {
-//             setIsLoggingIn(false);
-//         }
-//     };
-
-//     // ✅ VERIFY OTP
-//     const handleVerifyOtp = async () => {
-//         if (!otpCode.trim()) return showPopup("Enter OTP code", "error");
-//         try {
-//             const res = await axios.post(`${baseUrl}/api/email/verifyOtp`, {
-//                 uid: signupUid,
-//                 otp: otpCode,
-//             });
-
-//             if (res.data?.success) {
-//                 showPopup("✅ Email verified! You can now log in.", "success");
-//                 setOtpModalOpen(false);
-//                 setSignupInProgress(false);
-//             } else {
-//                 showPopup("Invalid or expired OTP", "error");
-//             }
-//         } catch (err: any) {
-//             showPopup(err.message, "error");
-//         }
-//     };
-
-//     // ✅ Cancel OTP
-//     const handleCancelOtp = () => {
-//         setOtpModalOpen(false);
-//         setSignupInProgress(false);
-//     };
-
-//     const getPasswordStrength = (pwd: string) => {
-//         if (pwd.length < 6) return "Weak";
-//         if (pwd.match(/[A-Z]/) && pwd.match(/[0-9]/)) return "Strong";
-//         return "Medium";
-//     };
-
-//     function handleForgotPassword(): void {
-//         throw new Error("Function not implemented.");
-//     }
-
-//     return (
-//         <div className="flex items-center justify-center min-h-[70vh] bg-white px-4">
-//             <div className="relative w-full max-w-md bg-white rounded-2xl shadow-lg">
-//                 {/* Tabs */}
-//                 <div className="flex w-full">
-//                     <button
-//                         onClick={() => setIsLogin(true)}
-//                         className={`w-1/2 py-4 font-bold text-lg transition ${isLogin ? "brown-bg text-white" : "bg-white text-gray-800"
-//                             }`}
-//                     >
-//                         Log in
-//                     </button>
-//                     <button
-//                         onClick={() => setIsLogin(false)}
-//                         className={`w-1/2 py-4 font-bold text-lg transition ${!isLogin ? "brown-bg text-white" : "bg-white text-gray-800"
-//                             }`}
-//                     >
-//                         Sign up
-//                     </button>
-//                 </div>
-
-//                 {popupMessage && (
-//                     <Popup message={popupMessage} type={popupType} onClose={() => setPopupMessage(null)} />
-//                 )}
-
-//                 {/* FORM */}
-//                 <div className="px-6 py-4 space-y-4">
-//                     {!isLogin && (
-//                         <input
-//                             type="text"
-//                             placeholder="Username"
-//                             value={username}
-//                             onChange={(e) => setUsername(e.target.value)}
-//                             className="w-full border rounded-lg p-3 outline-none focus:ring-2 focus:ring-brown-500"
-//                         />
-//                     )}
-
-//                     <input
-//                         type="email"
-//                         placeholder="Email"
-//                         value={email}
-//                         onChange={(e) => setEmail(e.target.value)}
-//                         className="w-full border rounded-lg p-3 outline-none focus:ring-2 focus:ring-brown-500"
-//                     />
-
-//                     <div className="relative">
-//                         <input
-//                             type={showPassword ? "text" : "password"}
-//                             placeholder="Password"
-//                             value={password}
-//                             onChange={(e) => setPassword(e.target.value)}
-//                             className="w-full border rounded-lg p-3 outline-none focus:ring-2 focus:ring-brown-500"
-//                         />
-//                         <button
-//                             onClick={() => setShowPassword(!showPassword)}
-//                             type="button"
-//                             className="absolute right-4 top-3 text-gray-500"
-//                         >
-//                             {showPassword ? <FaEyeSlash /> : <FaEye />}
-//                         </button>
-//                     </div>
-
-//                     {!isLogin && (
-//                         <p className="text-sm text-gray-500">
-//                             Password strength:{" "}
-//                             <span
-//                                 className={
-//                                     getPasswordStrength(password) === "Weak"
-//                                         ? "text-red-500"
-//                                         : getPasswordStrength(password) === "Medium"
-//                                             ? "text-yellow-500"
-//                                             : "text-green-600"
-//                                 }
-//                             >
-//                                 {getPasswordStrength(password)}
-//                             </span>
-//                         </p>
-//                     )}
-
-//                     {isLogin && (
-//                         <div className="flex justify-between items-center text-sm">
-//                             <label className="flex items-center gap-2">
-//                                 <input
-//                                     type="checkbox"
-//                                     checked={rememberMe}
-//                                     onChange={(e) => setRememberMe(e.target.checked)}
-//                                 />
-//                                 Remember me
-//                             </label>
-//                             <button onClick={() => handleForgotPassword()} className="text-brown-600 hover:underline">
-//                                 Forgot Password?
-//                             </button>
-//                         </div>
-//                     )}
-
-//                     <button
-//                         onClick={isLogin ? handleEmailLogin : handleEmailSignup}
-//                         disabled={isLoggingIn}
-//                         className="w-full brown-bg text-white py-3 rounded-lg font-bold hover:opacity-90 transition"
-//                     >
-//                         {isLoggingIn ? "Processing..." : isLogin ? "Log In" : "Create Account"}
-//                     </button>
-//                 </div>
-//             </div>
-
-//             {/* ✅ OTP MODAL */}
-//             {otpModalOpen && (
-//                 <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
-//                     <div className="bg-white rounded-xl p-6 shadow-lg w-[90%] max-w-sm text-center">
-//                         <h2 className="text-xl font-bold mb-2 text-gray-800">Verify your email</h2>
-//                         <p className="text-sm text-gray-600 mb-4">Enter the OTP sent to {email}</p>
-//                         <input
-//                             type="text"
-//                             value={otpCode}
-//                             onChange={(e) => setOtpCode(e.target.value)}
-//                             placeholder="Enter 6-digit code"
-//                             className="w-full border rounded-lg p-3 mb-4 text-center outline-none focus:ring-2 focus:ring-brown-500"
-//                         />
-//                         <div className="flex justify-between">
-//                             <button
-//                                 onClick={handleCancelOtp}
-//                                 className="px-4 py-2 rounded-lg bg-gray-300 hover:bg-gray-400 transition"
-//                             >
-//                                 ✕ Cancel
-//                             </button>
-//                             <button
-//                                 onClick={handleVerifyOtp}
-//                                 className="px-4 py-2 rounded-lg brown-bg text-white hover:opacity-90 transition"
-//                             >
-//                                 Verify
-//                             </button>
-//                         </div>
-//                     </div>
-//                 </div>
-//             )}
-//         </div>
-//     );
-// }
-
-
-
-
-
-
-
-
-
-// /* eslint-disable @typescript-eslint/no-explicit-any */
-// "use client";
-
-// import { useState, useEffect } from "react";
-// import { useRouter } from "next/navigation";
-// import { FaGoogle, FaFacebook, FaEye, FaEyeSlash } from "react-icons/fa";
-// import { auth, db } from "@/firebase/client";
-// import { v4 as uuidv4 } from "uuid";
-// import { useAuth } from "../../authContext";
-// import axios from "axios";
-// import {
-//     signInWithPopup,
-//     sendPasswordResetEmail,
-//     createUserWithEmailAndPassword,
-//     signInWithEmailAndPassword,
-//     signOut as firebaseSignOut,
-//     GoogleAuthProvider,
-//     FacebookAuthProvider,
-// } from "firebase/auth";
-// import { doc, getDoc } from "firebase/firestore";
-// import Popup from "../Navbar/Popup";
-
-// interface LoginPageProps {
-//     onLoginSuccess?: () => void;
-// }
-
-// const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
-
-// // ---------- Helper popup ----------
-// const showPersistentPopup = (message: string, type: string) => {
-//     const popup = document.createElement("div");
-//     popup.textContent = message;
-//     popup.style.position = "fixed";
-//     popup.style.bottom = "30px";
-//     popup.style.left = "50%";
-//     popup.style.transform = "translateX(-50%)";
-//     popup.style.background = type === "info" ? "#ffa500" : "#ff4444";
-//     popup.style.color = "#fff";
-//     popup.style.padding = "12px 20px";
-//     popup.style.borderRadius = "8px";
-//     popup.style.fontSize = "15px";
-//     popup.style.boxShadow = "0 3px 10px rgba(0,0,0,0.2)";
-//     popup.id = "persistentPopup";
-//     document.body.appendChild(popup);
-// };
-
-// const closePopup = () => {
-//     const popup = document.getElementById("persistentPopup");
-//     if (popup) popup.remove();
-// };
-
-// // ---------- MAIN COMPONENT ----------
-// export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
-//     const { user } = useAuth();
-//     const router = useRouter();
-
-//     // base states
-//     const [isLogin, setIsLogin] = useState(true);
-//     const [isLoggingIn, setIsLoggingIn] = useState(false);
-//     const [email, setEmail] = useState("");
-//     const [password, setPassword] = useState("");
-//     const [username, setUsername] = useState("");
-//     const [showPassword, setShowPassword] = useState(false);
-//     const [rememberMe, setRememberMe] = useState(false);
-//     const [popupMessage, setPopupMessage] = useState<string | null>(null);
-//     const [popupType, setPopupType] = useState<"success" | "error">("success");
-
-//     // new OTP states
-//     const [otpModalOpen, setOtpModalOpen] = useState(false);
-//     const [otpCode, setOtpCode] = useState("");
-//     const [signupUid, setSignupUid] = useState<string | null>(null);
-//     const [resendLoading, setResendLoading] = useState(false);
-
-//     useEffect(() => {
-//         if (popupMessage) {
-//             const timer = setTimeout(() => setPopupMessage(null), 5000);
-//             return () => clearTimeout(timer);
-//         }
-//     }, [popupMessage]);
-
-//     useEffect(() => {
-//         if (user) {
-//             onLoginSuccess?.();
-//             router.push("/");
-//         }
-//     }, [user, router, onLoginSuccess]);
-
-//     const showPopup = (msg: string, type: "success" | "error") => {
-//         setPopupMessage(msg);
-//         setPopupType(type);
-//     };
-
-//     // ✅ LOGIN — allow only verified users
-//     const handleEmailLogin = async () => {
-//         if (!email || !password)
-//             return showPopup("Please enter email and password", "error");
-
-//         setIsLoggingIn(true);
-//         try {
-//             const userDoc = await getDoc(doc(db, "users", email));
-//             if (!userDoc.exists() || !userDoc.data().verified) {
-//                 return showPopup("Please verify your email before logging in.", "error");
-//             }
-
-//             const userCredential = await signInWithEmailAndPassword(auth, email, password);
-//             if (rememberMe) localStorage.setItem("rememberEmail", email);
-//             showPopup("Login successful!", "success");
-//             onLoginSuccess?.();
-//             router.push("/");
-//         } catch (err: any) {
-//             showPopup(err.message, "error");
-//         } finally {
-//             setIsLoggingIn(false);
-//         }
-//     };
-
-//     // ✅ SIGNUP — replaced link with OTP logic
-//     const handleEmailSignup = async () => {
-//         if (!email.trim() || !username.trim() || !password.trim()) {
-//             return showPopup("Please fill all fields", "error");
-//         }
-
-//         setIsLoggingIn(true);
-//         try {
-//             // 1) Create Firebase user
-//             const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-//             const firebaseUser = userCredential.user;
-//             const uid = firebaseUser.uid;
-
-//             // 2) Send OTP via backend
-//             const res = await axios.post(`${baseUrl}/api/email/sendOtp`, {
-//                 email,
-//                 name: username,
-//                 uid,
-//             });
-
-//             if (!res.data?.success) {
-//                 throw new Error(res.data?.error || "Failed to send OTP");
-//             }
-
-//             // 3) Sign user out to prevent unverified login
-//             await firebaseSignOut(auth);
-
-//             // 4) Open OTP modal
-//             setSignupUid(uid);
-//             setOtpModalOpen(true);
-//             showPersistentPopup("Verification code sent! Check your email.", "info");
-//         } catch (err: any) {
-//             console.error("Signup Error:", err);
-//             showPopup(err?.message || "Signup failed", "error");
-//         } finally {
-//             setIsLoggingIn(false);
-//         }
-//     };
-
-//     // ✅ Verify OTP
-//     const verifyOtpFrontend = async () => {
-//         if (!signupUid) return showPopup("No signup in progress.", "error");
-//         if (!otpCode.trim()) return showPopup("Enter the OTP", "error");
-
-//         try {
-//             const res = await axios.post(`${baseUrl}/api/email/verifyOtp`, {
-//                 email,
-//                 uid: signupUid,
-//                 otp: otpCode.trim(),
-//             });
-
-//             if (res.data?.success) {
-//                 showPopup("✅ Email verified! Logging you in...", "success");
-//                 setOtpModalOpen(false);
-
-//                 try {
-//                     await signInWithEmailAndPassword(auth, email, password);
-//                     onLoginSuccess?.();
-//                     router.push("/");
-//                 } catch {
-//                     showPopup("Verified — please log in manually.", "error");
-//                     router.push("/");
-//                 }
-//             } else {
-//                 showPopup(res.data?.error || "Verification failed", "error");
-//             }
-//         } catch (err: any) {
-//             console.error("verifyOtp error:", err);
-//             showPopup(err?.message || "Verification failed", "error");
-//         }
-//     };
-
-//     // ✅ Resend OTP
-//     const resendOtp = async () => {
-//         if (!signupUid) return showPopup("No signup in progress.", "error");
-//         try {
-//             setResendLoading(true);
-//             const res = await axios.post(`${baseUrl}/api/email/sendOtp`, {
-//                 email,
-//                 name: username,
-//                 uid: signupUid,
-//             });
-//             if (res.data?.success) {
-//                 showPopup("OTP resent!", "success");
-//             } else {
-//                 showPopup(res.data?.error || "Resend failed", "error");
-//             }
-//         } catch (err: any) {
-//             console.error("resendOtp error:", err);
-//             showPopup("Failed to resend OTP", "error");
-//         } finally {
-//             setResendLoading(false);
-//         }
-//     };
-
-//     // ✅ Forgot Password
-//     const handleForgotPassword = async () => {
-//         if (!email) return showPopup("Enter your email to reset password", "error");
-//         try {
-//             await sendPasswordResetEmail(auth, email);
-//             showPopup("Password reset email sent!", "success");
-//         } catch (err: any) {
-//             showPopup(err.message, "error");
-//         }
-//     };
-
-//     const getPasswordStrength = (pwd: string) => {
-//         if (pwd.length < 6) return "Weak";
-//         if (pwd.match(/[A-Z]/) && pwd.match(/[0-9]/)) return "Strong";
-//         return "Medium";
-//     };
-
-//     // ---------- JSX ----------
-//     return (
-//         <div className="flex items-center justify-center min-h-[70vh] bg-white px-4">
-//             <div className="relative w-full max-w-md bg-white rounded-2xl shadow-lg">
-
-//                 {/* Tabs */}
-//                 <div className="flex w-full">
-//                     <button
-//                         onClick={() => setIsLogin(true)}
-//                         className={`w-1/2 py-4 font-bold text-lg transition ${isLogin ? "brown-bg text-white" : "bg-white text-gray-800"}`}
-//                     >
-//                         Log in
-//                     </button>
-//                     <button
-//                         onClick={() => setIsLogin(false)}
-//                         className={`w-1/2 py-4 font-bold text-lg transition ${!isLogin ? "brown-bg text-white" : "bg-white text-gray-800"}`}
-//                     >
-//                         Sign up
-//                     </button>
-//                 </div>
-
-//                 {popupMessage && (
-//                     <Popup message={popupMessage} type={popupType} onClose={() => setPopupMessage(null)} />
-//                 )}
-
-//                 {/* Form */}
-//                 <div className="px-6 py-4 space-y-4">
-//                     {!isLogin && (
-//                         <input
-//                             type="text"
-//                             placeholder="Username"
-//                             value={username}
-//                             onChange={(e) => setUsername(e.target.value)}
-//                             className="w-full border rounded-lg p-3 outline-none focus:ring-2 focus:ring-brown-500"
-//                         />
-//                     )}
-
-//                     <input
-//                         type="email"
-//                         placeholder="Email"
-//                         value={email}
-//                         onChange={(e) => setEmail(e.target.value)}
-//                         className="w-full border rounded-lg p-3 outline-none focus:ring-2 focus:ring-brown-500"
-//                     />
-
-//                     <div className="relative">
-//                         <input
-//                             type={showPassword ? "text" : "password"}
-//                             placeholder="Password"
-//                             value={password}
-//                             onChange={(e) => setPassword(e.target.value)}
-//                             className="w-full border rounded-lg p-3 outline-none focus:ring-2 focus:ring-brown-500"
-//                         />
-//                         <button
-//                             onClick={() => setShowPassword(!showPassword)}
-//                             type="button"
-//                             className="absolute right-4 top-3 text-gray-500"
-//                         >
-//                             {showPassword ? <FaEyeSlash /> : <FaEye />}
-//                         </button>
-//                     </div>
-
-//                     {!isLogin && (
-//                         <p className="text-sm text-gray-500">
-//                             Password strength:{" "}
-//                             <span
-//                                 className={
-//                                     getPasswordStrength(password) === "Weak"
-//                                         ? "text-red-500"
-//                                         : getPasswordStrength(password) === "Medium"
-//                                             ? "text-yellow-500"
-//                                             : "text-green-600"
-//                                 }
-//                             >
-//                                 {getPasswordStrength(password)}
-//                             </span>
-//                         </p>
-//                     )}
-
-//                     {isLogin && (
-//                         <div className="flex justify-between items-center text-sm">
-//                             <label className="flex items-center gap-2">
-//                                 <input
-//                                     type="checkbox"
-//                                     checked={rememberMe}
-//                                     onChange={(e) => setRememberMe(e.target.checked)}
-//                                 />
-//                                 Remember me
-//                             </label>
-//                             <button onClick={handleForgotPassword} className="text-brown-600 hover:underline">
-//                                 Forgot Password?
-//                             </button>
-//                         </div>
-//                     )}
-
-//                     <button
-//                         onClick={isLogin ? handleEmailLogin : handleEmailSignup}
-//                         disabled={isLoggingIn}
-//                         className="w-full brown-bg text-white py-3 rounded-lg font-bold hover:opacity-90 transition"
-//                     >
-//                         {isLoggingIn ? "Processing..." : isLogin ? "Log In" : "Create Account"}
-//                     </button>
-
-//                     <div className="flex items-center gap-3">
-//                         <hr className="flex-1 border-gray-300" />
-//                         <span className="text-gray-500 text-sm">or</span>
-//                         <hr className="flex-1 border-gray-300" />
-//                     </div>
-
-//                     <div className="flex justify-center gap-4">
-//                         <button
-//                             onClick={async () => {
-//                                 const provider = new GoogleAuthProvider();
-//                                 provider.setCustomParameters({ prompt: "select_account" });
-//                                 const result = await signInWithPopup(auth, provider);
-//                                 showPopup("Login successful!", "success");
-//                                 onLoginSuccess?.();
-//                                 router.push("/");
-//                             }}
-//                             className="flex items-center gap-2 border rounded-lg px-4 py-2 hover:bg-gray-100 transition"
-//                         >
-//                             <FaGoogle className="text-red-500" /> Google
-//                         </button>
-//                         <button
-//                             onClick={async () => {
-//                                 const provider = new FacebookAuthProvider();
-//                                 await signInWithPopup(auth, provider);
-//                                 showPopup("Login successful!", "success");
-//                                 onLoginSuccess?.();
-//                                 router.push("/");
-//                             }}
-//                             className="flex items-center gap-2 border rounded-lg px-4 py-2 hover:bg-gray-100 transition"
-//                         >
-//                             <FaFacebook className="text-blue-600" /> Facebook
-//                         </button>
-//                     </div>
-//                 </div>
-//             </div>
-
-//             {/* OTP Modal */}
-//             {otpModalOpen && (
-//                 <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-//                     <div className="bg-white rounded-lg p-6 w-[90%] max-w-md relative shadow-xl">
-//                         <button
-//                             aria-label="close otp modal"
-//                             onClick={() => setOtpModalOpen(false)}
-//                             className="absolute top-2 right-2 text-gray-600 hover:text-black"
-//                         >
-//                             ✕
-//                         </button>
-//                         <h3 className="text-lg font-semibold mb-2">Enter verification code</h3>
-//                         <p className="text-sm text-gray-600 mb-4">
-//                             We sent a 6-digit code to <strong>{email}</strong>
-//                         </p>
-//                         <input
-//                             value={otpCode}
-//                             onChange={(e) => setOtpCode(e.target.value)}
-//                             placeholder="Enter 6-digit code"
-//                             className="w-full border rounded-lg p-3 outline-none focus:ring-2 focus:ring-brown-500 mb-4"
-//                         />
-//                         <div className="flex gap-2">
-//                             <button
-//                                 onClick={verifyOtpFrontend}
-//                                 className="flex-1 brown-bg text-white py-2 rounded-lg font-bold"
-//                             >
-//                                 Verify
-//                             </button>
-//                             <button
-//                                 onClick={resendOtp}
-//                                 disabled={resendLoading}
-//                                 className="px-4 py-2 border rounded-lg"
-//                             >
-//                                 {resendLoading ? "Resending..." : "Resend"}
-//                             </button>
-//                         </div>
-//                     </div>
-//                 </div>
-//             )}
-//         </div>
-//     );
-// }

@@ -1,12 +1,11 @@
 import express from "express";
 import {sendOtp, verifyOtp } from "../controllers/emailVerificationController.js";
-// import verifyEmailToken from "../controllers/verifyEmailTokenController.js";
+
 
 const router = express.Router();
 router.post("/sendOtp", sendOtp);
 router.post("/verifyOtp", verifyOtp);
 
-// router.get("/sendVerificationEmail", verifyEmailToken);
 
 export default router;
 
