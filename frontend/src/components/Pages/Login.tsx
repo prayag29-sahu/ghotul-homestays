@@ -691,89 +691,32 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
 
     // ---------- JSX ----------
     return (
-        <div className="flex items-center justify-center min-h-[70vh] bg-white px-4">
-            {/* <div className="relative w-full max-w-md bg-white rounded-2xl shadow-lg">
-               
-                <div className="flex w-full">
-                    <button onClick={() => setIsLogin(true)} className={`w-1/2 py-4 font-bold text-lg transition ${isLogin ? "brown-bg text-white" : "bg-white text-gray-800"}`}>Log in</button>
-                    <button onClick={() => setIsLogin(false)} className={`w-1/2 py-4 font-bold text-lg transition ${!isLogin ? "brown-bg text-white" : "bg-white text-gray-800"}`}>Sign up</button>
-                </div>
+        <div className="flex items-center justify-center min-h-[55vh]  px-2">
 
-                {popupMessage && <Popup message={popupMessage} type={popupType} onClose={() => setPopupMessage(null)} />}
-
-            
-                <div className="px-6 py-4 space-y-4">
-                    {!isLogin && <input type="text" placeholder="Username" value={username} onChange={(e) => setUsername(e.target.value)} className="w-full border rounded-lg p-3 outline-none focus:ring-2 focus:ring-brown-500" />}
-
-                    <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full border rounded-lg p-3 outline-none focus:ring-2 focus:ring-brown-500" />
-
-                    <div className="relative">
-                        <input type={showPassword ? "text" : "password"} placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full border rounded-lg p-3 outline-none focus:ring-2 focus:ring-brown-500" />
-                        <button onClick={() => setShowPassword(!showPassword)} type="button" className="absolute right-4 top-3 text-gray-500">{showPassword ? <FaEyeSlash /> : <FaEye />}</button>
-                    </div>
-
-                    {!isLogin && (
-                        <p className="text-sm text-gray-500">
-                            Password strength:{" "}
-                            <span className={getPasswordStrength(password) === "Weak" ? "text-red-500" : getPasswordStrength(password) === "Medium" ? "text-yellow-500" : "text-green-600"}>
-                                {getPasswordStrength(password)}
-                            </span>
-                        </p>
-                    )}
-
-                    {isLogin && (
-                        <div className="flex justify-between items-center text-sm">
-                            <label className="flex items-center gap-2">
-                                <input type="checkbox" checked={rememberMe} onChange={(e) => setRememberMe(e.target.checked)} /> Remember me
-                            </label>
-                            <button onClick={handleForgotPassword} className="text-brown-600 hover:underline">Forgot Password?</button>
-                        </div>
-                    )}
-
-                    <button onClick={isLogin ? handleEmailLogin : handleEmailSignup} disabled={isLoggingIn} className="w-full brown-bg text-white py-3 rounded-lg font-bold hover:opacity-90 transition">
-                        {isLoggingIn ? "Processing..." : isLogin ? "Log In" : "Create Account"}
-                    </button>
-
-                    <div className="flex items-center gap-3">
-                        <hr className="flex-1 border-gray-300" />
-                        <span className="text-gray-500 text-sm">or</span>
-                        <hr className="flex-1 border-gray-300" />
-                    </div>
-
-                    <div className="flex justify-center gap-4">
-                        <button onClick={handleGoogleLogin} className="flex items-center gap-2 border rounded-lg px-4 py-2 hover:bg-gray-100 transition"><FaGoogle className="text-red-500" /> Google</button>
-                        <button onClick={handleFacebookLogin} className="flex items-center gap-2 border rounded-lg px-4 py-2 hover:bg-gray-100 transition"><FaFacebook className="text-blue-600" /> Facebook</button>
-                    </div>
-                </div>
-            </div> */}
-            <div
-                className="relative w-full max-w-md bg-gradient-to-br from-beige-50 via-white to-beige-100
-  backdrop-blur-md rounded-2xl shadow-xl border border-beige-300 overflow-hidden
-  transition-all duration-500 hover:shadow-2xl hover:shadow-brown-200 hover:scale-[1.02]
-  animate-fadeIn"
-            >
+            <div className="relative w-full max-w-md bg-[#f8f4ef] rounded-2xl shadow-2xl border border-[#e6d8c3] overflow-hidden transition-all duration-500 transform hover:scale-[1.01]">
                 {/* Tabs */}
-                <div className="flex w-full bg-beige-200/50 backdrop-blur-sm border-b border-beige-300">
+                <div className="flex w-full">
                     <button
                         onClick={() => setIsLogin(true)}
-                        className={`w-1/2 py-4 font-semibold text-base sm:text-lg transition-all duration-500 ${isLogin
-                                ? "bg-gradient-to-r from-brown-700 to-brown-500 text-white shadow-inner"
-                                : "bg-transparent text-brown-700 hover:bg-beige-100"
+                        className={`w-1/2 py-4 font-semibold text-lg transition-all duration-300 ${isLogin
+                                ? "bg-[#7b4b2a] text-white"
+                                : "bg-[#f8f4ef] text-[#7b4b2a] border-b-2 border-transparent hover:border-[#7b4b2a]"
                             }`}
                     >
                         Log In
                     </button>
                     <button
                         onClick={() => setIsLogin(false)}
-                        className={`w-1/2 py-4 font-semibold text-base sm:text-lg transition-all duration-500 ${!isLogin
-                                ? "bg-gradient-to-r from-brown-700 to-brown-500 text-white shadow-inner"
-                                : "bg-transparent text-brown-700 hover:bg-beige-100"
+                        className={`w-1/2 py-4 font-semibold text-lg transition-all duration-300 ${!isLogin
+                                ? "bg-[#7b4b2a] text-white"
+                                : "bg-[#f8f4ef] text-[#7b4b2a] border-b-2 border-transparent hover:border-[#7b4b2a]"
                             }`}
                     >
                         Sign Up
                     </button>
                 </div>
 
+                {/* Popup */}
                 {popupMessage && (
                     <Popup
                         message={popupMessage}
@@ -783,16 +726,14 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
                 )}
 
                 {/* Form */}
-                <div className="px-6 py-8 space-y-5 sm:space-y-6">
+                <div className="px-8 py-6 space-y-5">
                     {!isLogin && (
                         <input
                             type="text"
-                            placeholder="Full Name"
+                            placeholder="Username"
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
-                            className="w-full border border-beige-400 bg-beige-50 rounded-xl p-3 sm:p-4
-        outline-none focus:ring-2 focus:ring-brown-500 focus:border-brown-500 text-gray-800
-        text-sm sm:text-base placeholder-brown-400 transition-all duration-300 hover:shadow-md"
+                            className="w-full border border-[#d4c4a8] bg-[#fcfaf7] text-gray-700 rounded-lg p-3 outline-none focus:ring-2 focus:ring-[#7b4b2a]"
                         />
                     )}
 
@@ -801,9 +742,7 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
                         placeholder="Email address"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full border border-beige-400 bg-beige-50 rounded-xl p-3 sm:p-4
-      outline-none focus:ring-2 focus:ring-brown-500 focus:border-brown-500 text-gray-800
-      text-sm sm:text-base placeholder-brown-400 transition-all duration-300 hover:shadow-md"
+                        className="w-full border border-[#d4c4a8] bg-[#fcfaf7] text-gray-700 rounded-lg p-3 outline-none focus:ring-2 focus:ring-[#7b4b2a]"
                     />
 
                     <div className="relative">
@@ -812,30 +751,26 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
                             placeholder="Password"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
-                            className="w-full border border-beige-400 bg-beige-50 rounded-xl p-3 sm:p-4
-        outline-none focus:ring-2 focus:ring-brown-500 focus:border-brown-500 text-gray-800
-        text-sm sm:text-base placeholder-brown-400 pr-12 transition-all duration-300 hover:shadow-md"
+                            className="w-full border border-[#d4c4a8] bg-[#fcfaf7] text-gray-700 rounded-lg p-3 outline-none focus:ring-2 focus:ring-[#7b4b2a]"
                         />
                         <button
                             onClick={() => setShowPassword(!showPassword)}
                             type="button"
-                            className="absolute right-4 top-3.5 sm:top-4 text-brown-600 hover:text-brown-800 transition-all duration-300"
+                            className="absolute right-4 top-3 text-[#7b4b2a]"
                         >
-                            {showPassword ? <FaEyeSlash size={18} /> : <FaEye size={18} />}
                         </button>
                     </div>
 
                     {!isLogin && (
-                        <p className="text-xs sm:text-sm text-gray-600">
+                        <p className="text-sm text-gray-600">
                             Password strength:{" "}
                             <span
-                                className={
-                                    getPasswordStrength(password) === "Weak"
+                                className={`${getPasswordStrength(password) === "Weak"
                                         ? "text-red-500"
                                         : getPasswordStrength(password) === "Medium"
                                             ? "text-yellow-500"
                                             : "text-green-600"
-                                }
+                                    } font-medium`}
                             >
                                 {getPasswordStrength(password)}
                             </span>
@@ -843,19 +778,19 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
                     )}
 
                     {isLogin && (
-                        <div className="flex justify-between items-center text-xs sm:text-sm">
-                            <label className="flex items-center gap-2 cursor-pointer">
+                        <div className="flex justify-between items-center text-sm">
+                            <label className="flex items-center gap-2 text-gray-700">
                                 <input
                                     type="checkbox"
                                     checked={rememberMe}
                                     onChange={(e) => setRememberMe(e.target.checked)}
-                                    className="accent-brown-600"
+                                    className="accent-[#7b4b2a]"
                                 />
-                                <span className="text-brown-700">Remember me</span>
+                                Remember me
                             </label>
                             <button
                                 onClick={handleForgotPassword}
-                                className="text-brown-700 hover:text-brown-900 hover:underline font-medium transition-all"
+                                className="text-[#7b4b2a] font-medium hover:underline"
                             >
                                 Forgot Password?
                             </button>
@@ -865,33 +800,31 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
                     <button
                         onClick={isLogin ? handleEmailLogin : handleEmailSignup}
                         disabled={isLoggingIn}
-                        className="w-full bg-gradient-to-r from-brown-700 to-brown-500 text-white py-3 sm:py-3.5
-      rounded-xl font-semibold text-sm sm:text-base shadow-md hover:shadow-lg
-      hover:opacity-95 transition-all duration-500 disabled:opacity-60"
+                        className="w-full bg-[#7b4b2a] text-white py-3 rounded-lg font-semibold hover:bg-[#633c22] transition-all duration-300"
                     >
-                        {isLoggingIn ? "Processing..." : isLogin ? "Log In" : "Create Account"}
+                        {isLoggingIn
+                            ? "Processing..."
+                            : isLogin
+                                ? "Log In"
+                                : "Create Account"}
                     </button>
 
                     <div className="flex items-center gap-3">
-                        <hr className="flex-1 border-beige-400" />
-                        <span className="text-brown-500 text-xs sm:text-sm">or</span>
-                        <hr className="flex-1 border-beige-400" />
+                        <hr className="flex-1 border-[#d4c4a8]" />
+                        <span className="text-gray-500 text-sm">or</span>
+                        <hr className="flex-1 border-[#d4c4a8]" />
                     </div>
 
-                    <div className="flex justify-center gap-3 sm:gap-4 flex-wrap">
+                    <div className="flex justify-center gap-4">
                         <button
                             onClick={handleGoogleLogin}
-                            className="flex items-center gap-2 border border-beige-400 rounded-xl
-        px-4 sm:px-5 py-2 sm:py-2.5 hover:bg-beige-100 transition text-sm sm:text-base
-        text-brown-700 font-medium hover:scale-105 active:scale-95 duration-300"
+                            className="flex items-center gap-2 border border-[#d4c4a8] bg-[#fcfaf7] rounded-lg px-4 py-2 hover:bg-[#f1e8dc] transition text-[#7b4b2a]"
                         >
                             <FaGoogle className="text-red-500" /> Google
                         </button>
                         <button
                             onClick={handleFacebookLogin}
-                            className="flex items-center gap-2 border border-beige-400 rounded-xl
-        px-4 sm:px-5 py-2 sm:py-2.5 hover:bg-beige-100 transition text-sm sm:text-base
-        text-brown-700 font-medium hover:scale-105 active:scale-95 duration-300"
+                            className="flex items-center gap-2 border border-[#d4c4a8] bg-[#fcfaf7] rounded-lg px-4 py-2 hover:bg-[#f1e8dc] transition text-[#7b4b2a]"
                         >
                             <FaFacebook className="text-blue-600" /> Facebook
                         </button>
