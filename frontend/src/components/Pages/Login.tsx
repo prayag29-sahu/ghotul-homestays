@@ -392,7 +392,7 @@ interface LoginPageProps {
     onLoginSuccess?: () => void;
 }
 
-const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://ghotulstays.com";
 
 export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
     const { user } = useAuth();
@@ -595,6 +595,7 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
                     token,
                 });
             }
+            console.log("sending email to", email);
 
             showPopup("Login successful!", "success");
             onLoginSuccess?.();
