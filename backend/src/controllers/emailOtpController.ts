@@ -11,37 +11,37 @@ const OWNER_EMAIL = "ghotulind@gmail.com";
 const BASE_URL = process.env.BASE_URL || "https://ghotulstays.com";
 
 const generateOtp = () => {
-    return Math.floor(100000 + Math.random() * 900000).toString(); // 6-digit
+  return Math.floor(100000 + Math.random() * 900000).toString(); // 6-digit
 };
 
 export const sendVerificationOtp = async (req: Request, res: Response) => {
-    try {
-        const { email, name, uid } = req.body;
-        if (!email || !name || !uid) {
-            res.status(400).json({ success: false, error: "Missing fields (email, name, uid required)" });
-            return;
-        }
+  try {
+    const { email, name, uid } = req.body;
+    if (!email || !name || !uid) {
+      res.status(400).json({ success: false, error: "Missing fields (email, name, uid required)" });
+      return;
+    }
 
-        const otp = generateOtp();
-        const expiresAt = new Date(Date.now() + 5 * 60 * 1000).toISOString(); // 5 minutes
+    const otp = generateOtp();
+    const expiresAt = new Date(Date.now() + 5 * 60 * 1000).toISOString(); // 5 minutes
 
-        // Save/overwrite pending user doc (doc id = uid for easy lookup)
-        await db.collection("pendingUsers").doc(uid).set({
-            email,
-            username: name,
-            uid,
-            otp,
-            otpExpires: expiresAt,
-            verified: false,
-            createdAt: new Date().toISOString(),
-        });
+    // Save/overwrite pending user doc (doc id = uid for easy lookup)
+    await db.collection("pendingUsers").doc(uid).set({
+      email,
+      username: name,
+      uid,
+      otp,
+      otpExpires: expiresAt,
+      verified: false,
+      createdAt: new Date().toISOString(),
+    });
 
-        // Prepare email HTML (simple, OTP-focused)
-        const userMessage = {
-            sender: { name: "Ghotul Team", email: OWNER_EMAIL },
-            to: [{ email }],
-            subject: "🔐 Your Ghotul Homestays verification code",
-            htmlContent: `
+    // Prepare email HTML (simple, OTP-focused)
+    const userMessage = {
+      sender: { name: "Ghotul Team", email: OWNER_EMAIL },
+      to: [{ email }],
+      subject: "🔐 Your Ghotul Homestays verification code",
+      htmlContent: `
         <div style="font-family:Arial,Helvetica,sans-serif;background:#f7f7f7;padding:30px 0;">
           <table align="center" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff;border-radius:8px;overflow:hidden;">
             <tr>
@@ -71,19 +71,19 @@ export const sendVerificationOtp = async (req: Request, res: Response) => {
           </table>
         </div>
       `,
-        };
+    };
 
-        // Send via Brevo
-        await axios.post("https://api.brevo.com/v3/smtp/email", userMessage, {
-            headers: {
-                "api-key": BREVO_API_KEY,
-                "Content-Type": "application/json",
-            },
-        });
+    // Send via Brevo
+    await axios.post("https://api.brevo.com/v3/smtp/email", userMessage, {
+      headers: {
+        "api-key": BREVO_API_KEY,
+        "Content-Type": "application/json",
+      },
+    });
 
-        return res.status(200).json({ success: true, message: "OTP sent" });
-    } catch (error: any) {
-        console.error("❌ sendVerificationOtp error:", error?.message || error);
-        return res.status(500).json({ success: false, error: error?.message || "Internal Server Error" });
-    }
+    return res.status(200).json({ success: true, message: "OTP sent" });
+  } catch (error: any) {
+    console.error("❌ sendVerificationOtp error:", error?.message || error);
+    return res.status(500).json({ success: false, error: error?.message || "Internal Server Error" });
+  }
 };
