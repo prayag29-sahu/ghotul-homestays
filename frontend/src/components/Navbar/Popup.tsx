@@ -61,7 +61,7 @@
 
 interface PopupProps {
     message: string;
-    type?: "success" | "error";
+    type?: "success" | "error" | "info";
     onClose: () => void;
 }
 

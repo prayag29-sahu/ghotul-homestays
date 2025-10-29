@@ -1,10 +1,10 @@
 import express from "express";
-import { sendVerificationEmail } from "../controllers/emailVerificationController.js";
+import {sendOtp, verifyOtp } from "../controllers/emailVerificationController.js";
 import verifyEmailToken from "../controllers/verifyEmailTokenController.js";
 
 const router = express.Router();
-
-router.post("/sendVerificationEmail", sendVerificationEmail);
+router.post("/sendOtp", sendOtp);
+router.post("/verifyOtp", verifyOtp);
 
 router.get("/verifyEmail", verifyEmailToken);
 
