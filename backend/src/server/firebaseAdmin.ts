@@ -55,7 +55,8 @@ dotenv.config();
  * Safely loads Firebase service account credentials from file
  */
 function getServiceAccount() {
-  const serviceAccountPath = process.env.FIREBASE_SERVICE_ACCOUNT_PATH;
+const serviceAccountPath = process.env.FIREBASE_SERVICE_ACCOUNT;
+
 
   if (!serviceAccountPath) {
     throw new Error("❌ FIREBASE_SERVICE_ACCOUNT_PATH not set in .env");
