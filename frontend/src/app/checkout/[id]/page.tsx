@@ -279,7 +279,7 @@
 
 import { useRef, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
-import Link from "next/link";
+// import Link from "next/link";
 import { CheckCircleIcon, ArrowPathIcon } from "@heroicons/react/24/solid";
 
 export default function CheckoutPage() {
@@ -417,7 +417,26 @@ export default function CheckoutPage() {
                                     required
                                 />
                                 <label htmlFor="agree" className="text-sm text-[#4b3824] leading-snug cursor-pointer">
-                                    I agree to the <Link href="/privacy-policy" className="text-[#a97648] underline">Privacy Policy</Link> and <Link href="/terms" className="text-[#a97648] underline">Terms & Conditions</Link>.
+                                    I agree to the 
+                                    
+                                    <a
+                                        href="https://www.termsfeed.com/live/4af7cfce-fc81-4246-b39f-2ee32bd1e9ce"
+                                        className="text-[#a97648] underline"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        Privacy Policy
+                                    </a>{" "}
+                                    and{" "}
+                                    <a
+                                        href="https://www.termsfeed.com/live/54c7cb64-3d26-472d-975c-0d086b72e19d"
+                                        className="text-[#a97648] underline"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        Terms & Conditions
+                                    </a>.
+
                                 </label>
                             </div>
 

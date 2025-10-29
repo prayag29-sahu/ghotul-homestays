@@ -316,10 +316,9 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   FaFacebookF,
-  FaTwitter,
-  FaGooglePlusG,
   FaInstagram,
   FaTelegramPlane,
+  FaWhatsapp,
 } from "react-icons/fa";
 
 export default function Footer() {
@@ -373,16 +372,14 @@ export default function Footer() {
             </p>
             <p>Ganeshguri, Zoo Road, Guwahati – 781005, Assam, India</p>
             <p>
-              📞{" "}
-              <Link href="tel:9365737060" className="hover:brown-text">
-                9365737060
-              </Link>
+              📞
+              9365737060
+
             </p>
             <p>
-              ✉️{" "}
-              <Link href="mailto:ghotulind@gmail.com" className="hover:brown-text">
-                ghotulind@gmail.com
-              </Link>
+              ✉️
+              ghotulind@gmail.com
+
             </p>
             <p>
               📸 Instagram:{" "}
@@ -410,30 +407,52 @@ export default function Footer() {
             <p>👩‍💼 Front Desk Hours: 9:00 AM – 10:00 PM</p>
           </address>
           <div className="flex space-x-4 mt-4">
-            <Link
-              href="#"
+            {/* <Link
+              href="https://www.facebook.com/share/1az82PR2Dx/ "
               className="bg-[#3B5998] p-2 rounded-full text-white flex items-center justify-center"
             >
               <FaFacebookF />
             </Link>
+           
             <Link
-              href="#"
-              className="bg-[#55ACEE] p-2 rounded-full text-white flex items-center justify-center"
+              href="https://wa.me/919365737060"
+              className="bg-[#25D366] p-2 rounded-full text-white flex items-center justify-center"
             >
-              <FaTwitter />
-            </Link>
-            <Link
-              href="#"
-              className="bg-[#DD4B39] p-2 rounded-full text-white flex items-center justify-center"
-            >
-              <FaGooglePlusG />
+              <FaWhatsapp />
             </Link>
             <Link
               href="https://instagram.com/ghotulstays"
               className="bg-[#C13584] p-2 rounded-full text-white flex items-center justify-center"
             >
               <FaInstagram />
-            </Link>
+            </Link> */}
+            <a
+              href="https://www.facebook.com/share/1az82PR2Dx/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-[#3B5998] p-2 rounded-full text-white flex items-center justify-center"
+            >
+              <FaFacebookF />
+            </a>
+
+            <a
+              href="https://wa.me/919365737060"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-[#25D366] p-2 rounded-full text-white flex items-center justify-center"
+            >
+              <FaWhatsapp />
+            </a>
+
+            <a
+              href="https://instagram.com/ghotulstays"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-[#C13584] p-2 rounded-full text-white flex items-center justify-center"
+            >
+              <FaInstagram />
+            </a>
+
           </div>
         </div>
 
@@ -455,9 +474,9 @@ export default function Footer() {
             <li>
               <Link href="/blogs">blogs</Link>
             </li>
-            <li>
+            {/* <li>
               <Link href="/Eventss">Events</Link>
-            </li>
+            </li> */}
             <Link
               href="/Destinations"
 
@@ -487,14 +506,6 @@ export default function Footer() {
               About Us
             </Link>
 
-
-            <Link
-              href="/blog"
-
-
-            >
-              blog
-            </Link>
 
             <Link
               href="/FAQ"
