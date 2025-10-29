@@ -12,7 +12,7 @@ function getServiceAccount() {
   const serviceAccountPath = process.env.FIREBASE_SERVICE_ACCOUNT;
 
   if (!serviceAccountPath) {
-    throw new Error("❌ FIREBASE_SERVICE_ACCOUNT_PATH not set in .env");
+    throw new Error("❌ FIREBASE_SERVICE_ACCOUNT not set in .env");
   }
 
   // Resolve relative path (e.g., "./serviceAccountKey.json")
