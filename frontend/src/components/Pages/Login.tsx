@@ -2356,7 +2356,7 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
             const token = uuidv4();
 
             if (email) {
-                await axios.post(`${baseUrl}/api/email/sendVerificationEmail`, {
+                await axios.post(`${baseUrl}/api/email/sendOtp`, {
                     email,
                     name,
                     token,
@@ -2386,7 +2386,7 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
             const token = uuidv4();
 
             if (email) {
-                await axios.post(`${baseUrl}/api/email/sendVerificationEmail`, {
+                await axios.post(`${baseUrl}/api/email/sendOtp`, {
                     email,
                     name,
                     token,

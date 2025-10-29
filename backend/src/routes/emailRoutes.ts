@@ -14,7 +14,7 @@ export default router;
 
 // // backend/routes/emailRoutes.ts
 // import express from "express";
-// import { sendotp } from "../controllers/emailOtpController.js";
+// import sendOtp  from "../controllers/emailOtpController.js";
 // import verifyOtp from "../controllers/verifyOtpController.js";
 
 // const router = express.Router();
