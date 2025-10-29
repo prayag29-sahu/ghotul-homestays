@@ -2289,10 +2289,10 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
             });
 
             // Step 2: Send Brevo verification mail via backend
-            const res = await axios.post(`${baseUrl}/api/email/sendOtp`, {
+            const res = await axios.post(`${baseUrl}/api/email/sendVerificationEmail`, {
                 email,
-                name: username || "Guest",
-                token: token || "",
+                name: username,
+                token,
             });
 
             if (res.data.success) {
@@ -2356,7 +2356,7 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
             const token = uuidv4();
 
             if (email) {
-                await axios.post(`${baseUrl}/api/email/sendOtp`, {
+                await axios.post(`${baseUrl}/api/email/sendVerificationEmail`, {
                     email,
                     name,
                     token,
@@ -2386,7 +2386,7 @@ export default function LoginPage({ onLoginSuccess }: LoginPageProps) {
             const token = uuidv4();
 
             if (email) {
-                await axios.post(`${baseUrl}/api/email/sendOtp`, {
+                await axios.post(`${baseUrl}/api/email/sendVerificationEmail`, {
                     email,
                     name,
                     token,

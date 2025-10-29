@@ -56,6 +56,8 @@ dotenv.config();
  */
 function getServiceAccount() {
 const serviceAccountPath = process.env.FIREBASE_SERVICE_ACCOUNT;
+console.log("🔍 FIREBASE_SERVICE_ACCOUNT from .env:", process.env.FIREBASE_SERVICE_ACCOUNT);
+console.log("🔍 Current working directory:", process.cwd());
 
 
   if (!serviceAccountPath) {
