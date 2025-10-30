@@ -282,7 +282,7 @@ import { useParams, useSearchParams } from "next/navigation";
 // import Link from "next/link";
 import { CheckCircleIcon, ArrowPathIcon } from "@heroicons/react/24/solid";
 import Link from "next/link";
-
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
 export default function CheckoutPage() {
     const form = useRef<HTMLFormElement>(null);
     const params = useParams();
@@ -326,11 +326,17 @@ export default function CheckoutPage() {
         const data = { ...formData, room, checkIn, checkOut, subId: room.id };
 
         try {
-            const res = await fetch("/api/sendBookingEmail", {
+            // const res = await fetch("/api/sendBookingEmail", {
+            //     method: "POST",
+            //     headers: { "Content-Type": "application/json" },
+            //     body: JSON.stringify(data),
+            // });
+            const res = await fetch(`${baseUrl}/api/booking/sendBookingEmails`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(data),
             });
+
 
             const result = await res.json();
             console.log("✅ Booking API response:", result);
@@ -362,24 +368,6 @@ export default function CheckoutPage() {
                 {/* Overlay */}
                 <div className="absolute inset-0 bg-black/25"></div>
 
-                {/* Content */}
-                {/* <div className="absolute inset-0 flex flex-col justify-end px-4 sm:px-10 pb-6">
-
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 w-full">
-
-                        <h1 className="text-lg sm:text-1xl md:text-2xl lg:text-3xl cinzel-text text-white leading-snug">
-                            📬 Confirm You Booking <br /> “Reach out with queries, bookings, or partnership ideas.”
-                        </h1>
-
-                        <div className="mt-4 sm:mt-0 ml-auto w-fit px-3 sm:px-4 py-2 light-brown-bg text-gray-800 rounded shadow text-sm sm:text-lg">
-                            <Link href="/" className="text-gray-700 hover:text-black">
-                                Home
-                            </Link>{" "}
-                            &nbsp;/&nbsp;
-                            <span className="brown-text">Booking-Confirmation</span>
-                        </div>
-                    </div>
-                </div> */}
             </div>
             <section className="min-h-screen light-brown-bg py-12 px-6 sm:px-10">
                 <div className="max-w-6xl mx-auto bg-[#fff8f0] rounded-3xl shadow-xl p-6 sm:p-10 flex flex-col lg:flex-row gap-10">
