@@ -281,6 +281,7 @@ import { useRef, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 // import Link from "next/link";
 import { CheckCircleIcon, ArrowPathIcon } from "@heroicons/react/24/solid";
+import Link from "next/link";
 
 export default function CheckoutPage() {
     const form = useRef<HTMLFormElement>(null);
@@ -417,25 +418,15 @@ export default function CheckoutPage() {
                                     required
                                 />
                                 <label htmlFor="agree" className="text-sm text-[#4b3824] leading-snug cursor-pointer">
-                                    I agree to the 
-                                    
-                                    <a
-                                        href="https://www.termsfeed.com/live/4af7cfce-fc81-4246-b39f-2ee32bd1e9ce"
-                                        className="text-[#a97648] underline"
+                                    I agree to the <span> </span>
+                                    <Link href="/privacyPolicy" className="text-[#a97648] underline"
                                         target="_blank"
-                                        rel="noopener noreferrer"
-                                    >
-                                        Privacy Policy
-                                    </a>{" "}
-                                    and{" "}
-                                    <a
-                                        href="https://www.termsfeed.com/live/54c7cb64-3d26-472d-975c-0d086b72e19d"
-                                        className="text-[#a97648] underline"
+                                        rel="noopener noreferrer">Privacy Policy</Link>
+                                    <span> </span>    and <span> </span>
+                                    <Link href="/TermsConditions" className="text-[#a97648] underline"
                                         target="_blank"
-                                        rel="noopener noreferrer"
-                                    >
-                                        Terms & Conditions
-                                    </a>.
+                                        rel="noopener noreferrer">Terms & Conditions</Link>
+
 
                                 </label>
                             </div>
