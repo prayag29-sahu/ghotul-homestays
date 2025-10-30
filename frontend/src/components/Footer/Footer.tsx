@@ -600,14 +600,13 @@ export default function Footer() {
               <li>Visitors allowed only in café area or smoking zone.</li>
               <li>Ghotul reserves the right to admission and cancellation in case of violations.</li>
             </ul>
-            <a
-              href="https://www.termsfeed.com/live/54c7cb64-3d26-472d-975c-0d086b72e19d"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/TermsConditions"
               className="brown-text hover:text-brown-500 transition-colors duration-300"
             >
               click
-            </a>
+            </Link>
+
           </details>
 
           <details className="text-gray-400 text-sm">
@@ -629,19 +628,15 @@ export default function Footer() {
             <p className="mt-2">
               Your privacy matters to us. We collect only necessary information for bookings and
               legal verification. Data is never shared with third parties except as required by law.
-              For queries, write to{" "}
-              <Link href="mailto:ghotulind@gmail.com" className="hover:text-white">
-                ghotulind@gmail.com
-              </Link>{" "}
+              For queries, write to ghotulind@gmail.com
               <br />
-              <a
-                href="https://www.termsfeed.com/live/4af7cfce-fc81-4246-b39f-2ee32bd1e9ce"
-                target="_blank"
-                rel="noopener noreferrer"
+
+              <Link
+                href="/privacyPolicy"
                 className="brown-text hover:text-brown-500 transition-colors duration-300"
               >
                 click
-              </a>
+              </Link>
             </p>
           </details>
         </div>
@@ -652,24 +647,20 @@ export default function Footer() {
         <div className="max-w-[1540px] mx-auto flex flex-col md:flex-row justify-between items-center px-6 text-sm text-gray-200">
           <p className="text-center md:text-left">
             © 2025 Ghotul Backpackers Hostel  | Guwahati, Assam | Designed with ❤️ by
-            Team Ghotul |
-            <a
-              href="https://www.termsfeed.com/live/54c7cb64-3d26-472d-975c-0d086b72e19d"
-              target="_blank"
-              rel="noopener noreferrer"
+            Team Ghotul | <span> </span>
+            <Link
+              href="/TermsConditions"
               className="hover:text-brown-500 transition-colors duration-300"
             >
               Terms & Conditions
-            </a>{" "}
-            |
-            <a
-              href="https://www.termsfeed.com/live/4af7cfce-fc81-4246-b39f-2ee32bd1e9ce"
-              target="_blank"
-              rel="noopener noreferrer"
+            </Link>
+            <span> </span>  | <span> </span>
+            <Link
+              href="/privacyPolicy"
               className="hover:text-brown-500 transition-colors duration-300"
             >
               Privacy Policy
-            </a>
+            </Link>
           </p>
 
           <ul className="flex space-x-6 mt-4 md:mt-0 justify-center md:justify-start">
