@@ -150,6 +150,7 @@ import { BookmarkIcon } from "@heroicons/react/24/solid";
 import "swiper/css";
 import "swiper/css/pagination";
 import LoginPage from "@/components/Pages/Login";
+import router from "next/router";
 type AvailabilityCalendarProps = {
   onBookingComplete?: () => void;
 };
@@ -182,7 +183,7 @@ const Page = () => {
       setShowBookingPopup(true);
       setTimeout(() => {
         setShowBookingPopup(false);
-        window.location.href = `/rooms/${roomId}`;
+        router.push("/rooms");
       }, 1500);
     }
   };
