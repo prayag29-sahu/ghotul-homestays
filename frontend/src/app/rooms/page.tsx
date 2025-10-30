@@ -150,10 +150,10 @@ import { BookmarkIcon } from "@heroicons/react/24/solid";
 import "swiper/css";
 import "swiper/css/pagination";
 import LoginPage from "@/components/Pages/Login";
-type RoomProps = {
+type AvailabilityCalendarProps = {
   onBookingComplete?: () => void;
 };
-const Page: React.FC<RoomProps> = ({ onBookingComplete }) => {
+const Page: React.FC<AvailabilityCalendarProps> = ({ onBookingComplete }) => {
   const [activeTab, setActiveTab] = useState("All");
   const tabs = ["All", "Dorm", "Suite", "Private"];
   const [isLoggedIn, setIsLoggedIn] = useState(false);
