@@ -154,7 +154,7 @@ type AvailabilityCalendarProps = {
   onBookingComplete?: () => void;
 };
 const Page = () => {
-  const onBookingComplete = () => {};
+  const onBookingComplete = () => { };
   const [activeTab, setActiveTab] = useState("All");
   const tabs = ["All", "Dorm", "Suite", "Private"];
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -163,8 +163,9 @@ const Page = () => {
   const [showBookingPopup, setShowBookingPopup] = useState(false);
   useEffect(() => {
     const token = localStorage.getItem("userToken");
-    if (token) setIsLoggedIn(true);
-  }, []);
+    setIsLoggedIn(!!token);
+  }, [showLogin]);
+
 
   const filteredRooms =
     activeTab === "All"
@@ -173,17 +174,19 @@ const Page = () => {
 
   // Click handler for rooms - direct redirect
   const handleRoomClick = (roomId: string) => {
-    if (!isLoggedIn) {
+    const token = localStorage.getItem("userToken"); // check here also
+
+    if (!token) {
       setShowLoginPopup(true);
     } else {
       setShowBookingPopup(true);
       setTimeout(() => {
         setShowBookingPopup(false);
-        if (onBookingComplete) onBookingComplete();
         window.location.href = `/rooms/${roomId}`;
-      }, 2000);
+      }, 1500);
     }
   };
+
 
   return (
     <>
