@@ -153,7 +153,8 @@ import LoginPage from "@/components/Pages/Login";
 type AvailabilityCalendarProps = {
   onBookingComplete?: () => void;
 };
-const Page: React.FC<AvailabilityCalendarProps> = ({ onBookingComplete }) => {
+const Page = () => {
+  const onBookingComplete = () => {};
   const [activeTab, setActiveTab] = useState("All");
   const tabs = ["All", "Dorm", "Suite", "Private"];
   const [isLoggedIn, setIsLoggedIn] = useState(false);
