@@ -36,8 +36,6 @@ export default function RoomDetailPage() {
     const [checkOut, setCheckOut] = useState("");
     const [nights, setNights] = useState(1);
     const [extraMattress, setExtraMattress] = useState(false);
-    const [extraPerson, setExtraPerson] = useState(false);
-
     if (!room) {
         return (
             <div className="text-center py-20">
@@ -298,7 +296,7 @@ export default function RoomDetailPage() {
                         <div className="border-2 border-yellow-400 rounded-2xl px-4 sm:px-6 py-3 sm:py-4 text-center flex justify-center items-end">
                             <h2 className="text-3xl sm:text-4xl font-bold flex items-baseline gap-1 brown-text">
                                 <span className="text-3xl sm:text-4xl">₹</span>
-                                {extraMattress || extraPerson ? room.price + 300 : room.price}
+                                {extraMattress ? room.price + 300 : room.price}
                                 <span className="text-sm sm:text-base font-semibold text-[#A34717] ml-1">
                                     +GST/night
                                 </span>
@@ -325,21 +323,7 @@ export default function RoomDetailPage() {
                                         className="cursor-pointer w-4 h-4"
                                     />
                                     <label htmlFor="extraMattress" className="cursor-pointer text-sm">
-                                        1 Extra Mattress (₹300 extra)
-                                    </label>
-                                </div>
-                            )}
-                            {["4", "5"].includes(room.id) && (
-                                <div className="flex items-center gap-2 mt-3">
-                                    <input
-                                        type="checkbox"
-                                        id="extraPerson"
-                                        checked={extraPerson}
-                                        onChange={(e) => setExtraPerson(e.target.checked)}
-                                        className="cursor-pointer w-4 h-4"
-                                    />
-                                    <label htmlFor="extraPerson" className="cursor-pointer text-sm">
-                                        1 Extra Person (₹300 extra)
+                                        1 Extra Mattress/Adult (₹300 extra)
                                     </label>
                                 </div>
                             )}
@@ -406,7 +390,7 @@ export default function RoomDetailPage() {
                                         query: {
                                             id: room.id,
                                             title: room.title,
-                                            price: extraMattress || extraPerson ? room.price + 300 : room.price,
+                                            price: extraMattress  ? room.price + 300 : room.price,
                                             size: room.size,
                                             adults: room.adults,
                                             images: room.image.replaceAll(" ", "%20"), // only encode spaces
@@ -414,7 +398,7 @@ export default function RoomDetailPage() {
                                             checkIn,
                                             checkOut,
                                             nights,
-                                            totalPrice: extraMattress || extraPerson ? ((room.price+300) * nights) : room.price * nights ,
+                                            totalPrice: extraMattress ? ((room.price+300) * nights) : room.price * nights ,
                                         },
                                     }}
                                 >
