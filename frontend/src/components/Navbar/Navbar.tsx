@@ -21,6 +21,7 @@ import { auth } from "@/firebase/client"; // adjust if your firebase client is e
 import { useRouter } from "next/navigation";
 import LoginPage from "../Pages/Login";
 import Popup from "./Popup";
+import AvailabilityCalendar from "../Pages/AvailabilityCalander";
 
 interface NavbarProps {
     user: User | null;
@@ -242,8 +243,8 @@ export default function Navbar({ user }: NavbarProps) {
 
                         <div className="max-h-[70vh] overflow-y-auto">
                             {/* Replace with your actual component */}
-                            {/* <AvailabilityCalendar onBookingComplete={() => setShowDatepicker(false)} /> */}
-                            <div className="p-6 text-center">Availability calendar component goes here.</div>
+                            <AvailabilityCalendar onBookingComplete={() => setShowDatepicker(false)} />
+                            {/* <div className="p-6 text-center">Availability calendar component goes here.</div> */}
                         </div>
                     </div>
                 </div>
