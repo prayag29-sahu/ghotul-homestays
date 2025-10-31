@@ -6,8 +6,11 @@ export const getAvailability = async (req: Request, res: Response) => {
         const { startDate, endDate } = req.query;
         if (!startDate || !endDate) return res.status(400).json({ error: "startDate and endDate required" });
 
+        const start = String(startDate);
+        const end = String(endDate);
+
         const availabilities = await Availability.find({
-            date: { $gte: startDate, $lte: endDate }
+            date: { $gte: start, $lte: end }
         }).lean();
 
         res.json(availabilities);
@@ -15,3 +18,4 @@ export const getAvailability = async (req: Request, res: Response) => {
         res.status(500).json({ message: "Failed to fetch availability", error: err });
     }
 };
+

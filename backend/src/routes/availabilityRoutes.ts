@@ -66,26 +66,36 @@
 
 
 
+// import express from "express";
+// import Availability from "../models/Availability.js";
+
+// const router = express.Router();
+
+// // GET availability with optional startDate & endDate filter
+// router.get("/", async (req, res) => {
+//     try {
+//         const { startDate, endDate } = req.query;
+
+//         let filter: any = {};
+//         if (startDate && endDate) {
+//             filter.date = { $gte: startDate, $lte: endDate };
+//         }
+
+//         const availability = await Availability.find(filter);
+//         res.json(availability);
+//     } catch (err) {
+//         res.status(500).json({ message: "Server error", error: err });
+//     }
+// });
+
+// export default router;
+
+
+
 import express from "express";
-import Availability from "../models/Availability.js";
+import { getAvailability } from "../controllers/availabilityController.js";
 
 const router = express.Router();
-
-// GET availability with optional startDate & endDate filter
-router.get("/", async (req, res) => {
-    try {
-        const { startDate, endDate } = req.query;
-
-        let filter: any = {};
-        if (startDate && endDate) {
-            filter.date = { $gte: startDate, $lte: endDate };
-        }
-
-        const availability = await Availability.find(filter);
-        res.json(availability);
-    } catch (err) {
-        res.status(500).json({ message: "Server error", error: err });
-    }
-});
+router.get("/", getAvailability);
 
 export default router;
