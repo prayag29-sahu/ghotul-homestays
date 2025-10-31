@@ -9,7 +9,7 @@ import { IoMdArrowBack, IoMdArrowForward } from "react-icons/io";
 import { useRouter } from "next/navigation";
 import LoginPage from "@/components/Pages/Login";
 import { User } from "firebase/auth";
-import { useAuth } from "@/context/AuthContext";
+
 
 
 type Room = {
@@ -391,14 +391,14 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
             </div>
 
             {/* Book Now Button */}
-            <div className="w-full flex justify-center mt-8">
+            {/* <div className="w-full flex justify-center mt-8">
                 <button
                     onClick={handleBookNow}
                     className="brown-bg text-white px-8 py-3 rounded-full hover:bg-[#a97648] transition text-lg font-semibold"
                 >
                     Book Now
                 </button>
-            </div>
+            </div> */}
 
             {/* Login Popup */}
 
@@ -445,7 +445,7 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
             {showBookingPopup && (
                 <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
                     <div className="bg-white rounded-lg p-6 w-[90%] max-w-md relative shadow-xl text-center">
-                        <h2 className="text-2xl font-bold brown-text">✅ Booking process will continue...</h2>
+                        <h2 className="text-2xl font-bold brown-text">✅ Check the room details ..</h2>
                     </div>
                 </div>
             )}

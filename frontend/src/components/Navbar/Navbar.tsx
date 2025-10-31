@@ -36,6 +36,8 @@ export default function Navbar({ user }: NavbarProps) {
     const [open, setOpen] = useState(false);
     const [popupMessage, setPopupMessage] = useState<string | null>(null);
     const [popupType, setPopupType] = useState<"success" | "error">("success");
+    const [showUserMenu, setShowUserMenu] = useState(false);
+
 
     const router = useRouter();
 
@@ -57,6 +59,15 @@ export default function Navbar({ user }: NavbarProps) {
             setPopupType("error");
         }
     };
+    useEffect(() => {
+        if (user) {
+            const timer = setTimeout(() => setShowUserMenu(true), 5000);
+            return () => clearTimeout(timer);
+        } else {
+            setShowUserMenu(false);
+        }
+    }, [user]);
+
 
     const firstLetter =
         user?.displayName?.charAt(0).toUpperCase() ||
@@ -164,7 +175,7 @@ export default function Navbar({ user }: NavbarProps) {
 
                     {/* Right (Desktop) */}
                     <div className={`hidden md:flex items-center gap-10 transition-all duration-300 ${scrolled ? "text-lg brown-text" : "text-lg text-white"}`}>
-                        {user ? (
+                        {user && showUserMenu  ? (
                             <div className="relative inline-block text-left">
                                 <button
                                     aria-label="User menu"
@@ -234,7 +245,7 @@ export default function Navbar({ user }: NavbarProps) {
             {/* Availability calendar modal */}
             {showDatepicker && (
                 <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50 p-4">
-                    <div className="light-brown-bg rounded-2xl p-6 w-full max-w-10xl max-h-8xl relative shadow-xl">
+                    <div className="light-brown-bg rounded-2xl p-6 w-full max-w-7xl  relative shadow-xl">
                         <button aria-label="close availibility calander" onClick={() => setShowDatepicker(false)} className="absolute top-4 right-4 text-gray-600 hover:text-black text-2xl">
                             <IoMdClose />
                         </button>
