@@ -129,13 +129,13 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
             }, 2000);
         }
     };
-    if (loading) {
-        return (
-            <div className="w-full flex justify-center items-center min-h-screen text-xl font-semibold text-[#9e5729]">
-                Loading availability...
-            </div>
-        );
-    }
+    // if (loading) {
+    //     return (
+    //         <div className="w-full flex justify-center items-center min-h-screen text-xl font-semibold text-[#9e5729]">
+    //             Loading availability...
+    //         </div>
+    //     );
+    // }
 
     return (
         <div className="w-full light-brown-bg relative p-4 sm:p-6 md:p-10 flex flex-col min-h-screen">
