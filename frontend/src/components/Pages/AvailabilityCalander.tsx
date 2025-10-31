@@ -56,7 +56,8 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
     const [showLoginPopup, setShowLoginPopup] = useState(false);
     const [showLogin, setShowLogin] = useState(false);
     const [showBookingPopup, setShowBookingPopup] = useState(false);
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://69.62.81.52:5000";
+    const [loading, setLoading] = useState(true);
+    const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://69.62.81.52:5000" || "https://ghotulstays.com";
 
 
     // login check
@@ -128,6 +129,13 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
             }, 2000);
         }
     };
+    if (loading) {
+        return (
+            <div className="w-full flex justify-center items-center min-h-screen text-xl font-semibold text-[#9e5729]">
+                Loading availability...
+            </div>
+        );
+    }
 
     return (
         <div className="w-full light-brown-bg relative p-4 sm:p-6 md:p-10 flex flex-col min-h-screen">

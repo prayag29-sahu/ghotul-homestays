@@ -19,3 +19,4 @@ export const getAvailability = async (req: Request, res: Response) => {
     }
 };
 
+

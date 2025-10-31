@@ -52,7 +52,7 @@ const router = express.Router();
 // GET all rooms
 router.get("/", async (req, res) => {
     try {
-        const rooms = await Room.find();
+        const rooms = await Room.find().lean();
         res.json(rooms);
     } catch (err) {
         res.status(500).json({ message: "Server error", error: err });

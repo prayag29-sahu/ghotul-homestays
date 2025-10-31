@@ -18,3 +18,19 @@
 //   mongoose.disconnect();
 // }
 // run().catch(err => { console.error(err); process.exit(1); });
+
+import mongoose from "mongoose";
+import Room from "../src/models/Room.js";
+import Availability from "../src/models/Availability.js";
+import roomsData from "../data/Room.json" assert { type: "json" };
+import availabilityData from "../data/availability.json" assert { type: "json" };
+
+await mongoose.connect(process.env.MONGO_URI);
+await Room.deleteMany({});
+await Availability.deleteMany({});
+
+await Room.insertMany(roomsData);
+await Availability.insertMany(availabilityData);
+
+console.log("Seed done");
+process.exit(0);
