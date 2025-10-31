@@ -8,6 +8,9 @@ import axios from "axios";
 import { IoMdArrowBack, IoMdArrowForward } from "react-icons/io";
 import { useRouter } from "next/navigation";
 import LoginPage from "@/components/Pages/Login";
+import { User } from "firebase/auth";
+import { useAuth } from "@/context/AuthContext";
+
 
 type Room = {
     id: string;
@@ -30,6 +33,7 @@ type Availability = {
 
 type AvailabilityCalendarProps = {
     onBookingComplete?: () => void;
+    user: User | null;
 };
 
 function getWeekDates(startDate: Date): string[] {
@@ -42,7 +46,7 @@ function getWeekDates(startDate: Date): string[] {
     return result;
 }
 
-const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingComplete }) => {
+const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingComplete, user }) => {
     const router = useRouter();
     const [roomsData, setRoomsData] = useState<Room[]>([]);
     const [availability, setAvailability] = useState<Availability>({});
@@ -61,10 +65,13 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
 
 
     // login check
+    // useEffect(() => {
+    //     const token = localStorage.getItem("userToken");
+    //     if (token) setIsLoggedIn(true);
+    // }, []);
     useEffect(() => {
-        const token = localStorage.getItem("userToken");
-        if (token) setIsLoggedIn(true);
-    }, []);
+        setIsLoggedIn(!!user);
+    }, [user]);
 
     // week dates
     useEffect(() => {
@@ -117,18 +124,32 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
         return "yellow-color";
     };
 
+    // const handleBookNow = () => {
+    //     if (!isLoggedIn) {
+    //         setShowLoginPopup(true);
+    //     } else {
+    //         setShowBookingPopup(true);
+    //         setTimeout(() => {
+    //             setShowBookingPopup(false);
+    //             if (onBookingComplete) onBookingComplete();
+    //             router.push("/rooms");
+    //         }, 2000);
+    //     }
+    // };
     const handleBookNow = () => {
-        if (!isLoggedIn) {
+        if (!user) {
             setShowLoginPopup(true);
-        } else {
-            setShowBookingPopup(true);
-            setTimeout(() => {
-                setShowBookingPopup(false);
-                if (onBookingComplete) onBookingComplete();
-                router.push("/rooms");
-            }, 2000);
+            return;
         }
+
+        setShowBookingPopup(true);
+        setTimeout(() => {
+            setShowBookingPopup(false);
+            if (onBookingComplete) onBookingComplete();
+            router.push("/rooms");
+        }, 2000);
     };
+
     // if (loading) {
     //     return (
     //         <div className="w-full flex justify-center items-center min-h-screen text-xl font-semibold text-[#9e5729]">
@@ -380,7 +401,8 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
             </div>
 
             {/* Login Popup */}
-            {showLoginPopup && (
+
+            {showLoginPopup && !user && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
                     <div className="bg-white rounded-xl p-8 max-w-md w-full text-center relative">
                         <h2 className="text-2xl font-bold mb-4">Please Login First</h2>

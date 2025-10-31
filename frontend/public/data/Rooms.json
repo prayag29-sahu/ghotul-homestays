@@ -52,7 +52,7 @@
   {
     "id": "4",
     "type": "Private-1",
-    "title": "Couple Friendly Private Room (2 rooms)",
+    "title": "Air-Conditioned Private Room with Attached Bathroom",
     "image": "Images/RoomDetails/PrivateRoom1/1.png",
     "description": "Enjoy privacy and comfort in a private room designed for a peaceful stay.",
     "adults": 2,
@@ -69,7 +69,7 @@
   {
     "id": "5",
     "type": "Private-2",
-    "title": "Couple Friendly Private Room (2 rooms)",
+    "title": "Air-Conditioned Private Room with Attached Bathroom",
     "image": "Images/RoomDetails/PrivateRoom2/1.png",
     "description": "Enjoy privacy and comfort in a private room designed for a peaceful stay.",
     "adults": 2,

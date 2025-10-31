@@ -35,6 +35,8 @@ export default function RoomDetailPage() {
     const [checkIn, setCheckIn] = useState("");
     const [checkOut, setCheckOut] = useState("");
     const [nights, setNights] = useState(1);
+    const [extraMattress, setExtraMattress] = useState(false);
+    const [extraPerson, setExtraPerson] = useState(false);
 
     if (!room) {
         return (
@@ -138,7 +140,13 @@ export default function RoomDetailPage() {
                                 Description
                             </h2>
                             <p className="text-sm sm:text-base brown-text leading-relaxed">
-                                {room.description}
+                                {room.description} <br />
+                                {["4", "5"].includes(room.id) && (
+                                    <p>
+                                        Our private room is priced at ₹1500 for 2 adults. Only one extra mattress is allowed at an additional cost of ₹300, making the total ₹1800 for 3 adults (maximum occupancy allowed).
+                                    </p>
+                                )}
+
                             </p>
 
                             {/* House Rules */}
@@ -150,7 +158,9 @@ export default function RoomDetailPage() {
                                 <p><span className="font-semibold">Check-out:</span> 11:00 AM</p>
                                 <p><span className="font-semibold">Payment:</span> At check-in</p>
                                 <p>Early check-in / late check-out subject to availability & may attract extra charges</p>
-                                <p>AC Timings: <span className="font-semibold">Common Area: 12 PM - 10 PM, Dormitories: 8 PM - 10 AM</span></p>
+                                <p>AC Timings: <span className="font-semibold">Common Area: 12 PM - 10 PM, Dormitories: 8 PM - 10 AM And</span> <br />
+                                    Private and Suite Rooms: Can be used as per your convenience during your stay.
+                                </p>
                                 <p>No Alcohol allowed in the premises</p>
                                 <p>Smoking is allowed in designated spaces</p>
 
@@ -286,9 +296,14 @@ export default function RoomDetailPage() {
                     {/* Right Section (Booking Form) */}
                     <div className="lg:w-1/3 w-full sticky top-24 bg-white p-4 sm:p-8 rounded-2xl shadow-lg flex flex-col gap-4">
                         <div className="border-2 border-yellow-400 rounded-2xl px-4 sm:px-6 py-3 sm:py-4 text-center flex justify-center items-end">
-                            <h2 className="text-xl sm:text-2xl font-bold flex items-start brown-text">
-                                <span className="text-sm sm:text-base">₹</span> {room.price}
+                            <h2 className="text-3xl sm:text-4xl font-bold flex items-baseline gap-1 brown-text">
+                                <span className="text-3xl sm:text-4xl">₹</span>
+                                {extraMattress || extraPerson ? room.price + 300 : room.price}
+                                <span className="text-sm sm:text-base font-semibold text-[#A34717] ml-1">
+                                    +GST/night
+                                </span>
                             </h2>
+
                         </div>
 
                         <div className="flex flex-col sm:flex-row justify-around brown-bg py-2 sm:py-3 rounded-xl text-white font-medium text-xs sm:text-sm gap-2 sm:gap-4">
@@ -299,162 +314,38 @@ export default function RoomDetailPage() {
                                 📏 Size: {room.size}
                             </div>
                         </div>
-
-                        {/* Booking form */}
-                        {/* <form className="flex flex-col gap-3">
-                            <div>
-                                <label className="block text-xs sm:text-sm brown-text mb-1">
-                                    CHECK-IN
-                                </label>
-                                <input
-                                    type="date"
-                                    className="w-full p-2 sm:p-3 light-brown-bg brown-text rounded-md outline-none text-xs sm:text-sm text-white"
-                                    value={checkIn}
-                                    min={new Date().toISOString().split("T")[0]}
-                                    onChange={(e) => setCheckIn(e.target.value)}
-                                    required
-                                />
-                            </div>
-                            <div>
-                                <label className="block text-xs sm:text-sm brown-text mb-1">
-                                    CHECK-OUT
-                                </label>
-                                <input
-                                    type="date"
-                                    className="w-full p-2 sm:p-3 light-brown-bg brown-text rounded-md outline-none text-xs sm:text-sm text-white"
-                                    value={checkOut}
-                                    min={checkIn || new Date().toISOString().split("T")[0]}
-                                    onChange={(e) => setCheckOut(e.target.value)}
-                                    required
-                                />
-                            </div>
-
-                            {checkIn && checkOut && new Date(checkOut) > new Date(checkIn) ? (
-                                <Link
-                                    href={{
-                                        pathname: `/checkout/${room.id}`,
-                                        query: {
-                                            id: room.id,
-                                            title: room.title,
-                                            price: room.price,
-                                            size: room.size,
-                                            adults: room.adults,
-                                            images: room.image,
-                                            description: room.description,
-                                            checkIn,
-                                            checkOut,
-                                        },
-                                    }}
-                                >
-                                    <button
-                                        type="button"
-                                        className="w-full py-2 sm:py-3 brown-bg hover:opacity-90 text-white text-sm sm:text-lg rounded-full flex items-center justify-center gap-2 mt-2"
-                                    >
-                                        <BookmarkIcon className="w-5 h-5 sm:w-6 sm:h-6" />
-                                        BOOK NOW
-                                    </button>
-                                </Link>
-                            ) : (
-                                <button
-                                    type="button"
-                                    disabled
-                                    className="w-full py-2 sm:py-3 bg-gray-700 cursor-not-allowed text-white text-sm sm:text-lg rounded-full flex items-center justify-center gap-2 mt-2"
-                                >
-                                    <BookmarkIcon className="w-5 h-5 sm:w-6 sm:h-6" />
-                                    BOOK NOW
-                                </button>
+                        <span>
+                            {["4", "5"].includes(room.id) && (
+                                <div className="flex items-center gap-2 mt-3">
+                                    <input
+                                        type="checkbox"
+                                        id="extraMattress"
+                                        checked={extraMattress}
+                                        onChange={(e) => setExtraMattress(e.target.checked)}
+                                        className="cursor-pointer w-4 h-4"
+                                    />
+                                    <label htmlFor="extraMattress" className="cursor-pointer text-sm">
+                                        1 Extra Mattress (₹300 extra)
+                                    </label>
+                                </div>
                             )}
-                        </form> */}
-                        {/* <form className="flex flex-col gap-3">
-                          
-                            <div>
-                                <label className="block text-xs sm:text-sm brown-text mb-1">
-                                    CHECK-IN
-                                </label>
-                                <input
-                                    type="date"
-                                    className="w-full p-2 sm:p-3 light-brown-bg brown-text rounded-md outline-none text-xs sm:text-sm text-white"
-                                    value={checkIn}
-                                    min={new Date().toISOString().split("T")[0]}
-                                    onChange={(e) => setCheckIn(e.target.value)}
-                                    required
-                                />
-                            </div>
-
-                           
-                            <div>
-                                <label className="block text-xs sm:text-sm brown-text mb-1">
-                                    CHECK-OUT
-                                </label>
-                                <input
-                                    type="date"
-                                    className="w-full p-2 sm:p-3 light-brown-bg brown-text rounded-md outline-none text-xs sm:text-sm text-white"
-                                    value={checkOut}
-                                    min={checkIn || new Date().toISOString().split("T")[0]}
-                                    onChange={(e) => setCheckOut(e.target.value)}
-                                    required
-                                />
-                            </div>
-
-                          
-                            <div>
-                                <label className="block text-xs sm:text-sm brown-text mb-1">
-                                    NUMBER OF NIGHTS
-                                </label>
-                                <input
-                                    type="number"
-                                    min="1"
-                                    value={nights}
-                                    onChange={(e) => setNights(Number(e.target.value))}
-                                    placeholder="Enter number of nights"
-                                    className="w-full p-2 sm:p-3 light-brown-bg brown-text rounded-md outline-none text-xs sm:text-sm text-white"
-                                    required
-                                />
-                            </div>
-
-                            {checkIn &&
-                                checkOut &&
-                                new Date(checkOut) > new Date(checkIn) &&
-                                nights > 0 ? (
-                                <Link
-                                    href={{
-                                        pathname: `/checkout/${room.id}`,
-                                        query: {
-                                            id: room.id,
-                                            title: room.title,
-                                            price: room.price,
-                                            size: room.size,
-                                            adults: room.adults,
-                                            images: room.image,
-                                            description: room.description,
-                                            checkIn,
-                                            checkOut,
-                                            nights,
-                                            totalPrice: room.price * nights, // ✅ Total price passed
-                                        },
-                                    }}
-                                >
-                                    <button
-                                    aria-label="Book now"
-                                        type="button"
-                                        className="w-full py-2 sm:py-3 brown-bg hover:opacity-90 text-white text-sm sm:text-lg rounded-full flex items-center justify-center gap-2 mt-2"
-                                    >
-                                        <BookmarkIcon className="w-5 h-5 sm:w-6 sm:h-6" />
-                                        BOOK NOW
-                                    </button>
-                                </Link>
-                            ) : (
-                                <button
-                                aria-label="Book now"
-                                    type="button"
-                                    disabled
-                                    className="w-full py-2 sm:py-3 bg-gray-700 cursor-not-allowed text-white text-sm sm:text-lg rounded-full flex items-center justify-center gap-2 mt-2"
-                                >
-                                    <BookmarkIcon className="w-5 h-5 sm:w-6 sm:h-6" />
-                                    BOOK NOW
-                                </button>
+                            {["4", "5"].includes(room.id) && (
+                                <div className="flex items-center gap-2 mt-3">
+                                    <input
+                                        type="checkbox"
+                                        id="extraPerson"
+                                        checked={extraPerson}
+                                        onChange={(e) => setExtraPerson(e.target.checked)}
+                                        className="cursor-pointer w-4 h-4"
+                                    />
+                                    <label htmlFor="extraPerson" className="cursor-pointer text-sm">
+                                        1 Extra Person (₹300 extra)
+                                    </label>
+                                </div>
                             )}
-                        </form> */}
+
+                        </span>
+
                         <form className="flex flex-col gap-3">
                             {/* CHECK-IN */}
                             <div>
@@ -515,7 +406,7 @@ export default function RoomDetailPage() {
                                         query: {
                                             id: room.id,
                                             title: room.title,
-                                            price: room.price,
+                                            price: extraMattress || extraPerson ? room.price + 300 : room.price,
                                             size: room.size,
                                             adults: room.adults,
                                             images: room.image.replaceAll(" ", "%20"), // only encode spaces
@@ -523,7 +414,7 @@ export default function RoomDetailPage() {
                                             checkIn,
                                             checkOut,
                                             nights,
-                                            totalPrice: room.price * nights,
+                                            totalPrice: extraMattress || extraPerson ? ((room.price+300) * nights) : room.price * nights ,
                                         },
                                     }}
                                 >
