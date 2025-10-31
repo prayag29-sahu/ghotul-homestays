@@ -358,7 +358,7 @@ const TextPage = () => {
                   Room Availability Calendar
                 </h2>
                 <div className="max-h-[70vh] overflow-y-auto">
-                  <AvailabilityCalendar />
+                  <AvailabilityCalendar user={null} />
                 </div>
               </div>
             )}
