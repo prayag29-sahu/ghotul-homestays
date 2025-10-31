@@ -335,8 +335,7 @@ export default function BottomNav() {
 
             <div className="max-h-[70vh] overflow-y-auto">
               <AvailabilityCalendar
-                onBookingComplete={() => setShowDatepicker(false)}
-              />
+                onBookingComplete={() => setShowDatepicker(false)} user={null}              />
             </div>
           </div>
         </div>
