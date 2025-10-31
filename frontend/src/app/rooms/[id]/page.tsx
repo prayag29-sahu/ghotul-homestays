@@ -937,3 +937,4 @@ const RoomDetailPage: React.FC<AvailabilityCalendarProps> = ({ onBookingComplete
         </>
     );
 }
+export default RoomDetailPage;
