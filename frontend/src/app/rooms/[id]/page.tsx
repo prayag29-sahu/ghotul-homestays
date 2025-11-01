@@ -479,7 +479,9 @@ export default function RoomDetailPage() {
     const router = useRouter();
     const params = useParams();
     const { id } = params;
-    const { user } = useAuth();  // 👈 get logged in user
+    const { user, loading } = useAuth();
+    const authLoading = loading;
+
 
 
     const room = RoomsData.find((room) => room.id === id);
@@ -502,15 +504,43 @@ export default function RoomDetailPage() {
             </div>
         );
     }
-    useEffect(() => {
-        setIsLoggedIn(!!user);
-    }, [user]);
+    // useEffect(() => {
+    //     setIsLoggedIn(!!user);
+    // }, [user]);
+    // const handleBookNow = () => {
+    //     if (!user) {
+    //         setShowLoginPopup(true);
+    //         return;
+    //     }
+
+    //     const query = new URLSearchParams({
+    //         id: room.id,
+    //         title: room.title,
+    //         price: String(extraMattress ? room.price + 300 : room.price),
+    //         size: room.size,
+    //         adults: String(room.adults),
+    //         images: room.image.replaceAll(" ", "%20"),
+    //         description: room.description,
+    //         checkIn,
+    //         checkOut,
+    //         nights: String(nights),
+    //         totalPrice: String(
+    //             extraMattress ? (room.price + 300) * nights : room.price * nights
+    //         ),
+    //     }).toString();
+
+    //     router.push(`/checkout/${room.id}?${query}`);
+    // };
     const handleBookNow = () => {
+        // Wait for auth to finish loading
+        if (authLoading) return;
+
         if (!user) {
             setShowLoginPopup(true);
             return;
         }
 
+        // ✅ user exists — redirect
         const query = new URLSearchParams({
             id: room.id,
             title: room.title,
@@ -530,6 +560,10 @@ export default function RoomDetailPage() {
         router.push(`/checkout/${room.id}?${query}`);
     };
 
+    const handleLoginSuccess = () => {
+        setShowLoginPopup(false);
+        router.refresh(); // ✅ ensures user is refreshed in UI
+    };
 
 
     return (
@@ -908,7 +942,7 @@ export default function RoomDetailPage() {
                     <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
                         <div className="bg-white rounded-lg p-6 w-[90%] max-w-md relative shadow-xl">
                             <button
-                                onClick={() => setShowLogin(false)}
+                                onClick={() => { setShowLogin(false); handleLoginSuccess(); }}
                                 className="absolute top-2 right-2 text-gray-600 hover:text-black text-xl"
                             >
                                 ✕
