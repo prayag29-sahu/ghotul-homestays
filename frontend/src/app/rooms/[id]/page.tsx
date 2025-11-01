@@ -560,10 +560,6 @@ export default function RoomDetailPage() {
         router.push(`/checkout/${room.id}?${query}`);
     };
 
-    const handleLoginSuccess = () => {
-        setShowLoginPopup(false);
-        router.refresh(); // ✅ ensures user is refreshed in UI
-    };
 
 
     return (
@@ -942,7 +938,7 @@ export default function RoomDetailPage() {
                     <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
                         <div className="bg-white rounded-lg p-6 w-[90%] max-w-md relative shadow-xl">
                             <button
-                                onClick={() => { setShowLogin(false); handleLoginSuccess(); }}
+                                onClick={() => setShowLogin(false)}
                                 className="absolute top-2 right-2 text-gray-600 hover:text-black text-xl"
                             >
                                 ✕
