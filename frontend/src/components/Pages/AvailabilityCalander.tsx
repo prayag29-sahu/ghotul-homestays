@@ -9,7 +9,7 @@ import { IoMdArrowBack, IoMdArrowForward } from "react-icons/io";
 import { useRouter } from "next/navigation";
 import LoginPage from "@/components/Pages/Login";
 import { User } from "firebase/auth";
-
+import { useAuth } from "@/context/AuthContext";
 
 
 type Room = {

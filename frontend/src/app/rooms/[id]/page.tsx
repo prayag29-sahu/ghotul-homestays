@@ -455,6 +455,7 @@ import { useRouter } from "next/navigation";
 import LoginPage from "@/components/Pages/Login";
 import { User } from "firebase/auth";
 
+
 // Heroicons
 import {
     WifiIcon,
@@ -471,17 +472,15 @@ import {
 
 import "swiper/css";
 import "swiper/css/pagination";
+import { useAuth } from "@/context/AuthContext";
 
 
-type AvailabilityCalendarProps = {
-    onBookingComplete?: () => void;
-    user: User | null;
-};
-
-const RoomDetailPage: React.FC<AvailabilityCalendarProps> = ({ onBookingComplete, user }) => {
+export default function RoomDetailPage() {
     const router = useRouter();
     const params = useParams();
     const { id } = params;
+    const { user } = useAuth();  // 👈 get logged in user
+
 
     const room = RoomsData.find((room) => room.id === id);
 
@@ -515,8 +514,8 @@ const RoomDetailPage: React.FC<AvailabilityCalendarProps> = ({ onBookingComplete
         setShowBookingPopup(true);
         setTimeout(() => {
             setShowBookingPopup(false);
-            if (onBookingComplete) onBookingComplete();
-            router.push("/rooms");
+            // if (onBookingComplete) onBookingComplete();
+            router.push(`/booking?room=${room.id}`);
         }, 2000);
     };
 
@@ -911,7 +910,7 @@ const RoomDetailPage: React.FC<AvailabilityCalendarProps> = ({ onBookingComplete
                 )}
 
                 {/* Login Form Modal */}
-                {showLogin && (
+                {showLogin && !user && (
                     <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
                         <div className="bg-white rounded-lg p-6 w-[90%] max-w-md relative shadow-xl">
                             <button
@@ -937,4 +936,3 @@ const RoomDetailPage: React.FC<AvailabilityCalendarProps> = ({ onBookingComplete
         </>
     );
 }
-export default RoomDetailPage;

@@ -293,7 +293,7 @@ const Page2: React.FC = () => {
               Room Availability Calendar
             </h2>
 
-            <div className="max-h-[70vh] overflow-y-auto">
+            <div className="max-h-[80vh] overflow-y-auto">
               <AvailabilityCalendar user={null} />
             </div>
           </div>
