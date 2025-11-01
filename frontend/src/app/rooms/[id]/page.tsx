@@ -491,7 +491,7 @@ export default function RoomDetailPage() {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     const [showLoginPopup, setShowLoginPopup] = useState(false);
     const [showLogin, setShowLogin] = useState(false);
-    const [showBookingPopup, setShowBookingPopup] = useState(false);
+    // const [showBookingPopup, setShowBookingPopup] = useState(false);
     if (!room) {
         return (
             <div className="text-center py-20">
@@ -511,13 +511,26 @@ export default function RoomDetailPage() {
             return;
         }
 
-        setShowBookingPopup(true);
-        setTimeout(() => {
-            setShowBookingPopup(false);
-            // if (onBookingComplete) onBookingComplete();
-            router.push(`/booking?room=${room.id}`);
-        }, 2000);
+        const query = new URLSearchParams({
+            id: room.id,
+            title: room.title,
+            price: String(extraMattress ? room.price + 300 : room.price),
+            size: room.size,
+            adults: String(room.adults),
+            images: room.image.replaceAll(" ", "%20"),
+            description: room.description,
+            checkIn,
+            checkOut,
+            nights: String(nights),
+            totalPrice: String(
+                extraMattress ? (room.price + 300) * nights : room.price * nights
+            ),
+        }).toString();
+
+        router.push(`/checkout/${room.id}?${query}`);
     };
+
+
 
     return (
         <>
@@ -826,7 +839,7 @@ export default function RoomDetailPage() {
                                 />
                             </div>
 
-                            {/* ✅ VALIDATION LOGIC */}
+
                             {(() => {
                                 if (!checkIn || !checkOut || nights <= 0) return false;
 
@@ -834,39 +847,19 @@ export default function RoomDetailPage() {
                                 const outDate = new Date(checkOut);
                                 const dayDiff = Math.ceil((outDate.getTime() - inDate.getTime()) / (1000 * 60 * 60 * 24));
 
-                                // Disable if checkout <= checkin OR entered nights doesn’t match actual date diff
                                 if (outDate <= inDate || nights !== dayDiff) return false;
 
                                 return true;
                             })() ? (
-                                <Link
-                                    href={{
-                                        pathname: `/checkout/${room.id}`,
-                                        query: {
-                                            id: room.id,
-                                            title: room.title,
-                                            price: extraMattress ? room.price + 300 : room.price,
-                                            size: room.size,
-                                            adults: room.adults,
-                                            images: room.image.replaceAll(" ", "%20"), // only encode spaces
-                                            description: room.description,
-                                            checkIn,
-                                            checkOut,
-                                            nights,
-                                            totalPrice: extraMattress ? ((room.price + 300) * nights) : room.price * nights,
-                                        },
-                                    }}
+                                <button
+                                    aria-label="Book now"
+                                    type="button"
+                                    onClick={handleBookNow} // ✅ only call function
+                                    className="w-full py-2 sm:py-3 brown-bg hover:opacity-90 text-white text-sm sm:text-lg rounded-full flex items-center justify-center gap-2 mt-2"
                                 >
-                                    <button
-                                        aria-label="Book now"
-                                        type="button"
-                                        onClick={handleBookNow}
-                                        className="w-full py-2 sm:py-3 brown-bg hover:opacity-90 text-white text-sm sm:text-lg rounded-full flex items-center justify-center gap-2 mt-2"
-                                    >
-                                        <BookmarkIcon className="w-5 h-5 sm:w-6 sm:h-6" />
-                                        BOOK NOW
-                                    </button>
-                                </Link>
+                                    <BookmarkIcon className="w-5 h-5 sm:w-6 sm:h-6" />
+                                    BOOK NOW
+                                </button>
                             ) : (
                                 <button
                                     aria-label="Book now"
@@ -878,6 +871,7 @@ export default function RoomDetailPage() {
                                     BOOK NOW
                                 </button>
                             )}
+
                         </form>
 
 
@@ -885,7 +879,7 @@ export default function RoomDetailPage() {
                 </div>
                 {/* Login Popup */}
 
-                {showLoginPopup && !user && (
+                {showLoginPopup && (
                     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
                         <div className="bg-white rounded-xl p-8 max-w-md w-full text-center relative">
                             <h2 className="text-2xl font-bold mb-4">Please Login First</h2>
@@ -910,7 +904,7 @@ export default function RoomDetailPage() {
                 )}
 
                 {/* Login Form Modal */}
-                {showLogin && !user && (
+                {showLogin && (
                     <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
                         <div className="bg-white rounded-lg p-6 w-[90%] max-w-md relative shadow-xl">
                             <button
@@ -924,15 +918,10 @@ export default function RoomDetailPage() {
                     </div>
                 )}
 
-                {/* Booking Success Popup */}
-                {showBookingPopup && (
-                    <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
-                        <div className="bg-white rounded-lg p-6 w-[90%] max-w-md relative shadow-xl text-center">
-                            <h2 className="text-2xl font-bold brown-text">✅ Check the room details ..</h2>
-                        </div>
-                    </div>
-                )}
+
             </div>
         </>
     );
 }
+
+
