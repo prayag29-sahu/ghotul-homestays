@@ -531,16 +531,46 @@ export default function RoomDetailPage() {
 
     //     router.push(`/checkout/${room.id}?${query}`);
     // };
+    // const handleBookNow = () => {
+    //     // Wait for auth to finish loading
+    //     // if (authLoading) return;
+
+    //     if (!user) {
+    //         setShowLoginPopup(true);
+    //         return;
+    //     }
+
+    //     // ✅ user exists — redirect
+    //     const query = new URLSearchParams({
+    //         id: room.id,
+    //         title: room.title,
+    //         price: String(extraMattress ? room.price + 300 : room.price),
+    //         size: room.size,
+    //         adults: String(room.adults),
+    //         images: room.image.replaceAll(" ", "%20"),
+    //         description: room.description,
+    //         checkIn,
+    //         checkOut,
+    //         nights: String(nights),
+    //         totalPrice: String(
+    //             extraMattress ? (room.price + 300) * nights : room.price * nights
+    //         ),
+    //     }).toString();
+
+    //     router.push(`/checkout/${room.id}?${query}`);
+    // };
+
     const handleBookNow = () => {
-        // Wait for auth to finish loading
-        if (authLoading) return;
+        if (loading) {
+            console.log("Auth still loading... wait");
+            return;
+        }
 
         if (!user) {
             setShowLoginPopup(true);
             return;
         }
 
-        // ✅ user exists — redirect
         const query = new URLSearchParams({
             id: room.id,
             title: room.title,
@@ -559,8 +589,6 @@ export default function RoomDetailPage() {
 
         router.push(`/checkout/${room.id}?${query}`);
     };
-
-
 
     return (
         <>
@@ -884,11 +912,12 @@ export default function RoomDetailPage() {
                                 <button
                                     aria-label="Book now"
                                     type="button"
+                                    disabled={loading}
                                     onClick={handleBookNow} // ✅ only call function
                                     className="w-full py-2 sm:py-3 brown-bg hover:opacity-90 text-white text-sm sm:text-lg rounded-full flex items-center justify-center gap-2 mt-2"
                                 >
                                     <BookmarkIcon className="w-5 h-5 sm:w-6 sm:h-6" />
-                                    BOOK NOW
+                                    {loading ? "Checking login..." : "BOOK NOW"}
                                 </button>
                             ) : (
                                 <button
