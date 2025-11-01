@@ -1,4 +1,4 @@
-/* eslint-disable react-hooks/rules-of-hooks */
+
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
@@ -22,6 +22,14 @@ import {
     CurrencyRupeeIcon,
     BookmarkIcon,
 } from "@heroicons/react/24/solid";
+import {
+    BeakerIcon,
+    SparklesIcon,
+    TruckIcon,
+} from "@heroicons/react/24/solid";
+
+import { SofaIcon, CoffeeIcon, ShowerHeadIcon,  CupSoda, Droplet } from "lucide-react"; // for sofa icon
+
 
 import "swiper/css";
 import "swiper/css/pagination";
@@ -116,22 +124,23 @@ export default function RoomDetailPage() {
                             <div className="grid grid-cols-1 brown-text sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
                                 {[
                                     { icon: SunIcon, label: "Air-Condition" },
-                                    { icon: WifiIcon, label: "Free Wi-fi" },
-                                    { icon: TvIcon, label: "Smart TV" },
-                                    { icon: UserIcon, label: "Pet Friendly" },
-                                    { icon: CakeIcon, label: "Lunches" },
-                                    { icon: PuzzlePieceIcon, label: "Game-Room" },
+                                    { icon: WifiIcon, label: "Free Wi-Fi" },
+                                    { icon: TruckIcon, label: "Parking" },
+                                    { icon: ShowerHeadIcon, label: "Toiletries" },
+                                    { icon: CupSoda, label: "Water Bottle" },
+                                    { icon: SofaIcon, label: "Sofa & Table" },
+                                    { icon: CoffeeIcon, label: "In-House Cafe" },
                                 ].map((f, i) => (
-                                    <div
-                                        key={i}
-                                        className="flex items-center gap-3 bg-white rounded-xl shadow-md p-3 sm:p-4 hover:scale-105 transition-transform"
-                                    >
-                                        <f.icon className="w-10 h-10 sm:w-12 sm:h-12 text-brown-600" />
-                                        <p className="font-medium brown-text text-sm sm:text-lg">
-                                            {f.label}
-                                        </p>
-                                    </div>
-                                ))}
+                                        <div
+                                            key={i}
+                                            className="flex items-center gap-3 bg-white rounded-xl shadow-md p-3 sm:p-4 hover:scale-105 transition-transform"
+                                        >
+                                            <f.icon className="w-10 h-10 sm:w-12 sm:h-12 text-brown-600" />
+                                            <p className="font-medium brown-text text-sm sm:text-lg">
+                                                {f.label}
+                                            </p>
+                                        </div>
+                                    ))}
                             </div>
 
                             {/* Description */}
@@ -391,7 +400,7 @@ export default function RoomDetailPage() {
                                         query: {
                                             id: room.id,
                                             title: room.title,
-                                            price: extraMattress  ? room.price + 300 : room.price,
+                                            price: extraMattress ? room.price + 300 : room.price,
                                             size: room.size,
                                             adults: room.adults,
                                             images: room.image.replaceAll(" ", "%20"), // only encode spaces
@@ -399,7 +408,7 @@ export default function RoomDetailPage() {
                                             checkIn,
                                             checkOut,
                                             nights,
-                                            totalPrice: extraMattress ? ((room.price+300) * nights) : room.price * nights ,
+                                            totalPrice: extraMattress ? ((room.price + 300) * nights) : room.price * nights,
                                         },
                                     }}
                                 >
@@ -454,6 +463,9 @@ export default function RoomDetailPage() {
 // import { useRouter } from "next/navigation";
 // import LoginPage from "@/components/Pages/Login";
 // import { User } from "firebase/auth";
+// import { useContext } from "react";
+// import { AuthContext } from "@/context/AuthContext"; // adjust path if different
+
 
 
 // // Heroicons
@@ -479,9 +491,10 @@ export default function RoomDetailPage() {
 //     const router = useRouter();
 //     const params = useParams();
 //     const { id } = params;
-//     const { user, loading } = useAuth();
-//     const authLoading = loading;
+//     // const { user, loading } = useAuth();
+//     // const authLoading = loading;
 
+// const { user } = useContext(AuthContext);
 
 
 //     const room = RoomsData.find((room) => room.id === id);
@@ -561,7 +574,7 @@ export default function RoomDetailPage() {
 //     // };
 
 //     const handleBookNow = () => {
-//         if (loading) {
+//         if (authLoading) {
 //             console.log("Auth still loading... wait");
 //             return;
 //         }

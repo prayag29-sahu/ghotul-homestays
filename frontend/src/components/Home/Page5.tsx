@@ -9,27 +9,32 @@ const SpecialOffers: React.FC = () => {
     {
       icon: <FaCalendarWeek />,
       title: "Stay 1 Week",
-      description: "Get 10% Off. Perfect for a peaceful getaway and full cultural immersion.",
+      off: "Get 10% Off",
+      description: "Perfect for a peaceful getaway and full cultural immersion.",
     },
     {
       icon: <FaCalendarAlt />,
       title: "Stay 1 Month",
-      description: "Get 20% Off. Experience slow living with deep local connection.",
+      off: "Get 20% Off",
+      description: "Experience slow living with deep local connection.",
     },
     {
       icon: <FaUsers />,
       title: "Group of 7–10 People",
-      description: "10% Off. Bring your tribe and enjoy together!",
+      off: "Get 10% Off",
+      description: "Bring your tribe and enjoy together!",
     },
     {
       icon: <FaGlassCheers />,
       title: "Group of 11–15 Guests",
-      description: "15% Off. Bigger groups, bigger joy!",
+      off: "Get 15% Off",
+      description: "Bigger groups, bigger joy!",
     },
     {
       icon: <FaUsers />,
       title: "Group of 16+ Guests",
-      description: "20% Off. Celebrate together with maximum perks!",
+      off: "Get 20% Off",
+      description: "Celebrate together with maximum perks!",
     },
   ];
 
@@ -50,9 +55,9 @@ const SpecialOffers: React.FC = () => {
           Enjoy exclusive deals designed to make your stay unforgettable! Perfect for individuals,
           couples, or groups.
         </p>
-        <p className="text-gray-700 text-base sm:text-lg md:text-xl max-w-3xl mx-auto md:mx-0  leading-relaxed">
+        {/* <p className="text-gray-700 text-base sm:text-lg md:text-xl max-w-3xl mx-auto md:mx-0  leading-relaxed">
           Every offer is crafted for maximum joy and comfort.
-        </p>
+        </p> */}
       </div>
 
       {/* Offers Grid */}
@@ -68,8 +73,11 @@ const SpecialOffers: React.FC = () => {
             </div>
 
             {/* Title */}
-            <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-2 transition-all duration-500 hover:text-yellow-600 text-center">
+            <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 mb-2 transition-all duration-500 hover:text-yellow-600 text-center">
               {offer.title}
+            </h3>
+            <h3 className="text-lg sm:text-lg md:text-xl font-bold brown-text mb-2 transition-all duration-500 hover:text-yellow-600 text-center">
+              {offer.off}
             </h3>
 
             {/* Description */}

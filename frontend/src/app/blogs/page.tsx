@@ -367,9 +367,9 @@ const images = [
   { src: Img3, title: "Nature and Green Serenity" },
   { src: Img4, title: "Tribal Art Sketch Diaries" },
   { src: Img5, title: "Cultural Flags Celebration" },
-  { src: Img6, title: "Creative Design Templates" },
-  { src: Img7, title: "Cozy Rustic Café Vibes" },
-  { src: Img8, title: "Community and Common Spaces" },
+  { src: Img6, title: "Celebrating Festivals with joy and pride" },
+  // { src: Img7, title: "Cozy Rustic Café Vibes" },
+  // { src: Img8, title: "Community and Common Spaces" },
   { src: Img9, title: "Community and Common Spaces" },
   { src: Img10, title: "Community and Common Spaces" },
 ];

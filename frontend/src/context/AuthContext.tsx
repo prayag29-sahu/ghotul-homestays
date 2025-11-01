@@ -19,7 +19,7 @@ interface AuthContextType {
 }
 
 // Create context with proper type
-const AuthContext = createContext<AuthContextType>({
+export const AuthContext = createContext<AuthContextType>({
     user: null,
     loading: true,
     logout: async () => { },

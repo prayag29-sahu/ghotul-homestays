@@ -407,55 +407,56 @@ import {
     LightBulbIcon,
     StarIcon,
     HomeIcon,
+
 } from "@heroicons/react/24/solid";
-import { FaBed, FaHome, FaSmileBeam } from "react-icons/fa";
-import { GiPartyPopper } from "react-icons/gi";
+// import { FaBed, FaHome, FaSmileBeam } from "react-icons/fa";
+import { GiPartyPopper, GiFeather, GiCrystalBall } from "react-icons/gi";
 
 const TraditionsPage = () => {
-    const stats = [
-        {
-            icon: <UsersIcon className="w-8 sm:w-10 h-8 sm:h-10 brown-text" />,
-            value: 3000,
-            suffix: "+",
-            label: "Travellers Welcomed with Warmth & Stories",
-        },
-        {
-            icon: <GlobeAltIcon className="w-8 sm:w-10 h-8 sm:h-10 brown-text" />,
-            value: 50,
-            suffix: "+",
-            label: "International Guests Experienced Ghotul Spirit",
-        },
-        {
-            icon: <FaHome className="w-8 sm:w-10 h-8 sm:h-10 brown-text" />,
-            value: 2000,
-            suffix: "+",
-            label: "Solo Explorers Found Companionship & Comfort",
-        },
-        {
-            icon: <FaSmileBeam className="w-8 sm:w-10 h-8 sm:h-10 brown-text" />,
-            value: 71,
-            suffix: "%",
-            label: "Guests Return — One Stay is Never Enough",
-        },
-        {
-            icon: <StarIcon className="w-8 sm:w-10 h-8 sm:h-10 brown-text" />,
-            value: 4.9,
-            suffix: "★",
-            label: "Average Rating Across Platforms",
-        },
-        {
-            icon: <FaBed className="w-8 sm:w-10 h-8 sm:h-10 brown-text" />,
-            value: 90,
-            suffix: "%",
-            label: "Guests Call Ghotul Their 'Home Away from Home'",
-        },
-        {
-            icon: <GiPartyPopper className="w-8 sm:w-10 h-8 sm:h-10 brown-text" />,
-            value: 0,
-            suffix: "∞",
-            label: "Countless Memories Created — and Many More to Come",
-        },
-    ];
+    // const stats = [
+    //     {
+    //         icon: <UsersIcon className="w-8 sm:w-10 h-8 sm:h-10 brown-text" />,
+    //         value: 3000,
+    //         suffix: "+",
+    //         label: "Travellers Welcomed with Warmth & Stories",
+    //     },
+    //     {
+    //         icon: <GlobeAltIcon className="w-8 sm:w-10 h-8 sm:h-10 brown-text" />,
+    //         value: 50,
+    //         suffix: "+",
+    //         label: "International Guests Experienced Ghotul Spirit",
+    //     },
+    //     {
+    //         icon: <FaHome className="w-8 sm:w-10 h-8 sm:h-10 brown-text" />,
+    //         value: 2000,
+    //         suffix: "+",
+    //         label: "Solo Explorers Found Companionship & Comfort",
+    //     },
+    //     {
+    //         icon: <FaSmileBeam className="w-8 sm:w-10 h-8 sm:h-10 brown-text" />,
+    //         value: 71,
+    //         suffix: "%",
+    //         label: "Guests Return — One Stay is Never Enough",
+    //     },
+    //     {
+    //         icon: <StarIcon className="w-8 sm:w-10 h-8 sm:h-10 brown-text" />,
+    //         value: 4.9,
+    //         suffix: "★",
+    //         label: "Average Rating Across Platforms",
+    //     },
+    //     {
+    //         icon: <FaBed className="w-8 sm:w-10 h-8 sm:h-10 brown-text" />,
+    //         value: 90,
+    //         suffix: "%",
+    //         label: "Guests Call Ghotul Their 'Home Away from Home'",
+    //     },
+    //     {
+    //         icon: <GiPartyPopper className="w-8 sm:w-10 h-8 sm:h-10 brown-text" />,
+    //         value: 0,
+    //         suffix: "∞",
+    //         label: "Countless Memories Created — and Many More to Come",
+    //     },
+    // ];
 
     return (
         <>
@@ -468,7 +469,7 @@ const TraditionsPage = () => {
             </section>
 
             {/* 🌍 Visitor Stats */}
-            <section className="bg-[#F9FEFE] w-full mt-10 sm:mt-16 mb-8 px-3 sm:px-6 md:px-10">
+            {/* <section className="bg-[#F9FEFE] w-full mt-10 sm:mt-16 mb-8 px-3 sm:px-6 md:px-10">
                 <div className="w-full max-w-7xl mx-auto bg-white rounded-[20px] shadow-2xl py-8 sm:py-10 px-3 sm:px-6">
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-6 sm:gap-8 text-center">
                         {stats.map((item, i) => (
@@ -501,10 +502,10 @@ const TraditionsPage = () => {
                         ))}
                     </div>
                 </div>
-            </section>
+            </section> */}
 
             {/* 🪶 Ghotul Tradition */}
-            <section className="bg-[#f9fefe] py-10 sm:py-16 px-4 sm:px-[5%]">
+            {/* <section className="bg-[#f9fefe] py-10 sm:py-16 px-4 sm:px-[5%]">
                 <div className="max-w-5xl mx-auto bg-white rounded-[20px] shadow-2xl p-6 sm:p-10 md:p-14">
                     <div className="text-center">
                         <h2 className="inline-block text-white font-semibold text-sm sm:text-base md:text-lg px-4 py-2 rounded-md brown-bg mb-6">
@@ -529,7 +530,7 @@ const TraditionsPage = () => {
                         </p>
                     </div>
                 </div>
-            </section>
+            </section> */}
 
             {/* 🏡 Story About Us */}
             <section className="bg-[#f9fefe] py-10 sm:py-16 px-4 sm:px-[5%]">
@@ -540,7 +541,7 @@ const TraditionsPage = () => {
                             About Us
                         </span>
                         <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold mt-4 text-[#1d2b3a]">
-                            Story About Us
+                            Story Behind Ghotul
                         </h2>
                     </div>
 
@@ -548,6 +549,11 @@ const TraditionsPage = () => {
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-14 text-gray-700 text-sm sm:text-base leading-relaxed">
                         {/* Left Column */}
                         <div>
+
+                            <p className="mb-3 flex items-center gap-2 font-semibold">
+                                <GiFeather className="w-5 h-5 text-[#A34717]" />
+                                Meaning Of Ghotul -
+                            </p>
                             <p className="mb-5">
                                 <span className="font-semibold">Ghotul</span> takes its name
                                 from the <span className="font-semibold">Muria–Gond</span>{" "}
@@ -584,22 +590,46 @@ const TraditionsPage = () => {
                                 <QuestionMarkCircleIcon className="w-5 h-5 text-[#A34717]" />
                                 The Problem We Saw -
                             </p>
-                            <p className="mb-5">
-                                When Shivani and Rahul came to Guwahati in 2024, they struggled
-                                to find a stay that was{" "}
-                                <span className="font-semibold">
-                                    safe, affordable, central, and welcoming
+                            <p className="mb-5 leading-relaxed text-gray-800">
+                                When Shivani and Rahul came to Guwahati in 2024, they struggled to find a{" "}
+                                <span className="font-semibold text-black">
+                                    safe, respectful, and community-driven hostel
                                 </span>
-                                . That’s where the idea of Ghotul was born — a{" "}
-                                <span className="font-semibold">
-                                    space where comfort meets community
+                                . Most existing options were either{" "}
+                                <span className="font-semibold text-black">
+                                    unaffordable
+                                </span>{" "}
+                                or lacked the{" "}
+                                <span className="font-semibold text-black">
+                                    sense of safety and decency travellers deserve
+                                </span>{" "}
+                                — with issues like{" "}
+                                <span className="italic font-medium text-black">
+                                    misconduct, poor hygiene, and the open tolerance of illegal substances
+                                </span>{" "}
+                                making them unfit for those seeking a{" "}
+                                <span className="font-semibold text-black">
+                                    supportive and comfortable environment
                                 </span>
-                                .
+                                . <br /><br /> That’s where the idea of{" "}
+                                <span className="font-bold text-black">Ghotul</span>{" "}
+                                was born — a space that{" "}
+                                <span className="font-semibold text-black">
+                                    redefines travel stays by combining comfort with community
+                                </span>
+                                , where travellers feel{" "}
+                                <span className="font-bold text-black">secure</span>,{" "}
+                                <span className="font-bold text-black">respected</span>, and{" "}
+                                <span className="font-bold text-black">truly at home</span>.
+
                             </p>
+
                         </div>
 
                         {/* Right Column */}
                         <div>
+                         
+
                             <p className="mb-3 flex items-center gap-2 font-semibold">
                                 <LightBulbIcon className="w-5 h-5 text-[#A34717]" />
                                 The Roots That Inspire Us -
@@ -609,38 +639,59 @@ const TraditionsPage = () => {
                                 community and sharing shaped her values — inspired by
                                 Muria-Gond tradition, she reimagined it in Guwahati.
                             </p>
-                            <p className="mb-5">
+                            <p className="mb-6">
                                 That dream became{" "}
                                 <span className="font-semibold">Ghotul Backpackers Hostel</span>
-                                — a safe, affordable, youth-driven space.
                             </p>
-
-                            <ul className="space-y-3 mb-6">
+                            <p className="mb-5 flex items-center gap-2 font-semibold">
+                                <GiCrystalBall className="w-5 h-5 text-[#A34717]" />
+                                We image Ghotul to be space where -
+                            </p>
+                            <ul className="space-y-2 mb-4">
                                 {[
-                                    "Backpackers and explorers launch their North-East journeys.",
-                                    "Students and professionals find comfort for short/long stays.",
-                                    "Business travelers recharge in the city center.",
-                                    "Families and medical visitors find reliable accommodation.",
+                                    {
+                                        title: "Backpackers & Explorers",
+                                        desc: " Plan their North-East adventures here — finding co-travelers, sharing routes, and creating memories that last a lifetime."
+                                    },
+                                    {
+                                        title: "Students & Professionals",
+                                        desc: "Enjoy comfortable, affordable, and secure stays — right at the city’s center for easy connectivity and travel."
+                                    },
+                                    {
+                                        title: "Business Travellers",
+                                        desc: "Discover a reliable base they return to — every visit as convenient and welcoming as the last."
+                                    },
+                                    {
+                                        title: "Families & Medical Visitors",
+                                        desc: "Experience clean, hygienic, and caring stays they can trust during their time in the city."
+                                    },
                                 ].map((item, idx) => (
-                                    <li key={idx} className="flex items-center gap-2">
-                                        <UsersIcon className="w-5 h-5 text-[#A34717]" />
-                                        {item}
+                                    <li key={idx} className="flex gap-2 items-start">
+                                        <UsersIcon className="w-6 h-6 text-[#A34717] flex-shrink-0" />
+                                        <div>
+                                            <p className="font-semibold text-black text-[15px]">{item.title}</p>
+                                            <p className="text-[14px] leading-relaxed text-gray-700">{item.desc}</p>
+                                        </div>
                                     </li>
                                 ))}
                             </ul>
+
 
                             <p className="mb-3 flex items-center gap-2 font-semibold">
                                 <StarIcon className="w-5 h-5 text-[#A34717]" />
                                 Why Guests Trust Us -
                             </p>
-                            <p className="mb-5">
-                                With a{" "}
-                                <span className="font-semibold">4.9★ rating & 70% repeat</span>,
-                                Ghotul has become more than a hostel — it’s a movement of
-                                connection and culture.
+                            <p className="mb-5 leading-relaxed">
+                                Rated <span className="font-semibold">4.9★</span> with{" "}
+                                <span className="font-semibold">70% guests returning</span>, Ghotul stands for{" "}
+                                <span className="font-semibold">safety, hygiene, comfort, and belonging</span> —
+                                redefining and reimagining what a hostel experience can be for any traveler
+                                exploring <span className="font-semibold">Guwahati</span> or
+                                <span className="font-semibold"> Northeast India</span>!
                             </p>
 
-                            <p className="mb-3 flex items-center gap-2 font-semibold">
+
+                            {/* <p className="mb-3 flex items-center gap-2 font-semibold">
                                 <LightBulbIcon className="w-5 h-5 text-[#A34717]" />
                                 An Invitation -
                             </p>
@@ -655,7 +706,7 @@ const TraditionsPage = () => {
                                 <h4 className="font-semibold text-[#1d2b3a]">
                                     Shivani Sahu <span className="text-gray-500 text-sm">(Owner)</span>
                                 </h4>
-                            </div>
+                            </div> */}
                         </div>
                     </div>
                 </div>

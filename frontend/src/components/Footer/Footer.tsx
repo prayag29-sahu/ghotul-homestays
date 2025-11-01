@@ -370,7 +370,7 @@ export default function Footer() {
                 Ghotul Backpackers Hostel
               </span>
             </p>
-            <p>Ganeshguri, Zoo Road, Guwahati – 781005, Assam, India</p>
+            <p>House Number 6A, Alokpur Path, Sundarpur, Guwahati,<br />Assam 781005</p>
             <p>
               📞
               9365737060
@@ -472,7 +472,7 @@ export default function Footer() {
               <Link href="/rooms">Rooms</Link>
             </li>
             <li>
-              <Link href="/blogs">blogs</Link>
+              <Link href="/blogs">Blogs</Link>
             </li>
             {/* <li>
               <Link href="/Eventss">Events</Link>
