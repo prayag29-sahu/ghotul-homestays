@@ -573,6 +573,40 @@ export default function RoomDetailPage() {
 //     //     router.push(`/checkout/${room.id}?${query}`);
 //     // };
 
+    // const handleBookNow = () => {
+    //     if (!isLoggedIn) {
+    //         setShowLoginPopup(true);
+    //     } else {
+    //         setShowBookingPopup(true);
+    //         setTimeout(() => {
+    //             setShowBookingPopup(false);
+    //             if (onBookingComplete) onBookingComplete();
+    //             router.push("/rooms");
+    //         }, 2000);
+    //     }
+    // };
+    // const handleBookNow = () => {
+    //     if (!user) {
+    //         setShowLoginPopup(true);
+    //         return;
+    //     }
+
+    //     setShowBookingPopup(true);
+    //     setTimeout(() => {
+    //         setShowBookingPopup(false);
+    //         if (onBookingComplete) onBookingComplete();
+    //         router.push("/rooms");
+    //     }, 2000);
+    // };
+
+    // if (loading) {
+    //     return (
+    //         <div className="w-full flex justify-center items-center min-h-screen text-xl font-semibold text-[#9e5729]">
+    //             Loading availability...
+    //         </div>
+    //     );
+    // }
+
 //     const handleBookNow = () => {
 //         if (authLoading) {
 //             console.log("Auth still loading... wait");
@@ -989,11 +1023,70 @@ export default function RoomDetailPage() {
 //                         </div>
 //                     </div>
 //                 )}
+   {/* Book Now Button */}
+            {/* <div className="w-full flex justify-center mt-8">
+                <button
+                    onClick={handleBookNow}
+                    className="brown-bg text-white px-8 py-3 rounded-full hover:bg-[#a97648] transition text-lg font-semibold"
+                >
+                    Book Now
+                </button>
+            </div> */}
+
+            {/* Login Popup */}
+
+//             {showLoginPopup && !user && (
+//                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+//                     <div className="bg-white rounded-xl p-8 max-w-md w-full text-center relative">
+//                         <h2 className="text-2xl font-bold mb-4">Please Login First</h2>
+//                         <p className="mb-6">You need to login before booking a room.</p>
+//                         <button
+//                             onClick={() => {
+//                                 setShowLogin(true);
+//                                 setShowLoginPopup(false);
+//                             }}
+//                             className="brown-bg text-white px-6 py-2 rounded-full hover:bg-[#a97648]"
+//                         >
+//                             Go to Login
+//                         </button>
+//                         <button
+//                             className="absolute top-3 right-3 text-gray-500 hover:text-gray-800"
+//                             onClick={() => setShowLoginPopup(false)}
+//                         >
+//                             ✕
+//                         </button>
+//                     </div>
+//                 </div>
+//             )}
+
+//             {/* Login Form Modal */}
+//             {showLogin && (
+//                 <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
+//                     <div className="bg-white rounded-lg p-6 w-[90%] max-w-md relative shadow-xl">
+//                         <button
+//                             onClick={() => setShowLogin(false)}
+//                             className="absolute top-2 right-2 text-gray-600 hover:text-black text-xl"
+//                         >
+//                             ✕
+//                         </button>
+//                         <LoginPage />
+//                     </div>
+//                 </div>
+//             )}
+
+//             {/* Booking Success Popup */}
+//             {showBookingPopup && (
+//                 <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
+//                     <div className="bg-white rounded-lg p-6 w-[90%] max-w-md relative shadow-xl text-center">
+//                         <h2 className="text-2xl font-bold brown-text">✅ Check the room details ..</h2>
+//                     </div>
+//                 </div>
+//             )}
 
 
-//             </div>
-//         </>
-//     );
-// }
+// //             </div>
+// //         </>
+// //     );
+// // }
 
 
