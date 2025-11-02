@@ -37,10 +37,10 @@ interface ClientLayoutProps {
 export default function ClientLayout({ children }: ClientLayoutProps) {
     const [showSplash, setShowSplash] = useState(true);
 
-    useEffect(() => {
-        const timer = setTimeout(() => setShowSplash(false), 3000); 
-        return () => clearTimeout(timer);
-    }, []);
+    // useEffect(() => {
+    //     const timer = setTimeout(() => setShowSplash(false), 1000); 
+    //     return () => clearTimeout(timer);
+    // }, []);
 
     if (showSplash) return <SplashScreen onFinish={() => setShowSplash(false)} />;
 

@@ -72,7 +72,7 @@ export default function SplashScreen({ onFinish }: SplashScreenProps) {
     useEffect(() => {
         const finishTimer = setTimeout(() => {
             onFinish?.();
-        }, 5000);
+        }, 2500);
 
         return () => clearTimeout(finishTimer);
     }, [onFinish]);
@@ -84,7 +84,7 @@ export default function SplashScreen({ onFinish }: SplashScreenProps) {
                 className="absolute inset-0"
                 initial={{ scale: 1 }}
                 animate={{ scale: 1.1 }}
-                transition={{ duration: 5, ease: 'easeOut' }}
+                transition={{ duration: 1.5, ease: 'easeOut' }}
             >
                 <img
                     src={isMobile ? "/Images/moboimg.jpg" : "/Images/deskimg.jpg"}
@@ -98,7 +98,7 @@ export default function SplashScreen({ onFinish }: SplashScreenProps) {
                 className="absolute bottom-[33%] text-center px-6"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 2.8, ease: 'easeOut' }}
+                transition={{ duration: 1.5, ease: 'easeOut' }}
             >
                 <p className="brown-text font-semibold text-xl md:text-3xl tracking-wide drop-shadow-lg">
                     Redefining The Hostel Experience For Today’s Traveler
