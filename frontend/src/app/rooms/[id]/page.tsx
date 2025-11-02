@@ -705,44 +705,72 @@ export default function RoomDetailPage() {
         if (outDate <= inDate || nights !== dayDiff) return false;
         return true;
     })();
+    useEffect(() => {
+        if (user && pendingBooking) {
+            setShowLoginPopup(false);
+            handleBookNow();
+        }
+    }, [user]);
 
     // Called on clicking Book Now
-    const handleBookNow = () => {
-        if (!isFormValid) return; // double-safety guard
+    // const handleBookNow = () => {
+    //     if (!isFormValid) return; // double-safety guard
 
-        // If user not logged in -> show small popup first
+    //     // If user not logged in -> show small popup first
+    //     if (!user) {
+    //         // store the booking query to continue after login
+    //         if (preparedQuery) setBookingQuery(preparedQuery);
+    //         setPendingBooking(true);
+    //         setShowLoginPopup(true);
+    //         return;
+    //     }
+
+    //     // User is logged in -> go to checkout
+    //     if (preparedQuery) {
+    //         // Build querystring safely
+    //         const qs = new URLSearchParams(preparedQuery as unknown as Record<string, string>).toString();
+    //         router.push(`/checkout/${room.id}?${qs}`);
+    //     }
+    // };
+    const handleBookNow = () => {
         if (!user) {
-            // store the booking query to continue after login
-            if (preparedQuery) setBookingQuery(preparedQuery);
             setPendingBooking(true);
             setShowLoginPopup(true);
             return;
         }
 
-        // User is logged in -> go to checkout
-        if (preparedQuery) {
-            // Build querystring safely
-            const qs = new URLSearchParams(preparedQuery as unknown as Record<string, string>).toString();
-            router.push(`/checkout/${room.id}?${qs}`);
-        }
+        // if user logged in, ensure popup never reappears
+        setShowLoginPopup(false);
+        const qs = new URLSearchParams(preparedQuery as unknown as Record<string, string>).toString();
+        router.push(`/checkout/${room.id}?${qs}`);
     };
 
     // If the user completes login from the LoginPage component, this handler is called.
+    // const onLoginSuccess = () => {
+    //     setShowLoginModal(false);
+    //     setShowLoginPopup(false);
+
+    //     // If user was trying to book, continue to checkout automatically
+    //     if (pendingBooking && bookingQuery) {
+    //         const qs = new URLSearchParams(bookingQuery as Record<string, string>).toString();
+    //         // small timeout to ensure auth state has updated in context (very minor)
+    //         setTimeout(() => {
+    //             router.push(`/checkout/${room.id}?${qs}`);
+    //             setPendingBooking(false);
+    //             setBookingQuery(null);
+    //         }, 100);
+    //     }
+    // };
+    // When login is successful
     const onLoginSuccess = () => {
         setShowLoginModal(false);
-        setShowLoginPopup(false);
+        setShowLoginPopup(false); // ✅ stop popup forever
+        setPendingBooking(true); // ✅ allow auto redirect
 
-        // If user was trying to book, continue to checkout automatically
-        if (pendingBooking && bookingQuery) {
-            const qs = new URLSearchParams(bookingQuery as Record<string, string>).toString();
-            // small timeout to ensure auth state has updated in context (very minor)
-            setTimeout(() => {
-                router.push(`/checkout/${room.id}?${qs}`);
-                setPendingBooking(false);
-                setBookingQuery(null);
-            }, 100);
-        }
+        // ✅ If user already filled dates, auto redirect
+        handleBookNow();
     };
+
 
     return (
         <>
