@@ -177,13 +177,13 @@
 //                             <span className="brown-bg text-sm sm:text-base md:text-lg px-4 py-1 rounded-full uppercase tracking-widest text-gray-600">
 //                                 About Us
 //                             </span>
-//                             <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold mt-4 text-[#1d2b3a]">
+//                             <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold mt-4  ">
 //                                 Story About Us
 //                             </h2>
 //                         </div>
 
 //                         {/* Content Grid */}
-//                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 text-[#1d2b3a] leading-relaxed text-[15px]">
+//                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12   leading-relaxed text-[15px]">
 //                             {/* Left column */}
 //                             <div>
 //                                 <p className="mb-5 text-gray-700">
@@ -328,7 +328,7 @@
 //                                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mt-8">
 //                                     <div className="flex items-center gap-4">
 //                                         <div>
-//                                             <h4 className="font-semibold text-[#1d2b3a]">Shivani Sahu</h4>
+//                                             <h4 className="font-semibold  ">Shivani Sahu</h4>
 //                                             <span className="text-sm text-gray-500">( Ghotul ) Owner</span>
 //                                         </div>
 //                                     </div>
@@ -537,16 +537,16 @@ const TraditionsPage = () => {
                 <div className="max-w-6xl mx-auto bg-white rounded-[20px] shadow-2xl p-6 sm:p-10 md:p-16">
                     {/* Heading */}
                     <div className="text-center mb-10 sm:mb-12">
-                        <span className="brown-bg text-xs sm:text-sm md:text-base px-4 py-1 rounded-full uppercase tracking-widest text-gray-700">
+                        <span className="brown-bg text-xs sm:text-sm md:text-base px-4 py-1 rounded-full uppercase tracking-widest ">
                             About Us
                         </span>
-                        <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold mt-4 text-[#1d2b3a]">
+                        <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold mt-4  ">
                             Story Behind Ghotul
                         </h2>
                     </div>
 
                     {/* Content Grid */}
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-14 text-gray-700 text-sm sm:text-base leading-relaxed">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-14   text-sm sm:text-base leading-relaxed">
                         {/* Left Column */}
                         <div>
 
@@ -590,7 +590,7 @@ const TraditionsPage = () => {
                                 <QuestionMarkCircleIcon className="w-5 h-5 text-[#A34717]" />
                                 The Problem We Saw -
                             </p>
-                            <p className="mb-5 leading-relaxed text-gray-800">
+                            <p className="mb-5 leading-relaxed text-gray-1000">
                                 When Shivani and Rahul came to Guwahati in 2024, they struggled to find a{" "}
                                 <span className="font-semibold text-black">
                                     safe, respectful, and community-driven hostel
@@ -645,7 +645,7 @@ const TraditionsPage = () => {
                             </p>
                             <p className="mb-5 flex items-center gap-2 font-semibold">
                                 <GiCrystalBall className="w-5 h-5 text-[#A34717]" />
-                                We image Ghotul to be space where -
+                                We imagine Ghotul to be space where -
                             </p>
                             <ul className="space-y-2 mb-4">
                                 {[
@@ -670,7 +670,7 @@ const TraditionsPage = () => {
                                         <UsersIcon className="w-6 h-6 text-[#A34717] flex-shrink-0" />
                                         <div>
                                             <p className="font-semibold text-black text-[15px]">{item.title}</p>
-                                            <p className="text-[14px] leading-relaxed text-gray-700">{item.desc}</p>
+                                            <p className="text-[14px] leading-relaxed ">{item.desc}</p>
                                         </div>
                                     </li>
                                 ))}
@@ -703,7 +703,7 @@ const TraditionsPage = () => {
                             </p>
 
                             <div className="mt-8">
-                                <h4 className="font-semibold text-[#1d2b3a]">
+                                <h4 className="font-semibold  ">
                                     Shivani Sahu <span className="text-gray-500 text-sm">(Owner)</span>
                                 </h4>
                             </div> */}
