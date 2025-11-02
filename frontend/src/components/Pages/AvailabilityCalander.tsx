@@ -136,19 +136,19 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
     //         }, 2000);
     //     }
     // };
-    const handleBookNow = () => {
-        if (!user) {
-            setShowLoginPopup(true);
-            return;
-        }
+    // const handleBookNow = () => {
+    //     if (!user) {
+    //         setShowLoginPopup(true);
+    //         return;
+    //     }
 
-        setShowBookingPopup(true);
-        setTimeout(() => {
-            setShowBookingPopup(false);
-            if (onBookingComplete) onBookingComplete();
-            router.push("/rooms");
-        }, 2000);
-    };
+    //     setShowBookingPopup(true);
+    //     setTimeout(() => {
+    //         setShowBookingPopup(false);
+    //         if (onBookingComplete) onBookingComplete();
+    //         router.push("/rooms");
+    //     }, 2000);
+    // };
 
     // if (loading) {
     //     return (
