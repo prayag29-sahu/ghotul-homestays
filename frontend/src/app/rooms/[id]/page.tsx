@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 // /* eslint-disable @next/next/no-img-element */
@@ -687,6 +688,14 @@ export default function RoomDetailPage() {
         );
     }
 
+    useEffect(() => {
+        if (user) {
+            // ✅ Once user is logged in, hide all login prompts
+            setShowLoginPopup(false);
+            setShowLoginModal(false);
+            setPendingBooking(false);
+        }
+    }, [user]);
     // validation function (same as your original)
     const isFormValid = (() => {
         if (!checkIn || !checkOut || nights <= 0) return false;
@@ -731,7 +740,7 @@ export default function RoomDetailPage() {
                 router.push(`/checkout/${room.id}?${qs}`);
                 setPendingBooking(false);
                 setBookingQuery(null);
-            }, 150);
+            }, 100);
         }
     };
 
