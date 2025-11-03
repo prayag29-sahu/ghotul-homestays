@@ -281,7 +281,7 @@ const Page2: React.FC = () => {
       {/* ===== Datepicker Modal ===== */}
       {showDatepicker && (
         <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50 p-4">
-          <div className="light-brown-bg rounded-2xl p-6 w-full max-w-6xl relative shadow-xl">
+          <div className="light-brown-bg rounded-2xl p-6 w-full max-w-7xl relative shadow-xl">
             <button
               onClick={() => setShowDatepicker(false)}
               className="absolute top-4 right-4 text-gray-600 hover:text-black text-2xl"
