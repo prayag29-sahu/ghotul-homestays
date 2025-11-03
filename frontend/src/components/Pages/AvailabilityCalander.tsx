@@ -918,7 +918,7 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
                         />
                     </div>
 
-                    <div className="w-[500px] sm:w-40">
+                    <div className="w-[600px] sm:w-40">
                         <label className="block text-xs sm:text-sm mb-1 invisible">.</label>
                         <button
                             onClick={handleFormBook}
@@ -947,8 +947,14 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
                         <p className="mb-4">Sorry — the room is already booked for at least one of the selected dates.</p>
 
                         <div className="text-left mb-4">
-                            <div className="font-semibold">Room ID:</div>
-                            <div className="text-sm">{alreadyBookedInfo?.roomId}</div>
+                            <div className="font-semibold">Room:</div>
+                            <div className="text-sm">
+                                {
+                                    roomsData.find(r => String(r.id) === String(alreadyBookedInfo?.roomId))?.title
+                                    || alreadyBookedInfo?.roomId
+                                }
+                            </div>
+
                             <div className="font-semibold mt-2">Dates checked:</div>
                             <div className="text-sm">{alreadyBookedInfo?.dates?.join(", ")}</div>
                         </div>
@@ -968,13 +974,10 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
                                 onClick={() => {
                                     // go to room page to view details
                                     setShowAlreadyBookedModal(false);
-                                    if (alreadyBookedInfo?.roomId) {
-                                        router.push(`/rooms/${alreadyBookedInfo.roomId}`);
-                                    }
                                 }}
                                 className="px-4 py-2 rounded-full brown-bg text-white"
                             >
-                                View room
+                                Close
                             </button>
                         </div>
 
