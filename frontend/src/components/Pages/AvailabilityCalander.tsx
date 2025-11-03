@@ -554,8 +554,8 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
     // when user changes checkIn/checkOut update nights automatically (if both set)
     useEffect(() => {
         if (!formCheckIn || !formCheckOut) return;
-        const inDate = new Date(formCheckIn);
-        const outDate = new Date(formCheckOut);
+        const inDate = new Date(formCheckIn + "T00:00:00");
+        const outDate = new Date(formCheckOut + "T00:00:00");
         const diff = Math.ceil((outDate.getTime() - inDate.getTime()) / (1000 * 60 * 60 * 24));
         if (diff > 0) setFormNights(diff);
     }, [formCheckIn, formCheckOut]);
