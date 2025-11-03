@@ -6,7 +6,7 @@ import { FaPlay } from "react-icons/fa";
 
 const ReelSection: React.FC = () => {
   const reels = [
-    // { src: "/videos/reel1.mp4", link: "/blogs" },
+    { src: "/videos/reel1.mp4", link: "/blogs" },
     { src: "/videos/reel2.mp4", link: "/blogs" },
     { src: "/videos/reel3.mp4", link: "/blogs" },
     { src: "/videos/reel4.mp4", link: "/blogs" },
@@ -24,7 +24,7 @@ const ReelSection: React.FC = () => {
       </div>
 
       {/* Grid of Reels */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6 justify-items-center w-full">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-6 justify-items-center w-full">
         {reels.map((reel, index) => {
           const videoRef = React.createRef<HTMLVideoElement>();
 
