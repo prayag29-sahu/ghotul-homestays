@@ -924,7 +924,7 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
                             onClick={handleFormBook}
                             className="w-full py-2 sm:py-3 brown-bg hover:opacity-90 text-white text-sm sm:text-lg rounded-full"
                         >
-                            Check Availability
+                            Check
                         </button>
                     </div>
                 </div>
