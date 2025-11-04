@@ -215,7 +215,7 @@ export default function Navbar({ user }: NavbarProps) {
 
                     {/* Mobile Right */}
                     <div className="flex md:hidden items-center gap-4">
-                        {/* {user ? (
+                        {user ? (
                             <div className="relative inline-block text-left">
                                 <button aria-label="User menu" onClick={() => setOpen((prev) => !prev)} className="w-10 h-10 rounded-full brown-bg text-white flex items-center justify-center font-bold hover:shadow-lg transition hover:scale-[1.05]">
                                     {firstLetter}
@@ -236,18 +236,11 @@ export default function Navbar({ user }: NavbarProps) {
                             <button aria-label="Login" onClick={() => setShowLogin(true)} className={`font-dm hover:text-[#8B3B0F] ${scrolled ? "text-brown-700" : "text-white"}`}>
                                 Login / Join
                             </button>
-                        )} */}
+                        )}
 
-                        {/* <a
-                            href="https://wa.me/919365737060"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="bg-[#25D366] p-2 rounded-full text-white flex items-center justify-center"
-                        >
-                            <FaWhatsapp />
-                        </a> */}
-                        <div className="flex items-center gap-4">
-                            {/* WhatsApp Icon */}
+
+                        {/* <div className="flex items-center gap-4">
+                            
                             <motion.a
                                 href="https://wa.me/919365737060"
                                 target="_blank"
@@ -258,21 +251,11 @@ export default function Navbar({ user }: NavbarProps) {
                                 className="relative bg-[#25D366] p-3 rounded-full text-white flex items-center justify-center shadow-md hover:shadow-[#25D366]/60 hover:shadow-xl"
                             >
                                 <FaWhatsapp className="text-[1rem]" />
-                                {/* Glowing pulse animation */}
+                                
                                 <span className="absolute inset-0 rounded-full animate-ping bg-[#25D366]/40" />
                             </motion.a>
 
-                            {/* Phone Icon */}
-                            {/* <motion.a
-                                href="tel:+919365737060"
-                                whileHover={{ scale: 1.2, rotate: -10 }}
-                                whileTap={{ scale: 0.9 }}
-                                transition={{ type: "spring", stiffness: 300 }}
-                                className="relative bg-[#8B3B0F] p-3 rounded-full text-white flex items-center justify-center shadow-md hover:shadow-[#8B3B0F]/50 hover:shadow-xl"
-                            >
-                                <FaPhoneAlt className="text-[1rem]" />
-                                <span className="absolute inset-0 rounded-full animate-ping bg-[#8B3B0F]/40" />
-                            </motion.a> */}
+                           
                             <motion.a
                                 href="tel:+919365737060"
                                 whileHover={{ scale: 1.2, rotate: 10 }}
@@ -280,7 +263,6 @@ export default function Navbar({ user }: NavbarProps) {
                                 className="relative bg-white p-4 rounded-full border-[3px] border-[#4b0082] shadow-xl text-[#4b0082] flex items-center justify-center cursor-pointer"
                                 aria-label="Call Ghotul Homestays"
                             >
-                                {/* 🔁 Vibrating Motion Animation */}
                                 <motion.div
                                     animate={{
                                         rotate: [0, -10, 10, -8, 8, 0],
@@ -295,10 +277,10 @@ export default function Navbar({ user }: NavbarProps) {
                                     <FaPhoneAlt className="text-sm" />
                                 </motion.div>
 
-                                {/* 💫 Glowing Pulse Ring */}
+                                
                                 <span className="absolute inset-0 rounded-full border-[3px] border-[#4b0082]/40 animate-ping pointer-events-none"></span>
                             </motion.a>
-                        </div>
+                        </div> */}
 
                         <button aria-label="open menu" onClick={() => setMenuOpen(!menuOpen)} className="text-3xl focus:outline-none">
                             {menuOpen ? <XMarkIcon className="h-8 w-8 brown-text rounded-full bg-white" /> : <Bars3Icon className={`h-8 w-8 ${scrolled ? "text-gray-800" : "text-white"}`} />}
