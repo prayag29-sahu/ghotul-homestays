@@ -37,25 +37,7 @@ const Page = () => {
         style={{ backgroundImage: `url(${Taj})` }}
       >
         <div className="absolute inset-0 bg-black/40"></div>
-        {/* <div className="absolute inset-0 flex flex-col justify-end px-4 sm:px-8 md:px-10 pb-5">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6">
-            <span className="hidden sm:block w-16 h-[2px] bg-white"></span>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl text-white font-semibold cinzel-text">
-              📬 Contact Us
-              <br className="hidden sm:block" />
-              <span className="text-gray-200">
-                Reach out with queries, bookings, or partnership ideas.
-              </span>
-            </h1>
-            <div className="sm:mt-0 sm:ml-auto w-fit px-4 py-2 rounded shadow text-base light-brown-bg text-gray-800">
-              <Link href="/" className="text-gray-700 hover:text-white">
-                Home
-              </Link>{" "}
-              &nbsp;/&nbsp;
-              <span className="brown-text">Contact</span>
-            </div>
-          </div>
-        </div> */}
+        
       </div>
 
       {/* Contact Form Section */}

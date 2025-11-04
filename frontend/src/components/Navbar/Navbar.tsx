@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 
 
 
@@ -22,6 +23,8 @@ import { useRouter } from "next/navigation";
 import LoginPage from "../Pages/Login";
 import Popup from "./Popup";
 import AvailabilityCalendar from "../Pages/AvailabilityCalander";
+import { FaFacebookF, FaInstagram, FaWhatsapp, FaPhoneAlt } from "react-icons/fa";
+import { motion } from "framer-motion";
 
 interface NavbarProps {
     user: User | null;
@@ -175,7 +178,7 @@ export default function Navbar({ user }: NavbarProps) {
 
                     {/* Right (Desktop) */}
                     <div className={`hidden md:flex items-center gap-10 transition-all duration-300 ${scrolled ? "text-lg brown-text" : "text-lg text-white"}`}>
-                        {user && showUserMenu  ? (
+                        {user && showUserMenu ? (
                             <div className="relative inline-block text-left">
                                 <button
                                     aria-label="User menu"
@@ -212,7 +215,7 @@ export default function Navbar({ user }: NavbarProps) {
 
                     {/* Mobile Right */}
                     <div className="flex md:hidden items-center gap-4">
-                        {user ? (
+                        {/* {user ? (
                             <div className="relative inline-block text-left">
                                 <button aria-label="User menu" onClick={() => setOpen((prev) => !prev)} className="w-10 h-10 rounded-full brown-bg text-white flex items-center justify-center font-bold hover:shadow-lg transition hover:scale-[1.05]">
                                     {firstLetter}
@@ -233,7 +236,69 @@ export default function Navbar({ user }: NavbarProps) {
                             <button aria-label="Login" onClick={() => setShowLogin(true)} className={`font-dm hover:text-[#8B3B0F] ${scrolled ? "text-brown-700" : "text-white"}`}>
                                 Login / Join
                             </button>
-                        )}
+                        )} */}
+
+                        {/* <a
+                            href="https://wa.me/919365737060"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="bg-[#25D366] p-2 rounded-full text-white flex items-center justify-center"
+                        >
+                            <FaWhatsapp />
+                        </a> */}
+                        <div className="flex items-center gap-4">
+                            {/* WhatsApp Icon */}
+                            <motion.a
+                                href="https://wa.me/919365737060"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                whileHover={{ scale: 1.2, rotate: 10 }}
+                                whileTap={{ scale: 0.9 }}
+                                transition={{ type: "spring", stiffness: 300 }}
+                                className="relative bg-[#25D366] p-3 rounded-full text-white flex items-center justify-center shadow-md hover:shadow-[#25D366]/60 hover:shadow-xl"
+                            >
+                                <FaWhatsapp className="text-[1rem]" />
+                                {/* Glowing pulse animation */}
+                                <span className="absolute inset-0 rounded-full animate-ping bg-[#25D366]/40" />
+                            </motion.a>
+
+                            {/* Phone Icon */}
+                            {/* <motion.a
+                                href="tel:+919365737060"
+                                whileHover={{ scale: 1.2, rotate: -10 }}
+                                whileTap={{ scale: 0.9 }}
+                                transition={{ type: "spring", stiffness: 300 }}
+                                className="relative bg-[#8B3B0F] p-3 rounded-full text-white flex items-center justify-center shadow-md hover:shadow-[#8B3B0F]/50 hover:shadow-xl"
+                            >
+                                <FaPhoneAlt className="text-[1rem]" />
+                                <span className="absolute inset-0 rounded-full animate-ping bg-[#8B3B0F]/40" />
+                            </motion.a> */}
+                            <motion.a
+                                href="tel:+919365737060"
+                                whileHover={{ scale: 1.2, rotate: 10 }}
+                                transition={{ type: "spring", stiffness: 300 }}
+                                className="relative bg-white p-4 rounded-full border-[3px] border-[#4b0082] shadow-xl text-[#4b0082] flex items-center justify-center cursor-pointer"
+                                aria-label="Call Ghotul Homestays"
+                            >
+                                {/* 🔁 Vibrating Motion Animation */}
+                                <motion.div
+                                    animate={{
+                                        rotate: [0, -10, 10, -8, 8, 0],
+                                        y: [0, -2, 0, 2, 0],
+                                    }}
+                                    transition={{
+                                        duration: 1.5,
+                                        repeat: Infinity,
+                                        ease: "easeInOut",
+                                    }}
+                                >
+                                    <FaPhoneAlt className="text-sm" />
+                                </motion.div>
+
+                                {/* 💫 Glowing Pulse Ring */}
+                                <span className="absolute inset-0 rounded-full border-[3px] border-[#4b0082]/40 animate-ping pointer-events-none"></span>
+                            </motion.a>
+                        </div>
 
                         <button aria-label="open menu" onClick={() => setMenuOpen(!menuOpen)} className="text-3xl focus:outline-none">
                             {menuOpen ? <XMarkIcon className="h-8 w-8 brown-text rounded-full bg-white" /> : <Bars3Icon className={`h-8 w-8 ${scrolled ? "text-gray-800" : "text-white"}`} />}
@@ -275,7 +340,7 @@ export default function Navbar({ user }: NavbarProps) {
             )}
 
             {/* Mobile Menu */}
-            {menuOpen && (
+            {/* {menuOpen && (
                 <div className="fixed top-0 left-0 w-3/4 max-w-xs h-full bg-white z-50 shadow-lg p-6 overflow-y-auto">
                     <ul className="flex flex-col gap-6 text-lg uppercase text-gray-800">
                         {[
@@ -298,10 +363,214 @@ export default function Navbar({ user }: NavbarProps) {
                         <button aria-label="Book a stay" onClick={() => { setMenuOpen(false); setShowDatepicker(true); }} className="block text-center w-full rounded-lg brown-bg px-6 py-2 font-dm text-lg font-bold brown-text shadow-md hover:scale-[1.05] hover:bg-[#8B3B0F]/90 hover:text-white transition">Book a Stay</button>
                     </div>
                 </div>
+            )} */}
+            {menuOpen && (
+                <div className="fixed top-0 left-0 w-[80%] max-w-xs h-full bg-white z-50 shadow-2xl flex flex-col justify-between overflow-y-auto animate-slideIn">
+                    {/* --- Header Section --- */}
+                    <div className="p-6 border-b border-gray-200">
+                        <div className="flex justify-between items-center mb-4">
+                            <div className="flex items-center gap-3">
+                                <div className="w-10 h-10 rounded-full bg-[#8B3B0F]/10 flex items-center justify-center text-[#8B3B0F] text-xl font-semibold">
+                                    👤
+                                </div>
+                                <div>
+                                    <h3 className="text-lg font-semibold text-gray-800">
+                                        Hi {user ? user.displayName || user.email?.split("@")[0] : "Guest"}
+                                    </h3>
+                                    {user ? (
+                                        <div className="relative inline-block text-left">
+                                            <button aria-label="User menu" onClick={() => setOpen((prev) => !prev)} className="w-10 h-10 rounded-full brown-bg text-white flex items-center justify-center font-bold hover:shadow-lg transition hover:scale-[1.05]">
+                                                {firstLetter}
+                                            </button>
+
+                                            {open && (
+                                                <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg border border-gray-200 z-50">
+                                                    <div className="py-1">
+                                                        <p className="px-4 py-2 text-gray-800 text-sm font-semibold">{user.displayName || user.email}</p>
+                                                        <hr />
+                                                        <Link href="/" onClick={() => setOpen(false)} className="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100 text-sm">Home</Link>
+                                                        <button aria-label="Logout" onClick={() => { handleLogout(); setOpen(false); }} className="w-full text-left px-4 py-2 text-red-600 hover:bg-gray-100 text-sm font-semibold">Logout</button>
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </div>
+                                    ) : (
+                                        <button aria-label="Login" onClick={() => {
+                                            setMenuOpen(false);
+                                            setShowLogin(true);
+                                        }} className={`text-sm bg-[#8B3B0F] text-white rounded-full px-3 py-1 mt-1 pt-1 pb-2 font-medium hover:bg-[#A34717] transition ${scrolled ? "text-brown-700" : "text-white"}`}>
+                                            Login / Join
+                                        </button>
+                                    )}
+                                </div>
+                            </div>
+                            {/* <button
+                                onClick={() => setMenuOpen(false)}
+                                className="text-gray-500 hover:text-gray-700 text-xl"
+                            >
+                                ✕
+                            </button> */}
+                        </div>
+                    </div>
+
+                    {/* --- Menu Sections --- */}
+                    <div className="flex-1 p-6 overflow-y-auto">
+                        {/* Our Offerings */}
+                        {/* <details className="group mb-4"> */}
+                        <summary className="flex items-center justify-between cursor-pointer text-gray-800 font-semibold text-base py-2 border-b border-gray-100">
+                            <div className="flex items-center gap-2">
+                                🏠 <span>Our Offerings</span>
+                            </div>
+                            {/* <span className="group-open:rotate-180 transition-transform">⌄</span> */}
+                        </summary>
+                        <ul className="ml-6 mt-2 space-y-2 text-gray-600">
+                            <li><Link href="/rooms">Home</Link></li>
+                            <li><Link href="/rooms">Rooms</Link></li>
+                            <li><Link href="/Traditions">Ghotul Traditions</Link></li>
+                            <li><Link href="/Destinations">Destinations</Link></li>
+                            <li><Link href="/blogs">Blogs</Link></li>
+                        </ul>
+                        {/* </details> */}
+
+                        {/* My Activities & Payments */}
+                        {/* <details className="group mb-4">
+                            <summary className="flex items-center justify-between cursor-pointer text-gray-800 font-semibold text-base py-2 border-b border-gray-100">
+                                <div className="flex items-center gap-2">
+                                    💳 <span>My Activities & Payments</span>
+                                </div>
+                                <span className="group-open:rotate-180 transition-transform">⌄</span>
+                            </summary>
+                            <ul className="ml-6 mt-2 space-y-2 text-gray-600">
+                                <li><Link href="/bookings">Bookings</Link></li>
+                                <li><Link href="/bookings-upgrade">Bookings Upgrade</Link></li>
+                                <li><Link href="/co-tenant">Co-Tenant</Link></li>
+                                <li><Link href="/dues">Dues</Link></li>
+                                <li><Link href="/schedules">My Schedules</Link></li>
+                                <li><Link href="/events">My Events</Link></li>
+                            </ul>
+                        </details> */}
+
+                        {/* Money Matters */}
+                        {/* <details className="group mb-4">
+                            <summary className="flex items-center justify-between cursor-pointer text-gray-800 font-semibold text-base py-2 border-b border-gray-100">
+                                <div className="flex items-center gap-2">
+                                    💰 <span>Money Matters</span>
+                                </div>
+                                <span className="group-open:rotate-180 transition-transform">⌄</span>
+                            </summary>
+                            <ul className="ml-6 mt-2 space-y-2 text-gray-600">
+                                <li><Link href="/rent">Rent Payment</Link></li>
+                                <li><Link href="/refunds">Refunds</Link></li>
+                                <li><Link href="/wallet">Wallet</Link></li>
+                            </ul>
+                        </details> */}
+
+                        {/* Community */}
+                        {/* <details className="group mb-4">
+                            <summary className="flex items-center justify-between cursor-pointer text-gray-800 font-semibold text-base py-2 border-b border-gray-100">
+                                <div className="flex items-center gap-2">
+                                    👥 <span>Ghotul Community</span>
+                                </div>
+                                <span className="group-open:rotate-180 transition-transform">⌄</span>
+                            </summary>
+                            <ul className="ml-6 mt-2 space-y-2 text-gray-600">
+                                <li><Link href="/stories">Guest Stories</Link></li>
+                                <li><Link href="/events">Community Events</Link></li>
+                                <li><Link href="/blogs">Blogs</Link></li>
+                            </ul>
+                        </details> */}
+
+                        {/* About Us */}
+                        {/* <details className="group mb-4"> */}
+                        <summary className="flex items-center justify-between cursor-pointer text-gray-800 font-semibold text-base py-2 border-b border-gray-100">
+                            <div className="flex items-center gap-2">
+                                ℹ️ <span>About Us</span>
+                            </div>
+                            {/* <span className="group-open:rotate-180 transition-transform">⌄</span> */}
+                        </summary>
+                        <ul className="ml-6 mt-2 space-y-2 text-gray-600">
+                            <li><Link href="/Contact">Contact Us</Link></li>
+                            <li><Link href="/FAQ">FAQ</Link></li>
+                            <li><Link href="/Review">Ratings & Reviews</Link></li>
+                            <li><Link href="/TermsConditions">Terms & Conditions</Link></li>
+                            <li><Link href="/privacyPolicy">Privacy Policy</Link></li>
+                        </ul>
+                        {/* </details> */}
+                        <div className="px-6 pb-6 mt-5 border-t border-gray-200">
+                            <p className="text-gray-600 text-lg font-medium mt-5 mb-4">Follow us on</p>
+                            <div className="flex gap-4">
+                                <a
+                                    href="https://www.facebook.com/share/1az82PR2Dx/"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="bg-[#3B5998] p-2 rounded-full text-white flex items-center justify-center"
+                                >
+                                    <FaFacebookF />
+                                </a>
+                                <a
+                                    href="https://wa.me/919365737060"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="bg-[#25D366] p-2 rounded-full text-white flex items-center justify-center"
+                                >
+                                    <FaWhatsapp />
+                                </a>
+
+                                <a
+                                    href="https://instagram.com/ghotulstays"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="bg-[#C13584] p-2 rounded-full text-white flex items-center justify-center"
+                                >
+                                    <FaInstagram />
+                                </a>
+                            </div>
+                        </div>
+
+                        {/* Book Stay Button */}
+                        <button
+                            onClick={() => {
+                                setMenuOpen(false);
+                                setShowDatepicker(true);
+                            }}
+                            className="w-full mt-1 bg-[#8B3B0F] text-white py-2 rounded-lg font-semibold hover:bg-[#A34717] transition-all"
+                        >
+                            Book a Stay
+                        </button>
+
+                        {/* Download App Section */}
+                        {/* <div className="mt-8 bg-[#8B3B0F] p-4 rounded-lg text-center">
+                            <p className="text-white font-semibold mb-3">Download Ghotul App on</p>
+                            <div className="flex justify-center gap-3">
+                                <img src="/images/playstore.png" alt="Google Play" className="h-9" />
+                                <img src="/images/appstore.png" alt="App Store" className="h-9" />
+                            </div>
+                        </div> */}
+                    </div>
+
+                    {/* --- Footer Section --- */}
+                    <div className="px-6 pb-6 border-t border-gray-200">
+                        <p className="text-gray-600 text-sm font-medium mb-2">Follow us on</p>
+                        <div className="flex gap-4">
+                            <a href="#" className="hover:scale-110 transition"><img src="/icons/instagram.svg" className="h-6" alt="Instagram" /></a>
+                            <a href="#" className="hover:scale-110 transition"><img src="/icons/facebook.svg" className="h-6" alt="Facebook" /></a>
+                            <a href="#" className="hover:scale-110 transition"><img src="/icons/youtube.svg" className="h-6" alt="YouTube" /></a>
+                        </div>
+                    </div>
+                </div>
             )}
+
         </>
     );
 }
+
+
+
+
+
+
+
+
 
 
 
