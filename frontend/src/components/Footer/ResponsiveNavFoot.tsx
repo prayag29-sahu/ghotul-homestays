@@ -388,7 +388,8 @@ export default function BottomNav() {
   return (
     <>
       {/* 🌟 Bottom Sticky Contact Bar */}
-      <div className="fixed bottom-0 left-1/2 -translate-x-1/2 z-50 w-[100%] sm:w-[450px] bg-white  shadow-xl flex items-center justify-between px-4 py-2 animate-slideUp border border-[#4b0082]/30">
+      <div className="md:hidden fixed bottom-0 left-1/2 -translate-x-1/2 z-50 w-[100%] sm:w-[450px] bg-white shadow-xl flex items-center justify-between px-4 py-2 animate-slideUp border border-[#4b0082]/30">
+
         {/* Enquire Now Button */}
         <motion.button
           whileHover={{ scale: 1.15, rotate: 3 }}
