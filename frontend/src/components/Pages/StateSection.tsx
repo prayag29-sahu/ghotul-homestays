@@ -100,7 +100,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { FaGoogle, FaHotel, FaUserFriends } from "react-icons/fa";
+import { FaGoogle, FaHotel, FaLock, FaUserFriends, FaUtensils, FaWifi } from "react-icons/fa";
 import { MdVerified } from "react-icons/md";
 
 export default function StatsSection() {
@@ -190,5 +190,32 @@ export default function StatsSection() {
                 ))}
             </div>
         </section>
+        // <section className="bg-[#fffaf3] py-6 sm:py-10">
+        //     <div className="max-w-6xl mx-auto px-4 grid grid-cols-3 sm:grid-cols-6 gap-4 text-center">
+        //         {[
+        //             { icon: <FaGoogle className="text-[#4285F4]" />, label: "Google", value: "4.8★" },
+        //             { icon: <FaHotel className="text-[#003580]" />, label: "Booking.com", value: "9.4/10" },
+        //             { icon: <MdVerified className="text-[#00A859]" />, label: "YHAI Certified", value: "Trusted" },
+        //             // { icon: <FaWifi className="text-[#8B3B0F]" />, label: "High-Speed WiFi" },
+        //             // { icon: <FaUtensils className="text-[#8B3B0F]" />, label: "Kitchen Access" },
+        //             // { icon: <FaLock className="text-[#8B3B0F]" />, label: "24x7 Security" },
+        //         ].map((item, i) => (
+        //             <motion.div
+        //                 key={i}
+        //                 initial={{ opacity: 0, y: 20 }}
+        //                 whileInView={{ opacity: 1, y: 0 }}
+        //                 transition={{ duration: 0.4, delay: i * 0.15 }}
+        //                 className="flex flex-col items-center justify-center bg-white rounded-xl shadow-md hover:shadow-lg p-3 sm:p-4 border border-[#8B3B0F]/10"
+        //             >
+        //                 <div className="text-2xl sm:text-3xl mb-1">{item.icon}</div>
+        //                 <h4 className="text-sm sm:text-base font-medium text-[#8B3B0F]">{item.label}</h4>
+        //                 {item.value && (
+        //                     <p className="text-xs sm:text-sm text-gray-600">{item.value}</p>
+        //                 )}
+        //             </motion.div>
+        //         ))}
+        //     </div>
+        // </section>
+
     );
 }

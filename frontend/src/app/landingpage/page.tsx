@@ -40,8 +40,8 @@ const landingpage = () => {
         </div>
 
         {/* 🧭 Subtitle */}
-        <p className="text-[#8B3B0F]/80  text-xl font-medium  tracking-wide">
-          Hostel & Homestays
+        <p className="text-[#8B3B0F]/80 text-xl sm:text-2xl font-semibold mt-2 tracking-wide">
+          Premium Stays @ Affordable Prices
         </p>
 
       </div>
