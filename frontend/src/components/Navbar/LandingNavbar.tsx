@@ -439,7 +439,7 @@ export default function Navbar({ user }: NavbarProps) {
                             {/* <span className="group-open:rotate-180 transition-transform">⌄</span> */}
                         </summary>
                         <ul className="ml-6 mt-2 space-y-2 text-gray-600">
-                            <li><Link href="/rooms">Home</Link></li>
+                            <li><Link href="/">Home</Link></li>
                             <li><Link href="/rooms">Rooms</Link></li>
                             <li><Link href="/Traditions">Ghotul Traditions</Link></li>
                             <li><Link href="/Destinations">Destinations</Link></li>
