@@ -212,7 +212,7 @@ export default function HeroCarousel() {
                 initial={{ y: 50, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.5 }}
-                className="absolute h-14 bottom-0 w-full bg-white/50 backdrop-blur-md py-2 sm:py-2 flex justify-around sm:justify-center gap-6 sm:gap-12 text-[#8B3B0F] font-semibold shadow-md"
+                className="absolute h-14 bottom-0 w-full light-brown-bg/80 backdrop-blur-md py-2 sm:py-2 flex justify-around sm:justify-center gap-6 sm:gap-12 text-white font-semibold shadow-md"
             >
                 {[
                     { icon: <FaWifi />, label: "WiFi" },
