@@ -413,18 +413,40 @@ function getWeekDates(startDate: Date): string[] {
     return result;
 }
 
+// function iterateDates(startISO: string, endISO: string) {
+//     const dates: string[] = [];
+//     let cur = new Date(startISO);
+//     const end = new Date(endISO);
+//     cur.setHours(0, 0, 0, 0);
+//     end.setHours(0, 0, 0, 0);
+//     while (cur <= end) {
+//         dates.push(cur.toISOString().split("T")[0]);
+//         cur.setDate(cur.getDate() + 1);
+//     }
+//     return dates;
+// }
+
 function iterateDates(startISO: string, endISO: string) {
     const dates: string[] = [];
-    let cur = new Date(startISO);
-    const end = new Date(endISO);
-    cur.setHours(0, 0, 0, 0);
-    end.setHours(0, 0, 0, 0);
+
+    // Split YYYY-MM-DD manually to avoid timezone offset
+    const [sy, sm, sd] = startISO.split("-").map(Number);
+    const [ey, em, ed] = endISO.split("-").map(Number);
+
+    let cur = new Date(sy, sm - 1, sd);
+    const end = new Date(ey, em - 1, ed);
+
     while (cur <= end) {
-        dates.push(cur.toISOString().split("T")[0]);
+        const year = cur.getFullYear();
+        const month = String(cur.getMonth() + 1).padStart(2, "0");
+        const day = String(cur.getDate()).padStart(2, "0");
+        dates.push(`${year}-${month}-${day}`);
         cur.setDate(cur.getDate() + 1);
     }
+
     return dates;
 }
+
 
 const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingComplete, user }) => {
     const router = useRouter();
