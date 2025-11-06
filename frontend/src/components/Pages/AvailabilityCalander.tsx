@@ -981,9 +981,14 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
                             <div className="font-semibold mt-2">Dates checked:</div>
                             <div className="text-sm">
                                 {alreadyBookedInfo?.dates?.map(date => {
-                                    const d = new Date(date + "T00:00:00");
-                                    return d.toISOString().split("T")[0];
+                                    const [y, m, d] = date.split("-").map(Number);
+                                    const localDate = new Date(y, m - 1, d);
+                                    const year = localDate.getFullYear();
+                                    const month = String(localDate.getMonth() + 1).padStart(2, "0");
+                                    const day = String(localDate.getDate()).padStart(2, "0");
+                                    return `${year}-${month}-${day}`;
                                 }).join(", ")}
+
                             </div>
 
                         </div>
