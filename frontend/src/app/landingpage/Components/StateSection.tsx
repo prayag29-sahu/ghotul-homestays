@@ -307,7 +307,7 @@ export default function StatsSection() {
 
             <section className="bg-gradient-to-b from-[#fefcf9] to-[#fffaf3] py-10 sm:py-14 overflow-hidden">
                 <h2 className="text-center text-2xl sm:text-3xl font-bold text-[#8B3B0F] mb-6">
-                    Guest Experiences
+                    Guwahati’s <span className="text-[#C9824A]">Top-Rated</span> Hostel Stay
                 </h2>
 
                 <motion.div

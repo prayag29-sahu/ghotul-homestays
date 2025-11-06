@@ -54,16 +54,43 @@ export default function MainLanding() {
     });
     const [submitted, setSubmitted] = useState(false);
 
+    // const submitForm = async (e?: React.FormEvent) => {
+    //     e?.preventDefault();
+    //     // TODO: call your API / Google Sheet endpoint
+    //     console.log("lead", form);
+    //     setSubmitted(true);
+    //     setTimeout(() => {
+    //         setOpenModal(false);
+    //         setSubmitted(false);
+    //         setForm({ name: "", phone: "", roomType: "", persons: 1, message: "" });
+    //     }, 1200);
+    // };
     const submitForm = async (e?: React.FormEvent) => {
         e?.preventDefault();
-        // TODO: call your API / Google Sheet endpoint
-        console.log("lead", form);
+        if (!form.name || !form.phone) return;
+
         setSubmitted(true);
-        setTimeout(() => {
-            setOpenModal(false);
-            setSubmitted(false);
-            setForm({ name: "", phone: "", roomType: "", persons: 1, message: "" });
-        }, 1200);
+
+        try {
+            const res = await fetch("/api/landingQuery", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(form),
+            });
+
+            const data = await res.json();
+            if (data.success) {
+                console.log("✅ Inquiry sent successfully!");
+                setForm({ name: "", phone: "", roomType: "", persons: 1, message: "" });
+                setTimeout(() => setOpenModal(false), 1000);
+            } else {
+                console.error("❌ Failed to send inquiry:", data.message);
+            }
+        } catch (err) {
+            console.error("Error submitting form:", err);
+        } finally {
+            setTimeout(() => setSubmitted(false), 1000);
+        }
     };
 
 
@@ -156,6 +183,8 @@ export default function MainLanding() {
                     <span className="leading-none mr-1">T</span>
                     <span className="leading-none mr-1">U</span>
                     <span className="leading-none">L</span>
+
+
                 </div>
                 <p className="text-lg text-[#8B3B0F]/80 ">
                     Premium Stays @ Affordable Prices
@@ -163,7 +192,11 @@ export default function MainLanding() {
                 <p className="text-gray-600 text-sm sm:text-base max-w-xl mx-auto px-4">
                     Experience comfort, community and curated homestay stays — safe, clean and full of local vibe.
                 </p>
-                <div className="mt-5 flex items-center justify-center gap-3">
+                <p className="text-center text-xl sm:text-2xl font-semibold text-[#7B3A15]">
+                    Your <span className="text-[#C9824A] font-bold">No.1 Stay Destination</span> in Guwahati
+                </p>
+
+                <div className="mt-3 flex items-center justify-center gap-3">
                     {/* <button
                         onClick={() => setOpenModal(true)}
                         className="px-10 py-3 rounded-full bg-[#8B3B0F] text-white shadow-lg transform hover:scale-105 transition"
@@ -188,7 +221,12 @@ export default function MainLanding() {
                         <span className="relative z-10 tracking-wide text-[0.95rem] sm:text-base">
                             🎉 Unlock Exclusive Stay Deals !
                         </span>
+
+                        
                     </motion.button> */}
+
+
+
                     <motion.button
                         onClick={() => setOpenModal(true)}
                         initial={{ scale: 1 }}
@@ -228,7 +266,6 @@ export default function MainLanding() {
                             🎉 Unlock Exclusive Stay Deals !
                         </span>
                     </motion.button>
-
 
                 </div>
             </div>

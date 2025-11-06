@@ -720,17 +720,45 @@ export default function BottomNav() {
     const [openModal, setOpenModal] = useState(false);
     const [submitted, setSubmitted] = useState(false);
 
+    // const submitForm = async (e?: React.FormEvent) => {
+    //     e?.preventDefault();
+    //     // TODO: call your API / Google Sheet endpoint
+    //     console.log("lead", form);
+    //     setSubmitted(true);
+    //     setTimeout(() => {
+    //         setOpenModal(false);
+    //         setSubmitted(false);
+    //         setForm({ name: "", phone: "", roomType: "", persons: 1, message: "" });
+    //     }, 1200);
+    // };
     const submitForm = async (e?: React.FormEvent) => {
         e?.preventDefault();
-        // TODO: call your API / Google Sheet endpoint
-        console.log("lead", form);
+        if (!form.name || !form.phone) return;
+
         setSubmitted(true);
-        setTimeout(() => {
-            setOpenModal(false);
-            setSubmitted(false);
-            setForm({ name: "", phone: "", roomType: "", persons: 1, message: "" });
-        }, 1200);
+
+        try {
+            const res = await fetch("/api/landingQuery", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(form),
+            });
+
+            const data = await res.json();
+            if (data.success) {
+                console.log("✅ Inquiry sent successfully!");
+                setForm({ name: "", phone: "", roomType: "", persons: 1, message: "" });
+                setTimeout(() => setOpenModal(false), 1000);
+            } else {
+                console.error("❌ Failed to send inquiry:", data.message);
+            }
+        } catch (err) {
+            console.error("Error submitting form:", err);
+        } finally {
+            setTimeout(() => setSubmitted(false), 1000);
+        }
     };
+
     return (
         <>
             <div className="md:hidden fixed bottom-0 left-0 w-full flex items-center justify-between px-4 py-2 z-50 bg-ghotul-gradient text-white shadow-xl border-t border-[#E9CBA7]/50 backdrop-blur-sm">
@@ -740,7 +768,7 @@ export default function BottomNav() {
                     whileTap={{ scale: 0.95 }}
                     className="flex items-center justify-center gap-2 bg-[#8B3B0F] text-white px-5 py-2 rounded-full font-semibold shadow-lg"
                 >
-                    <span>Get in Touch</span>
+                    <span>Reach Out to Us</span>
                 </motion.button>
 
                 {/* Call Button */}

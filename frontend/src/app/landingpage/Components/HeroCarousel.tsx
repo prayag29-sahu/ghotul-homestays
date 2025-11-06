@@ -180,7 +180,7 @@ export default function HeroCarousel() {
     }, []);
 
     return (
-        <div className="relative w-full h-[40vh] sm:h-[60vh] overflow-hidden -mt-7 ">
+        <div className="relative w-full h-[35vh] sm:h-[55vh] overflow-hidden -mt-7 ">
             {/* Carousel */}
             <AnimatePresence>
                 {slides.map(
@@ -206,6 +206,48 @@ export default function HeroCarousel() {
                         )
                 )}
             </AnimatePresence>
+            <motion.div
+                initial={{ scale: 0, rotate: -45, opacity: 0 }}
+                animate={{ scale: 1, rotate: 0, opacity: 1 }}
+                transition={{ duration: 0.8, delay: 0.5, type: "spring", stiffness: 120 }}
+                className="relative z-10"
+            >
+                <motion.div
+                    animate={{
+                        scale: [1, 1.05, 1],
+                        rotate: [0, 3, -3, 0],
+                        boxShadow: [
+                            "0 0 15px rgba(255,107,0,0.3)",
+                            "0 0 30px rgba(255,180,50,0.6)",
+                            "0 0 15px rgba(255,107,0,0.3)",
+                        ],
+                    }}
+                    transition={{
+                        repeat: Infinity,
+                        duration: 2.8,
+                        ease: "easeInOut",
+                    }}
+                    className="relative mt-7 left-80 flex items-center justify-center text-center
+                  w-18 h-14 sm:w-24 sm:h-18
+                  text-white font-extrabold
+                  bg-gradient-to-r from-[#FF4E00] via-[#FF8C00] to-[#FFD700]
+                  rounded-full shadow-[0_0_25px_rgba(255,140,0,0.5)]
+                  before:absolute before:inset-0 before:rounded-full before:bg-white/10 before:blur-xl
+                  overflow-hidden"
+                >
+                    {/* Soft glow edge overlay */}
+                    <div className="absolute inset-0 rounded-full bg-gradient-to-t from-[#ffffff1a] to-transparent" />
+
+                    {/* Inner shadow ring */}
+                    <div className="absolute inset-0 rounded-full border-2 border-white/20 shadow-[inset_0_2px_8px_rgba(255,255,255,0.3)]" />
+
+                    {/* Text */}
+                    <span className="text-sm sm:text-base leading-tight drop-shadow-[0_1px_3px_rgba(0,0,0,0.4)] relative z-10">
+                        <span className="block text-[1rem] sm:text-[1.2rem] leading-none">10%</span>
+                        OFF
+                    </span>
+                </motion.div>
+            </motion.div>
 
             {/* Amenities Bar */}
             <motion.div
@@ -235,3 +277,10 @@ export default function HeroCarousel() {
         </div>
     );
 }
+
+
+
+
+
+
+
