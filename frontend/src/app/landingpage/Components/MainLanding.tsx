@@ -29,9 +29,9 @@ export default function MainLanding() {
 
     // rooms simple swiper
     const rooms = [
-        { id: "1", title: "6-bed Dorm", price: 550, image: "/images/RoomDetails/Drom6/1.png" },
-        { id: "2", title: "8-bed Dorm", price: 450, image: "/images/RoomDetails/Drom8/1.png" },
-        { id: "3", title: "Private Room", price: 1500, image: "/images/RoomDetails/PrivateRoom1/1.png" },
+        { id: "1", title: "6-bed Dorm", price: 550, image: "/Images/RoomDetails/Drom6/1.png" },
+        { id: "2", title: "8-bed Dorm", price: 450, image: "/Images/RoomDetails/Drom8/1.png" },
+        { id: "3", title: "Private Room", price: 1500, image: "/Images/RoomDetails/PrivateRoom1/1.png" },
     ];
     const [roomIndex, setRoomIndex] = useState(0);
     useEffect(() => {
