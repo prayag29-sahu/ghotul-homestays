@@ -1,5 +1,5 @@
 // app/page.tsx
-import Nav from "@/components/Navbar/LandingNavbar";
+import Nav from "../landingpage/Components/LandingNavbar";
 import MainLanding from "../landingpage/Components/MainLanding";
 import NavFooter from "../landingpage/Components/LandingNavFoot";
 import Footer from "@/components/Footer/Footer";
