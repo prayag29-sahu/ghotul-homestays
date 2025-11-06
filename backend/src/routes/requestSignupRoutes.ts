@@ -9,7 +9,7 @@ dotenv.config();
 const router = express.Router();
 
 // POST /api/requestSignup
-router.post("/", async (req, res) => {
+router.post("/landingpage", async (req, res) => {
     try {
         const { email, name, password } = req.body ?? {};
 
