@@ -65,11 +65,41 @@ export default function MainLanding() {
     //         setForm({ name: "", phone: "", roomType: "", persons: 1, message: "" });
     //     }, 1200);
     // };
+    // const submitForm = async (e?: React.FormEvent) => {
+    //     e?.preventDefault();
+    //     if (!form.name || !form.phone) return;
+
+    //     setSubmitted(true);
+
+    //     try {
+    //         const res = await fetch("/landingpage/api/landingQuery", {
+    //             method: "POST",
+    //             headers: { "Content-Type": "application/json" },
+    //             body: JSON.stringify(form),
+    //         });
+
+    //         const data = await res.json();
+    //         if (data.success) {
+    //             console.log("✅ Inquiry sent successfully!");
+    //             setForm({ name: "", phone: "", roomType: "", persons: 1, message: "" });
+    //             setTimeout(() => setOpenModal(false), 1000);
+    //         } else {
+    //             console.error("❌ Failed to send inquiry:", data.message);
+    //         }
+    //     } catch (err) {
+    //         console.error("Error submitting form:", err);
+    //     } finally {
+    //         setTimeout(() => setSubmitted(false), 1000);
+    //     }
+    // };
+    const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+
     const submitForm = async (e?: React.FormEvent) => {
         e?.preventDefault();
+
         if (!form.name || !form.phone) return;
 
-        setSubmitted(true);
+        setStatus("sending");
 
         try {
             const res = await fetch("/api/landingQuery", {
@@ -79,17 +109,19 @@ export default function MainLanding() {
             });
 
             const data = await res.json();
+
             if (data.success) {
-                console.log("✅ Inquiry sent successfully!");
-                setForm({ name: "", phone: "", roomType: "", persons: 1, message: "" });
-                setTimeout(() => setOpenModal(false), 1000);
+                setStatus("success");
+                setTimeout(() => {
+                    setOpenModal(false);
+                    setForm({ name: "", phone: "", roomType: "", persons: 1, message: "" });
+                    setStatus("idle");
+                }, 1200);
             } else {
-                console.error("❌ Failed to send inquiry:", data.message);
+                setStatus("error");
             }
-        } catch (err) {
-            console.error("Error submitting form:", err);
-        } finally {
-            setTimeout(() => setSubmitted(false), 1000);
+        } catch {
+            setStatus("error");
         }
     };
 
@@ -628,6 +660,9 @@ export default function MainLanding() {
                                     {submitted ? "Sending..." : "Request Callback"}
                                 </motion.button>
                             </div>
+{status === "sending" && <p className="text-sm text-yellow-600">Sending your inquiry...</p>}
+{status === "success" && <p className="text-sm text-green-600">Inquiry sent successfully ✅</p>}
+{status === "error" && <p className="text-sm text-red-600">Failed to send inquiry ❌</p>}
 
                             {/* WhatsApp Link */}
                             <motion.div
