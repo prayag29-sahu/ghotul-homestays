@@ -720,108 +720,157 @@ export default function BottomNav() {
     const [openModal, setOpenModal] = useState(false);
     const [submitted, setSubmitted] = useState(false);
 
+    // const submitForm = async (e?: React.FormEvent) => {
+    //     e?.preventDefault();
+    //     // TODO: call your API / Google Sheet endpoint
+    //     console.log("lead", form);
+    //     setSubmitted(true);
+    //     setTimeout(() => {
+    //         setOpenModal(false);
+    //         setSubmitted(false);
+    //         setForm({ name: "", phone: "", roomType: "", persons: 1, message: "" });
+    //     }, 1200);
+    // };
     const submitForm = async (e?: React.FormEvent) => {
         e?.preventDefault();
-        // TODO: call your API / Google Sheet endpoint
-        console.log("lead", form);
+        if (!form.name || !form.phone) return;
+
         setSubmitted(true);
-        setTimeout(() => {
-            setOpenModal(false);
-            setSubmitted(false);
-            setForm({ name: "", phone: "", roomType: "", persons: 1, message: "" });
-        }, 1200);
+
+        try {
+            const res = await fetch("/api/landingQuery", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(form),
+            });
+
+            const data = await res.json();
+            if (data.success) {
+                console.log("✅ Inquiry sent successfully!");
+                setForm({ name: "", phone: "", roomType: "", persons: 1, message: "" });
+                setTimeout(() => setOpenModal(false), 1000);
+            } else {
+                console.error("❌ Failed to send inquiry:", data.message);
+            }
+        } catch (err) {
+            console.error("Error submitting form:", err);
+        } finally {
+            setTimeout(() => setSubmitted(false), 1000);
+        }
     };
+
     return (
-        <div className="md:hidden fixed bottom-0 left-0 w-full bg-white border-t border-[#8B3B0F]/20 shadow-xl flex items-center justify-between px-4 py-2 z-50">
-            {/* Book Stay Button */}
-            <motion.button
-                onClick={() => setOpenModal(true)}
-                whileTap={{ scale: 0.95 }}
-                className="flex items-center justify-center gap-2 bg-[#8B3B0F] text-white px-5 py-2 rounded-full font-semibold shadow-lg"
-            >
-                <span>Get in Touch</span>
-            </motion.button>
+        <>
+            <div className="md:hidden fixed bottom-0 left-0 w-full flex items-center justify-between px-4 py-2 z-50 bg-ghotul-gradient text-white shadow-xl border-t border-[#E9CBA7]/50 backdrop-blur-sm">
+                {/* Book Stay Button */}
+                <motion.button
+                    onClick={() => setOpenModal(true)}
+                    whileTap={{ scale: 0.95 }}
+                    className="flex items-center justify-center gap-2 bg-[#8B3B0F] text-white px-5 py-2 rounded-full font-semibold shadow-lg"
+                >
+                    <span>Reach Out to Us</span>
+                </motion.button>
 
-            {/* Call Button */}
-            <motion.a
-                href="tel:+919365737060"
-                className="bg-[#8B3B0F] text-white p-3 rounded-full shadow-lg relative"
-                animate={{ scale: [1, 1.1, 1], rotate: [0, 5, -5, 0] }}
-                transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-            >
-                <FaPhoneAlt className="text-xl" />
-            </motion.a>
+                {/* Call Button */}
+                <motion.a
+                    href="tel:+919365737060"
+                    className="bg-[#8B3B0F] text-white p-3 rounded-full shadow-[0_0_20px_rgba(139,59,15,0.4)] relative overflow-hidden"
+                    animate={{
+                        scale: [1, 1.1, 1],
+                        rotate: [0, 5, -5, 0],
+                        boxShadow: [
+                            "0 0 15px rgba(139,59,15,0.3)",
+                            "0 0 25px rgba(198,116,52,0.6)",
+                            "0 0 15px rgba(139,59,15,0.3)",
+                        ],
+                    }}
+                    transition={{
+                        repeat: Infinity,
+                        repeatType: "mirror",
+                        duration: 2,
+                        ease: "easeInOut",
+                    }}
+                    whileHover={{
+                        scale: 1.15,
+                        rotate: 0,
+                        boxShadow: "0 0 30px rgba(198,116,52,0.8)",
+                    }}
+                >
+                    {/* Glow layer behind the icon */}
+                    <span className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#C67B39]/30 to-transparent blur-2xl"></span>
 
+                    <FaPhoneAlt className="text-xl relative z-10" />
+                </motion.a>
+
+
+
+            </div>
             {openModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-3 sm:p-6">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-2 sm:p-6 overflow-y-auto">
                     <motion.div
-                        initial={{ scale: 0.8, opacity: 0 }}
+                        initial={{ scale: 0.85, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
                         exit={{ scale: 0.8, opacity: 0 }}
                         transition={{ type: "spring", stiffness: 200, damping: 20 }}
                         className="
-        relative bg-gradient-to-br from-[#fffaf3] to-white
-        rounded-2xl shadow-2xl w-full max-w-md p-6 sm:p-8
-        border border-[#8B3B0F]/20 overflow-hidden
-      "
+               relative bg-gradient-to-br from-[#fffaf3] to-white
+               rounded-2xl shadow-2xl w-full max-w-sm sm:max-w-md
+               p-4 sm:p-6 border border-[#8B3B0F]/20 overflow-hidden
+             "
                     >
-                        {/* ✨ Decorative Background Effects */}
-                        <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#8B3B0F]/10 blur-3xl rounded-full"></div>
-                        <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-[#8B3B0F]/10 blur-3xl rounded-full"></div>
+                        {/* ✨ Decorative Backgrounds */}
+                        <div className="absolute -top-10 -right-10 w-28 h-28 bg-[#8B3B0F]/10 blur-3xl rounded-full"></div>
+                        <div className="absolute -bottom-10 -left-10 w-28 h-28 bg-[#8B3B0F]/10 blur-3xl rounded-full"></div>
 
                         {/* ❌ Close Button */}
                         <button
                             onClick={() => setOpenModal(false)}
-                            className="absolute top-3 right-3 text-gray-600 hover:text-[#8B3B0F] text-2xl transition-all"
+                            className="absolute top-2 right-3 text-gray-600 hover:text-[#8B3B0F] text-2xl transition-all"
                             aria-label="Close callback form"
                         >
                             ✕
                         </button>
 
                         {/* 🧭 Heading */}
-                        <div className="text-center mb-5">
-                            <h3 className="text-2xl sm:text-3xl font-bold text-[#8B3B0F] mb-2">
+                        <div className="text-center mb-4 sm:mb-5 mt-2">
+                            <h3 className="text-xl sm:text-2xl font-bold text-[#8B3B0F] mb-1">
                                 Get a <span className="text-[#d97706]">Callback</span>
                             </h3>
-                            <p className="text-sm text-gray-600">
+                            <p className="text-xs sm:text-sm text-gray-600">
                                 We’ll get back to you within <span className="font-semibold">30 minutes</span>.
                             </p>
                         </div>
 
                         {/* 📝 Form */}
                         <form onSubmit={submitForm} className="space-y-3 sm:space-y-4">
+                            {/* Name & Phone */}
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div className="flex flex-col text-xs sm:text-sm">
+                                    <label className="mb-1 font-medium text-gray-700">Name</label>
+                                    <input
+                                        required
+                                        value={form.name}
+                                        onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+                                        placeholder="Full Name*"
+                                        className="p-2 sm:p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none transition-all text-sm"
+                                    />
+                                </div>
 
-                            <div className="grid sm:grid-cols-2 gap-3">
-                                Name :-
-                                <input
-                                    required
-                                    value={form.name}
-                                    onChange={(e) => setForm(f => ({ ...f, name: e.target.value }))}
-                                    placeholder="Full Name*"
-                                    className="p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none transition-all"
-                                />
-                                Phone :-
-                                <input
-                                    required
-                                    value={form.phone}
-                                    onChange={(e) => setForm(f => ({ ...f, phone: e.target.value }))}
-                                    placeholder="Phone Number*"
-                                    className="p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none transition-all"
-                                />
+                                <div className="flex flex-col text-xs sm:text-sm">
+                                    <label className="mb-1 font-medium text-gray-700">Phone</label>
+                                    <input
+                                        required
+                                        value={form.phone}
+                                        onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
+                                        placeholder="Phone Number*"
+                                        className="p-2 sm:p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none transition-all text-sm"
+                                    />
+                                </div>
                             </div>
 
-                            {/* <input
-                                type="email"
-                                value={form.email}
-                                onChange={(e) => setForm(f => ({ ...f, email: e.target.value }))}
-                                placeholder="Email (optional)"
-                                className="w-full p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none transition-all"
-                            /> */}
-
-                            {/* Room Type Autocomplete Input */}
-                            <div className="relative">
-                                Room Type :-
-
+                            {/* Room Type Autocomplete */}
+                            <div className="relative text-xs sm:text-sm">
+                                <label className="font-medium text-gray-700">Room Type</label>
                                 <input
                                     type="text"
                                     value={form.roomType}
@@ -832,98 +881,101 @@ export default function BottomNav() {
                                     }}
                                     onFocus={() => setShowRoomSuggestions(true)}
                                     placeholder="Select Room Type*"
-                                    className="w-full p-3 mt-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none transition-all"
+                                    className="w-full p-2 sm:p-3 mt-1 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none transition-all text-sm"
                                 />
 
-                                {/* Room Type Suggestions Dropdown */}
                                 {showRoomSuggestions && (
-                                    <div className="absolute z-50 w-full bg-white border border-[#8B3B0F]/20 rounded-md shadow-md mt-1 max-h-40 overflow-auto">
-                                        {["Dorm", "Private", "Suite"].filter((type) =>
-                                            type.toLowerCase().includes(form.roomType?.toLowerCase() || "")
-                                        ).map((type) => (
-                                            <div
-                                                key={type}
-                                                onClick={() => {
-                                                    setForm((f) => ({ ...f, roomType: type }));
-                                                    setShowRoomSuggestions(false);
-                                                }}
-                                                className="px-4 py-2 hover:bg-[#8B3B0F]/10 cursor-pointer text-sm text-gray-700"
-                                            >
-                                                {type}
-                                            </div>
-                                        ))}
+                                    <div className="absolute z-50 w-full bg-white border border-[#8B3B0F]/20 rounded-md shadow-md mt-1 max-h-36 sm:max-h-40 overflow-auto">
+                                        {["Dorm", "Private", "Suite"]
+                                            .filter((type) =>
+                                                type.toLowerCase().includes(form.roomType?.toLowerCase() || "")
+                                            )
+                                            .map((type) => (
+                                                <div
+                                                    key={type}
+                                                    onClick={() => {
+                                                        setForm((f) => ({ ...f, roomType: type }));
+                                                        setShowRoomSuggestions(false);
+                                                    }}
+                                                    className="px-3 py-2 hover:bg-[#8B3B0F]/10 cursor-pointer text-gray-700"
+                                                >
+                                                    {type}
+                                                </div>
+                                            ))}
                                     </div>
                                 )}
                             </div>
 
-
-                            <div className="grid sm:grid-cols-2 gap-3">
-                                Number Of Guest :-
+                            {/* Guests */}
+                            <div className="flex flex-col text-xs sm:text-sm">
+                                <label className="font-medium text-gray-700">Number of Guests</label>
                                 <input
                                     type="number"
                                     min={1}
-                                    value={form.persons === 0 ? "" : form.persons}   // 👈 key fix: show empty string when 0
+                                    value={form.persons === 0 ? "" : form.persons}
                                     onChange={(e) => {
                                         const value = e.target.value ? Number(e.target.value) : 0;
                                         setForm((f) => ({ ...f, persons: value }));
                                     }}
                                     placeholder="No. of Guests*"
-                                    className="p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none transition-all"
+                                    className="p-2 sm:p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none transition-all text-sm"
                                 />
-
-
                             </div>
 
-                            <textarea
-                                value={form.message}
-                                onChange={(e) => setForm(f => ({ ...f, message: e.target.value }))}
-                                rows={3}
-                                placeholder="Message or query..."
-                                className="w-full p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none transition-all"
-                            />
+                            {/* Message */}
+                            <div className="flex flex-col text-xs sm:text-sm">
+                                <label className="font-medium text-gray-700">Message</label>
+                                <textarea
+                                    value={form.message}
+                                    onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+                                    rows={3}
+                                    placeholder="Message or query..."
+                                    className="w-full p-2 sm:p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none transition-all text-sm"
+                                />
+                            </div>
 
-                            {/* 🌟 Buttons */}
-                            <div className="flex flex-col sm:flex-row gap-3 mt-4">
+                            {/* Buttons */}
+                            <div className="flex flex-col sm:flex-row gap-3 mt-2 sm:mt-4">
                                 <motion.button
                                     whileTap={{ scale: 0.95 }}
                                     whileHover={{ scale: 1.03 }}
                                     type="submit"
                                     disabled={submitted}
                                     className="
-              flex-1 bg-[#8B3B0F] hover:bg-[#a45a23]
-              text-white py-3 rounded-full font-semibold
-              transition-all shadow-md hover:shadow-lg
-            "
+                     flex-1 bg-[#8B3B0F] hover:bg-[#a45a23]
+                     text-white py-2 sm:py-3 rounded-full font-semibold
+                     text-sm sm:text-base transition-all shadow-md hover:shadow-lg
+                   "
                                 >
                                     {submitted ? "Sending..." : "Request Callback"}
                                 </motion.button>
-
-                                <motion.div
-                                    whileHover={{ scale: 1.02 }}
-                                    transition={{ duration: 0.3 }}
-                                    className="text-center text-sm sm:text-base text-gray-700 mt-3"
-                                >
-                                    <p>
-                                        Prefer instant query?{" "}
-                                        <motion.a
-                                            href="https://wa.me/919365737060"
-                                            target="_blank"
-                                            rel="noreferrer"
-                                            whileHover={{ color: "#25D366", scale: 1.05 }}
-                                            className="font-semibold text-[#8B3B0F] hover:text-[#25D366] underline underline-offset-2 transition-colors"
-                                        >
-                                            Chat directly with us on WhatsApp
-                                        </motion.a>{" "}
-                                        📱  <span className="font-medium">+91&nbsp;9365737060</span>
-                                    </p>
-                                </motion.div>
-
                             </div>
+
+                            {/* WhatsApp Link */}
+                            <motion.div
+                                whileHover={{ scale: 1.02 }}
+                                transition={{ duration: 0.3 }}
+                                className="text-center text-xs sm:text-sm text-gray-700 mt-3 sm:mt-4"
+                            >
+                                <p>
+                                    Prefer instant query?{" "}
+                                    <motion.a
+                                        href="https://wa.me/919365737060"
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        whileHover={{ color: "#25D366", scale: 1.05 }}
+                                        className="font-semibold text-[#8B3B0F] hover:text-[#25D366] underline underline-offset-2 transition-colors"
+                                    >
+                                        Chat directly with us on WhatsApp <span className="font-medium">+91&nbsp;9365737060</span>
+                                    </motion.a>{" "}
+
+                                </p>
+                            </motion.div>
                         </form>
                     </motion.div>
                 </div>
             )}
 
-        </div>
+        </>
     );
 }

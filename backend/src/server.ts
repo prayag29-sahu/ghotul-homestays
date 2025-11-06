@@ -13,6 +13,7 @@ import emailRoutes from "./routes/emailRoutes.js";
 import requestSignupRoutes from "./routes/requestSignupRoutes.js";
 import reviewRoutes from "./routes/reviewRoutes.js";
 import verifyRoutes from "./routes/verifyRoutes.js";
+import landingQueryRouter from "./routes/landingQueryRoutes.js";
 
 dotenv.config();
 
@@ -51,6 +52,8 @@ app.use("/api/email", emailRoutes);
 app.use("/api/requestSignup", requestSignupRoutes);
 app.use("/api/reviews", reviewRoutes);
 app.use("/api/verify", verifyRoutes);
+app.use("/api/landingQuery", landingQueryRouter);
+
 
 // ✅ Health Check Route
 app.get("/", (req, res) => {
