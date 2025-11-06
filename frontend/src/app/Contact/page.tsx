@@ -147,7 +147,7 @@ async function sendEmailService(
   const payload = Object.fromEntries(formData.entries());
 
   try {
-    const res = await fetch("/api/sendContactEmail", {
+    const res = await fetch("/Contact/api/sendContactEmail", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
