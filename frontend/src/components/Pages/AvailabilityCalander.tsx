@@ -616,7 +616,8 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
         }).toString();
 
         // choose route: you said room page should render; adjust to /checkout if you prefer
-        router.push(`/rooms/${selectedRoomId}?${params}`);
+        // router.push(`/rooms/${selectedRoomId}?${params}`);
+        window.location.href = `/rooms/${selectedRoomId}?${params}`;
     };
 
     return (
