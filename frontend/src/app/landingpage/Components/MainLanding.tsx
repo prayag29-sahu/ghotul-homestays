@@ -1,0 +1,426 @@
+/* eslint-disable @next/next/no-img-element */
+// components/MainLanding.tsx
+"use client";
+import React, { useEffect, useRef, useState } from "react";
+import { FaWifi, FaSnowflake, FaParking, FaUtensils, FaGamepad, FaPhoneAlt } from "react-icons/fa";
+import Slider from "./HeroCarousel"
+import ReviewScroller from "./StateSection";
+import { motion } from "framer-motion";
+
+export default function MainLanding() {
+    // carousel state
+    const slides = [
+        "/Images/slide/1.png",
+        "/Images/slide/2.png",
+        "/Images/slide/3.png",
+        "/Images/slide/4.png",
+    ];
+    const [index, setIndex] = useState(0);
+    const autoplayRef = useRef<number | null>(null);
+
+    useEffect(() => {
+        autoplayRef.current = window.setInterval(() => {
+            setIndex((i) => (i + 1) % slides.length);
+        }, 3500);
+        return () => {
+            if (autoplayRef.current) window.clearInterval(autoplayRef.current);
+        };
+    }, []);
+
+    // rooms simple swiper
+    const rooms = [
+        { id: "1", title: "6-bed Dorm", price: 550, image: "/images/RoomDetails/Drom6/1.png" },
+        { id: "2", title: "8-bed Dorm", price: 450, image: "/images/RoomDetails/Drom8/1.png" },
+        { id: "3", title: "Private Room", price: 1500, image: "/images/RoomDetails/PrivateRoom1/1.png" },
+    ];
+    const [roomIndex, setRoomIndex] = useState(0);
+    useEffect(() => {
+        const t = setInterval(() => setRoomIndex((r) => (r + 1) % rooms.length), 2000);
+        return () => clearInterval(t);
+    }, []);
+
+    // enquiry modal
+    const [openModal, setOpenModal] = useState(false);
+    const [showRoomSuggestions, setShowRoomSuggestions] = useState(false);
+    const [form, setForm] = useState({
+        name: "",
+        phone: "",
+        roomType: "",
+        persons: 1,
+        message: "",
+    });
+    const [submitted, setSubmitted] = useState(false);
+
+    const submitForm = async (e?: React.FormEvent) => {
+        e?.preventDefault();
+        // TODO: call your API / Google Sheet endpoint
+        console.log("lead", form);
+        setSubmitted(true);
+        setTimeout(() => {
+            setOpenModal(false);
+            setSubmitted(false);
+            setForm({ name: "", phone: "", roomType: "", persons: 1, message: "" });
+        }, 1200);
+    };
+
+
+    return (
+        <main className="pt-[86px]"> {/* offset for fixed header */}
+            {/* Carousel: 35% height on mobile */}
+            {/* <section className="relative w-full h-[35vh] sm:h-[40vh] md:h-[52vh] overflow-hidden">
+                <div className="absolute inset-0">
+                    {slides.map((src, i) => (
+                        <img
+                            key={i}
+                            src={src}
+                            alt={`slide-${i}`}
+                            className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${i === index ? "opacity-100" : "opacity-0"}`}
+                        />
+                    ))}
+                </div>
+
+               
+                <div className="absolute left-1/2 -translate-x-1/2 bottom-6 flex gap-2">
+                    {slides.map((_, i) => (
+                        <button key={i} onClick={() => setIndex(i)} className={`w-3 h-3 rounded-full ${i === index ? "bg-pink-500" : "bg-white/70"}`}></button>
+                    ))}
+                </div>
+
+               
+                <div className="absolute bottom-[-36px] left-1/2 -translate-x-1/2 w-[92%] max-w-3xl bg-white/95 backdrop-blur-sm rounded-xl shadow-lg p-3 flex justify-between items-center gap-3">
+                    {[
+                        { icon: <FaSnowflake />, label: "AC" },
+                        { icon: <FaWifi />, label: "WiFi" },
+                        { icon: <FaParking />, label: "Parking" },
+                        { icon: <FaUtensils />, label: "Food" },
+                        { icon: <FaGamepad />, label: "Games" },
+                    ].map((a, i) => (
+                        <div key={i} className="flex flex-col items-center gap-2">
+                            <div className="w-12 h-12 flex items-center justify-center rounded-full bg-[#fff0ec] text-[#8B3B0F] shadow-sm">
+                                {a.icon}
+                            </div>
+                            <div className="text-xs text-gray-600">{a.label}</div>
+                        </div>
+                    ))}
+                </div>
+            </section> */}
+
+            <Slider />
+            {/* Logo & tagline (centered) */}
+            {/* <section className="mt-16 pb-8 text-center">
+                <img src="/images/ghotul-logo.png" alt="Ghotul" className="mx-auto h-14 sm:h-20" />
+                <h1 className="text-[#8B3B0F] font-semibold text-lg sm:text-2xl mt-3">Premium Stays @ Affordable Prices</h1>
+                <p className="text-gray-600 text-sm sm:text-base max-w-xl mx-auto mt-2 px-4">
+                    Experience comfort, community and curated homestay stays — safe, clean and full of local vibe.
+                </p>
+
+                <div className="mt-5 flex items-center justify-center gap-3">
+                    <button
+                        onClick={() => setOpenModal(true)}
+                        className="px-6 py-3 rounded-full bg-[#8B3B0F] text-white shadow-lg transform hover:scale-105 transition"
+                    >
+                        Get a Callback
+                    </button>
+
+                    <a href="tel:+919365737060" className="px-4 py-3 rounded-full border border-[#8B3B0F] text-[#8B3B0F] shadow-sm flex items-center gap-2">
+                        <FaPhoneAlt /> Call
+                    </a>
+                </div>
+            </section> */}
+
+
+            <div className="text-center py-4  bg-gradient-to-b from-[#fefcf9] to-[#fffaf3] ">
+                <div
+                    className="
+      flex items-center justify-center 
+      text-4xl sm:text-6xl font-extrabold tracking-wide 
+      text-[#8B3B0F] drop-shadow-[0_0_2px_rgba(255,255,255,0.8)]
+    "
+                >
+                    {/* G */}
+                    <span className="leading-none text-[#8B3B0F] mr-[2px]">G</span>
+
+                    {/* Symbol (center mark) */}
+                    <div className="relative w-[40px] h-[50px] flex items-start contrast-125">
+                        <div className="w-[8px] ml-2 h-[80%] bg-[#8B3B0F] rounded-[4px]" />
+                        <div className="absolute ml-4 top-[45%] left-0 w-[30px] h-[8px] bg-[#8B3B0F]" />
+                        <div className="absolute top-[33%] left-[17px] w-[8px] h-[5px] bg-[#8B3B0F] rounded-t-full z-10" />
+                    </div>
+                    <div className="w-[8px] mr-1 left-[19px] h-[30px] bg-[#8B3B0F] rounded-[4px]" />
+
+                    {/* HOTUL */}
+                    <span className="leading-none mr-1">O</span>
+                    <span className="leading-none mr-1">T</span>
+                    <span className="leading-none mr-1">U</span>
+                    <span className="leading-none">L</span>
+                </div>
+                <p className="text-lg text-[#8B3B0F]/80 ">
+                    Premium Stays @ Affordable Prices
+                </p>
+                <p className="text-gray-600 text-sm sm:text-base max-w-xl mx-auto px-4">
+                    Experience comfort, community and curated homestay stays — safe, clean and full of local vibe.
+                </p>
+                <div className="mt-5 flex items-center justify-center gap-3">
+                    {/* <button
+                        onClick={() => setOpenModal(true)}
+                        className="px-10 py-3 rounded-full bg-[#8B3B0F] text-white shadow-lg transform hover:scale-105 transition"
+                    >
+                        Get a Callback
+                    </button> */}
+                    <motion.button
+                        onClick={() => setOpenModal(true)}
+                        whileHover={{
+                            scale: 1.08,
+                            backgroundColor: "#A04E1E",
+                            textShadow: "0px 0px 6px rgba(255,255,255,0.8)",
+                        }}
+                        whileTap={{ scale: 0.95 }}
+                        transition={{ type: "spring", stiffness: 300 }}
+                        className="relative flex items-center justify-center gap-2 bg-[#8B3B0F] text-white px-6 py-3 rounded-full font-semibold shadow-lg overflow-hidden"
+                    >
+                        {/* Pulsing glow animation */}
+                        <span className="absolute inset-0 bg-gradient-to-r from-[#8B3B0F]/40 via-[#e6b326]/50 to-[#8B3B0F]/40 animate-pulse opacity-50 rounded-full"></span>
+
+                        {/* Button Text */}
+                        <span className="relative z-10 tracking-wide text-[0.95rem] sm:text-base">
+                            🎉 Unlock Exclusive Stay Deals !
+                        </span>
+                    </motion.button>
+
+                </div>
+            </div>
+
+            {/* Ratings & Trust */}
+            {/* <section className="max-w-4xl mx-auto px-4 mt-6">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <Card title="4.8★" subtitle="Google Rating" icon={<svg className="w-5 h-5 text-blue-500" />} />
+                    <Card title="9.4/10" subtitle="Booking.com" icon={<svg className="w-5 h-5 text-sky-700" />} />
+                    <Card title="YHAI" subtitle="Certified" icon={<svg className="w-5 h-5 text-green-600" />} />
+                    <Card title="1,000+" subtitle="Happy Guests" icon={<svg className="w-5 h-5 text-orange-600" />} />
+                </div>
+            </section> */}
+            <ReviewScroller />
+
+            {/* Rooms swiper */}
+            <section className=" px-4  bg-gradient-to-b pb-5 from-[#fefcf9] to-[#fffaf3] ">
+                <div className="max-w-4xl mx-auto">
+                    <h2 className="text-2xl font-semibold text-[#8B3B0F] mb-4">Our Rooms</h2>
+                    <div className="relative">
+                        <div className="overflow-hidden rounded-xl shadow">
+                            <div className="flex transition-transform duration-700" style={{ transform: `translateX(-${roomIndex * 100}%)` }}>
+                                {rooms.map((r) => (
+                                    <div key={r.id} className="min-w-full bg-white">
+                                        <img src={r.image} alt={r.title} className="w-full h-48 object-cover" />
+                                        <div className="p-4">
+                                            <div className="flex items-center justify-between">
+                                                <div>
+                                                    <h3 className="font-semibold text-[#8B3B0F]">{r.title}</h3>
+                                                    <p className="text-sm text-gray-600">Cozy & clean — {r.id}</p>
+                                                </div>
+                                                <div className="text-[#8B3B0F] font-bold">₹{r.price}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="flex gap-2 justify-center mt-3">
+                            {rooms.map((_, i) => (
+                                <button key={i} onClick={() => setRoomIndex(i)} className={`w-2 h-2 rounded-full ${i === roomIndex ? "bg-[#8B3B0F]" : "bg-gray-300"}`}></button>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+
+            {/* Enquiry Modal */}
+            {openModal && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-3 sm:p-6">
+                    <motion.div
+                        initial={{ scale: 0.8, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        exit={{ scale: 0.8, opacity: 0 }}
+                        transition={{ type: "spring", stiffness: 200, damping: 20 }}
+                        className="
+                 relative bg-gradient-to-br from-[#fffaf3] to-white
+                 rounded-2xl shadow-2xl w-full max-w-md p-6 sm:p-8
+                 border border-[#8B3B0F]/20 overflow-hidden
+               "
+                    >
+                        {/* ✨ Decorative Background Effects */}
+                        <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#8B3B0F]/10 blur-3xl rounded-full"></div>
+                        <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-[#8B3B0F]/10 blur-3xl rounded-full"></div>
+
+                        {/* ❌ Close Button */}
+                        <button
+                            onClick={() => setOpenModal(false)}
+                            className="absolute top-3 right-3 text-gray-600 hover:text-[#8B3B0F] text-2xl transition-all"
+                            aria-label="Close callback form"
+                        >
+                            ✕
+                        </button>
+
+                        {/* 🧭 Heading */}
+                        <div className="text-center mb-5">
+                            <h3 className="text-2xl sm:text-3xl font-bold text-[#8B3B0F] mb-2">
+                                Get a <span className="text-[#d97706]">Callback</span>
+                            </h3>
+                            <p className="text-sm text-gray-600">
+                                We’ll get back to you within <span className="font-semibold">30 minutes</span>.
+                            </p>
+                        </div>
+
+                        {/* 📝 Form */}
+                        <form onSubmit={submitForm} className="space-y-3 sm:space-y-4">
+
+                            <div className="grid sm:grid-cols-2 gap-3">
+                                Name :-
+                                <input
+                                    required
+                                    value={form.name}
+                                    onChange={(e) => setForm(f => ({ ...f, name: e.target.value }))}
+                                    placeholder="Full Name*"
+                                    className="p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none transition-all"
+                                />
+                                Phone :-
+                                <input
+                                    required
+                                    value={form.phone}
+                                    onChange={(e) => setForm(f => ({ ...f, phone: e.target.value }))}
+                                    placeholder="Phone Number*"
+                                    className="p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none transition-all"
+                                />
+                            </div>
+
+                            {/* <input
+                                         type="email"
+                                         value={form.email}
+                                         onChange={(e) => setForm(f => ({ ...f, email: e.target.value }))}
+                                         placeholder="Email (optional)"
+                                         className="w-full p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none transition-all"
+                                     /> */}
+
+                            {/* Room Type Autocomplete Input */}
+                            <div className="relative">
+                                Room Type :-
+
+                                <input
+                                    type="text"
+                                    value={form.roomType}
+                                    onChange={(e) => {
+                                        const value = e.target.value;
+                                        setForm((f) => ({ ...f, roomType: value }));
+                                        setShowRoomSuggestions(value.length > 0);
+                                    }}
+                                    onFocus={() => setShowRoomSuggestions(true)}
+                                    placeholder="Select Room Type*"
+                                    className="w-full p-3 mt-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none transition-all"
+                                />
+
+                                {/* Room Type Suggestions Dropdown */}
+                                {showRoomSuggestions && (
+                                    <div className="absolute z-50 w-full bg-white border border-[#8B3B0F]/20 rounded-md shadow-md mt-1 max-h-40 overflow-auto">
+                                        {["Dorm", "Private", "Suite"].filter((type) =>
+                                            type.toLowerCase().includes(form.roomType?.toLowerCase() || "")
+                                        ).map((type) => (
+                                            <div
+                                                key={type}
+                                                onClick={() => {
+                                                    setForm((f) => ({ ...f, roomType: type }));
+                                                    setShowRoomSuggestions(false);
+                                                }}
+                                                className="px-4 py-2 hover:bg-[#8B3B0F]/10 cursor-pointer text-sm text-gray-700"
+                                            >
+                                                {type}
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+
+
+                            <div className="grid sm:grid-cols-2 gap-3">
+                                Number Of Guest :-
+                                <input
+                                    type="number"
+                                    min={1}
+                                    value={form.persons === 0 ? "" : form.persons}   // 👈 key fix: show empty string when 0
+                                    onChange={(e) => {
+                                        const value = e.target.value ? Number(e.target.value) : 0;
+                                        setForm((f) => ({ ...f, persons: value }));
+                                    }}
+                                    placeholder="No. of Guests*"
+                                    className="p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none transition-all"
+                                />
+
+
+                            </div>
+
+                            <textarea
+                                value={form.message}
+                                onChange={(e) => setForm(f => ({ ...f, message: e.target.value }))}
+                                rows={3}
+                                placeholder="Message or query..."
+                                className="w-full p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none transition-all"
+                            />
+
+                            {/* 🌟 Buttons */}
+                            <div className="flex flex-col sm:flex-row gap-3 mt-4">
+                                <motion.button
+                                    whileTap={{ scale: 0.95 }}
+                                    whileHover={{ scale: 1.03 }}
+                                    type="submit"
+                                    disabled={submitted}
+                                    className="
+                       flex-1 bg-[#8B3B0F] hover:bg-[#a45a23]
+                       text-white py-3 rounded-full font-semibold
+                       transition-all shadow-md hover:shadow-lg
+                     "
+                                >
+                                    {submitted ? "Sending..." : "Request Callback"}
+                                </motion.button>
+
+                                <motion.div
+                                    whileHover={{ scale: 1.02 }}
+                                    transition={{ duration: 0.3 }}
+                                    className="text-center text-sm sm:text-base text-gray-700 mt-3"
+                                >
+                                    <p>
+                                        Prefer instant query?{" "}
+                                        <motion.a
+                                            href="https://wa.me/919365737060"
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            whileHover={{ color: "#25D366", scale: 1.05 }}
+                                            className="font-semibold text-[#8B3B0F] hover:text-[#25D366] underline underline-offset-2 transition-colors"
+                                        >
+                                            Chat directly with us on WhatsApp
+                                        </motion.a>{" "}
+                                        📱  <span className="font-medium">+91&nbsp;9365737060</span>
+                                    </p>
+                                </motion.div>
+
+                            </div>
+                        </form>
+                    </motion.div>
+                </div>
+            )}
+
+        </main>
+    );
+}
+
+function Card({ title, subtitle, icon }: { title: React.ReactNode; subtitle: string; icon: React.ReactNode }) {
+    return (
+        <div className="bg-white rounded-xl p-3 flex items-center gap-3 shadow-sm">
+            <div className="w-10 h-10 rounded-lg bg-white/50 flex items-center justify-center text-xl text-[#8B3B0F]">{icon}</div>
+            <div>
+                <div className="text-sm font-semibold text-[#8B3B0F]">{title}</div>
+                <div className="text-xs text-gray-500">{subtitle}</div>
+            </div>
+        </div>
+    );
+}
