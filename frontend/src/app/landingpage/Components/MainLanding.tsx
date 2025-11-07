@@ -29,12 +29,11 @@ export default function MainLanding() {
 
     // rooms simple swiper
     const rooms = [
-        { id: "1", title: "6-bed Dorm", price: 550, image: "/Images/RoomDetails/Drom6/1.png" },
-        { id: "2", title: "8-bed Dorm", price: 450, image: "/Images/RoomDetails/Drom8/1.png" },
-        { id: "3", title: "10-bed Dorm", price: 350, image: "/Images/RoomDetails/Drom10/1.png" },
-        { id: "4", title: "Private Room - 1", price: 1500, image: "/Images/RoomDetails/PrivateRoom1/1.png" },
-        { id: "5", title: "Private Room - 2", price: 1500, image: "/Images/RoomDetails/PrivateRoom2/1.png" },
-        { id: "6", title: "Suite Room", price: 2500, image: "/Images/RoomDetails/suite/1.png" },
+        { id: "1", title: "6-bed Dorm", price: 550, image: "/Images/RoomDetails/Drom6/1.png", des: "Cozy shared dorm with 6 beds, perfect for small groups or solo travelers." },
+        { id: "2", title: "8-bed Dorm", price: 450, image: "/Images/RoomDetails/Drom8/1.png", des: "Comfortable 8-bed dorm, ideal for budget-friendly stays with fellow travelers." },
+        { id: "3", title: "10-bed Dorm", price: 350, image: "/Images/RoomDetails/Drom10/1.png", des: "Spacious 10-bed dorm, best for backpackers seeking the most affordable option." },
+        { id: "4", title: "Private Room", price: 1500, image: "/Images/RoomDetails/PrivateRoom1/1.png", des: "Enjoy privacy and comfort in a private room designed for a peaceful stay." },
+        { id: "5", title: "Suite Room", price: 2500, image: "/Images/RoomDetails/suite/1.png", des: "Spacious and premium suite with extra comfort and style for a relaxing experience." },
     ];
     const [roomIndex, setRoomIndex] = useState(0);
     useEffect(() => {
@@ -123,6 +122,13 @@ export default function MainLanding() {
         } catch {
             setStatus("error");
         }
+    };
+
+    const booking = (roomId: string): void => {
+        if (roomId === "5") {
+            roomId = "6"
+        }
+        window.location.href = `/rooms/${roomId}`;
     };
 
 
@@ -323,31 +329,149 @@ export default function MainLanding() {
                 <div className="max-w-4xl mx-auto">
                     <h2 className="text-2xl font-semibold text-[#8B3B0F] mb-4">Our Rooms</h2>
                     <div className="relative">
-                        <div className="overflow-hidden rounded-xl shadow">
-                            <div className="flex transition-transform duration-700" style={{ transform: `translateX(-${roomIndex * 100}%)` }}>
+                        {/* ✨ Outer container with custom shape + hover glow */}
+                        <motion.div
+                            whileHover={{
+                                scale: 1.02,
+                                boxShadow: "0 0 30px rgba(200,130,74,0.3)",
+                            }}
+                            transition={{ type: "spring", stiffness: 150, damping: 12 }}
+                            className="
+      overflow-hidden relative shadow-xl
+      rounded-tl-[60px] rounded-br-[60px]
+      bg-gradient-to-br from-[#fffaf3] to-[#fff5ea]
+      border border-[#8B3B0F]/10
+      transition-all duration-500 ease-in-out
+    "
+                        >
+                            {/* ✨ Animated highlight sweep on hover */}
+                            <motion.span
+                                initial={{ x: "-100%" }}
+                                whileHover={{ x: "100%" }}
+                                transition={{ duration: 1.2, ease: "easeInOut" }}
+                                className="
+        absolute inset-0
+        bg-gradient-to-r from-transparent via-white/30 to-transparent
+        opacity-0 group-hover:opacity-100
+        rounded-tl-[60px] rounded-br-[60px]
+      "
+                            />
+
+                            {/* 🌄 Room Slider */}
+                            <div
+                                className="flex transition-transform duration-700"
+                                style={{ transform: `translateX(-${roomIndex * 100}%)` }}
+                            >
                                 {rooms.map((r) => (
-                                    <div key={r.id} className="min-w-full bg-white">
-                                        <img src={r.image} alt={r.title} className="w-full h-48 object-cover" />
-                                        <div className="p-4">
+                                    <div
+                                        key={r.id}
+                                        className="
+            min-w-full bg-white relative
+            overflow-hidden
+            rounded-tl-[60px] rounded-br-[60px]
+            shadow-inner
+          "
+                                    >
+                                        {/* 🖼 Room Image */}
+                                        <div className="relative">
+                                            <img
+                                                src={r.image}
+                                                alt={r.title}
+                                                className="
+                w-full h-48 object-cover
+                rounded-tl-[60px] 
+              "
+                                            />
+                                            {/* 🔆 Soft top gradient overlay for contrast */}
+                                            <div className="
+              absolute inset-0 bg-gradient-to-t
+              from-[#00000040] to-transparent
+              rounded-tl-[60px] rounded-br-[60px]
+            " />
+                                        </div>
+
+                                        {/* 🏡 Room Info */}
+                                        {/* <div className="p-4 relative z-10">
                                             <div className="flex items-center justify-between">
                                                 <div>
                                                     <h3 className="font-semibold text-[#8B3B0F]">{r.title}</h3>
-                                                    <p className="text-sm text-gray-600">Cozy & clean — {r.id}</p>
+
                                                 </div>
-                                                <div className="text-[#8B3B0F] font-bold">₹{r.price}</div>
+
                                             </div>
+                                        </div> */}
+                                        <div className="p-5 relative z-10 bg-gradient-to-br from-[#fffaf3] via-[#fff9f0] to-[#fff5e6] rounded-b-[30px] border-t border-[#8B3B0F]/10 shadow-inner">
+                                            {/* Title + Price Row */}
+                                            <div className="flex items-center justify-between mb-2">
+                                                <h3 className="font-semibold text-[#8B3B0F] text-lg sm:text-xl tracking-wide">
+                                                    {r.title}
+                                                </h3>
+                                                {/* <span className="text-[#C9824A] font-bold text-base sm:text-lg">
+                                                    ₹{r.price}
+                                                    <span className="text-sm text-gray-500 font-medium"> /night</span>
+                                                </span> */}
+                                            </div>
+
+                                            {/* Room Highlights */}
+                                            <div className="flex items-center flex-wrap gap-3 text-xs sm:text-sm text-gray-600 mt-1">
+                                                <div className="flex items-center gap-1">
+                                                    🛏️ <span>Comfort Bed</span>
+                                                </div>
+                                                <div className="flex items-center gap-1">
+                                                    🚿 <span>Attached Bath</span>
+                                                </div>
+                                                <div className="flex items-center gap-1">
+                                                    🌐 <span>Free Wi-Fi</span>
+                                                </div>
+                                                <div className="flex items-center gap-1">
+                                                    ❄️ <span>AC Room</span>
+                                                </div>
+                                            </div>
+
+                                            {/* Divider Line */}
+                                            <div className="h-[1px] bg-gradient-to-r from-[#8B3B0F]/10 via-[#C9824A]/40 to-transparent my-3"></div>
+
+                                            {/* Short Description */}
+                                            <p className="text-[0.9rem] text-gray-700 leading-relaxed italic">
+                                                {r.des}
+                                            </p>
+
+                                            {/* CTA Button */}
+                                            <motion.button
+                                                onClick={() => booking(r.id)}
+                                                whileHover={{
+                                                    scale: 1.05,
+                                                    backgroundColor: "#A04E1E",
+                                                    boxShadow: "0 0 20px rgba(230,179,38,0.5)",
+                                                }}
+                                                whileTap={{ scale: 0.95 }}
+                                                transition={{ type: "spring", stiffness: 300 }}
+                                                className="mt-4 w-full sm:w-auto px-6 py-2 rounded-full bg-gradient-to-r from-[#8B3B0F] via-[#C9824A] to-[#E6B326] text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all"
+                                            >
+                                                Book Now
+                                            </motion.button>
                                         </div>
+
                                     </div>
                                 ))}
                             </div>
-                        </div>
+                        </motion.div>
 
+                        {/* 🟠 Slider Dots */}
                         <div className="flex gap-2 justify-center mt-3">
                             {rooms.map((_, i) => (
-                                <button key={i} onClick={() => setRoomIndex(i)} className={`w-2 h-2 rounded-full ${i === roomIndex ? "bg-[#8B3B0F]" : "bg-gray-300"}`}></button>
+                                <button
+                                    key={i}
+                                    onClick={() => setRoomIndex(i)}
+                                    className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${i === roomIndex
+                                        ? "bg-[#8B3B0F] scale-110"
+                                        : "bg-gray-300 hover:bg-[#C9824A]/70"
+                                        }`}
+                                ></button>
                             ))}
                         </div>
                     </div>
+
                 </div>
             </section>
 
@@ -518,7 +642,7 @@ export default function MainLanding() {
                 </div>
             )} */}
 
-           
+
 
             {openModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-2 sm:p-6 overflow-y-auto">
