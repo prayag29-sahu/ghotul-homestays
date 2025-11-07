@@ -192,17 +192,17 @@ export default function MainLanding() {
 
 
             <div className="text-center py-4  bg-gradient-to-b from-[#fefcf9] to-[#fffaf3] ">
-                <div
+                {/* <div
                     className="
       flex items-center justify-center 
       text-4xl sm:text-6xl font-extrabold tracking-wide 
       text-[#8B3B0F] drop-shadow-[0_0_2px_rgba(255,255,255,0.8)]
     "
                 >
-                    {/* G */}
+                    
                     <span className="leading-none text-[#8B3B0F] mr-[2px]">G</span>
 
-                    {/* Symbol (center mark) */}
+                    
                     <div className="relative w-[40px] h-[50px] flex items-start contrast-125">
                         <div className="w-[8px] ml-2 h-[80%] bg-[#8B3B0F] rounded-[4px]" />
                         <div className="absolute ml-4 top-[45%] left-0 w-[30px] h-[8px] bg-[#8B3B0F]" />
@@ -210,23 +210,28 @@ export default function MainLanding() {
                     </div>
                     <div className="w-[8px] mr-1 left-[19px] h-[30px] bg-[#8B3B0F] rounded-[4px]" />
 
-                    {/* HOTUL */}
+                    
                     <span className="leading-none mr-1">O</span>
                     <span className="leading-none mr-1">T</span>
                     <span className="leading-none mr-1">U</span>
                     <span className="leading-none">L</span>
 
 
-                </div>
-                <p className="text-lg text-[#8B3B0F]/80 ">
-                    Premium Stays @ Affordable Prices
-                </p>
-                <p className="text-gray-600 text-sm sm:text-base max-w-xl mx-auto px-4">
-                    Experience comfort, community and curated homestay stays — safe, clean and full of local vibe.
-                </p>
+                </div> */}
                 <p className="text-center text-xl sm:text-2xl font-semibold text-[#7B3A15]">
                     Your <span className="text-[#C9824A] font-bold">No.1 Stay Destination</span> in Guwahati
                 </p>
+                <p className="text-center text-xl sm:text-2xl font-semibold text-[#7B3A15]">
+                    Starting From Just{" "}
+                    <span className="text-[#C9824A] font-bold tracking-wide">
+                        ₹350<span className="text-[#7B3A15] font-medium">/night</span>
+                    </span>
+                </p>
+                <p className="text-lg text-[#8B3B0F]/80 ">
+                    Premium Stays @ Affordable Prices
+                </p>
+
+
 
                 <div className="mt-3 flex items-center justify-center gap-3">
                     {/* <button
@@ -513,7 +518,7 @@ export default function MainLanding() {
                 </div>
             )} */}
 
-
+           
 
             {openModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-2 sm:p-6 overflow-y-auto">
@@ -660,9 +665,9 @@ export default function MainLanding() {
                                     {submitted ? "Sending..." : "Request Callback"}
                                 </motion.button>
                             </div>
-{status === "sending" && <p className="text-sm text-yellow-600">Sending your inquiry...</p>}
-{status === "success" && <p className="text-sm text-green-600">Inquiry sent successfully ✅</p>}
-{status === "error" && <p className="text-sm text-red-600">Failed to send inquiry ❌</p>}
+                            {status === "sending" && <p className="text-sm text-yellow-600">Sending your inquiry...</p>}
+                            {status === "success" && <p className="text-sm text-green-600">Inquiry sent successfully ✅</p>}
+                            {status === "error" && <p className="text-sm text-red-600">Failed to send inquiry ❌</p>}
 
                             {/* WhatsApp Link */}
                             <motion.div
