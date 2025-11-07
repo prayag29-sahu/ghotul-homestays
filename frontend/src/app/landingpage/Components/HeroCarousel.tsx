@@ -162,12 +162,23 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaWifi, FaUtensils, FaTv, FaFan, FaParking, FaCampground } from "react-icons/fa";
+import { BsSnow } from "react-icons/bs";
+
 
 const slides = [
     { desktop: "/Images/slide/1.png", mobile: "/Images/slide/1.png" },
     { desktop: "/Images/slide/2.png", mobile: "/Images/slide/2.png" },
     { desktop: "/Images/slide/3.png", mobile: "/Images/slide/3.png" },
 ];
+const amenities = [
+    { src: "/amenities/hotspot.mp4", label: "WiFi" },
+    { src: "/amenities/television.mp4", label: "TV" },
+    { src: "/amenities/air-conditioner.mp4", label: "AC" },
+    { src: "/amenities/cutlery.mp4", label: "Kitchen" },
+    // { src: "/amenities/tent.mp4", label: "Terrace" },
+    { src: "/amenities/parking.mp4", label: "Parking" },
+];
+
 
 export default function HeroCarousel() {
     const [current, setCurrent] = useState(0);
@@ -201,12 +212,12 @@ export default function HeroCarousel() {
                                     className="object-cover"
                                     priority
                                 />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent" />
                             </motion.div>
                         )
                 )}
             </AnimatePresence>
-            <motion.div
+            {/* <motion.div
                 initial={{ scale: 0, rotate: -45, opacity: 0 }}
                 animate={{ scale: 1, rotate: 0, opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.5, type: "spring", stiffness: 120 }}
@@ -235,31 +246,30 @@ export default function HeroCarousel() {
                   before:absolute before:inset-0 before:rounded-full before:bg-white/10 before:blur-xl
                   overflow-hidden"
                 >
-                    {/* Soft glow edge overlay */}
+                   
                     <div className="absolute inset-0 rounded-full bg-gradient-to-t from-[#ffffff1a] to-transparent" />
 
-                    {/* Inner shadow ring */}
+                    
                     <div className="absolute inset-0 rounded-full border-2 border-white/20 shadow-[inset_0_2px_8px_rgba(255,255,255,0.3)]" />
 
-                    {/* Text */}
                     <span className="text-sm sm:text-base leading-tight drop-shadow-[0_1px_3px_rgba(0,0,0,0.4)] relative z-10">
                         <span className="block text-[1rem] sm:text-[1.2rem] leading-none">10%</span>
                         OFF
                     </span>
                 </motion.div>
-            </motion.div>
+            </motion.div> */}
 
             {/* Amenities Bar */}
-            <motion.div
+            {/* <motion.div
                 initial={{ y: 50, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.5 }}
-                className="absolute h-14 bottom-0 w-full light-brown-bg/80 backdrop-blur-md py-2 sm:py-2 flex justify-around sm:justify-center gap-6 sm:gap-12 text-white font-semibold shadow-md"
+                className="absolute h-10 bottom-0 w-full light-brown-bg/80 backdrop-blur-md py-2 sm:py-2 flex justify-around sm:justify-center gap-6 sm:gap-12 text-white font-semibold shadow-md"
             >
                 {[
                     { icon: <FaWifi />, label: "WiFi" },
                     { icon: <FaTv />, label: "TV" },
-                    { icon: <FaFan />, label: "AC" },
+                    { icon: <BsSnow />, label: "AC" },
                     { icon: <FaUtensils />, label: "Kitchen" },
                     { icon: <FaCampground />, label: "Tarace" },
                     { icon: <FaParking />, label: "Parking" },
@@ -270,10 +280,44 @@ export default function HeroCarousel() {
                         className="flex flex-col items-center gap-1 text-sm sm:text-base"
                     >
                         <div className="text-xl sm:text-2xl">{item.icon}</div>
-                        <span>{item.label}</span>
+                        
                     </motion.div>
                 ))}
-            </motion.div>
+            </motion.div> */}
+            <div className="absolute bottom-0 left-0 w-full overflow-hidden py-1 ">
+                {/* 🔁 Infinite Scrolling Container */}
+                <motion.div
+                    className="flex gap-4 sm:gap-6 px-5"
+                    animate={{ x: ["0%", "-50%"] }}
+                    transition={{ repeat: Infinity, duration: 5, ease: "linear" }}
+                >
+                    {/* Duplicate the array for seamless loop */}
+                    {[...amenities, ...amenities].map((item, idx) => (
+                        <motion.div
+                            key={idx}
+                            whileHover={{
+                                scale: 1.1,
+                                rotate: 2,
+                                x:10,
+                                filter: "drop-shadow(0 0 12px rgba(255,255,255,0.6))",
+                            }}
+                            transition={{ type: "spring", stiffness: 300, damping: 15 }}
+                            className="flex flex-col items-center justify-center text-center flex-shrink-0"
+                        >
+                            <div className="w-[47px] h-[47px] sm:w-[55px] sm:h-[55px] brown-bg flex items-center justify-center backdrop-blur-sm border border-white/20 shadow-md hover:shadow-xl overflow-hidden">
+                                <video
+                                    src={item.src}
+                                    autoPlay
+                                    loop
+                                    muted
+                                    playsInline
+                                    className="w-11 h-11 sm:w-13 sm:h-13 object-contain"
+                                />
+                            </div>
+                        </motion.div>
+                    ))}
+                </motion.div>
+            </div>
         </div>
     );
 }
