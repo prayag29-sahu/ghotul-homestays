@@ -181,7 +181,6 @@ export default function StatsSection() {
     },
   ];
 
-
   return (
     <>
       {/* <section className="w-full bg-gradient-to-b from-[#fefcf9] to-[#fffaf3] py-4 pt-0 sm:py-6">
