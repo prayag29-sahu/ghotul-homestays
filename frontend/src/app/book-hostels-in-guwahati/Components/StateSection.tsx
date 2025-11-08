@@ -205,8 +205,6 @@ export default function StatsSection() {
               <div
                 className={`absolute inset-0 bg-gradient-to-br ${item.color} opacity-10 blur-2xl`}
               />
-
-            
               <motion.div
                 animate={{ y: [0, -3, 0] }}
                 transition={{
