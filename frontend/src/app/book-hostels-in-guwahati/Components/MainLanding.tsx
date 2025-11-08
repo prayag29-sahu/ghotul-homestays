@@ -224,7 +224,7 @@ export default function MainLanding() {
 
 
                 </div> */}
-                <p className="text-center text-xl sm:text-2xl font-semibold text-[#7B3A15]">
+                {/* <p className="text-center text-xl sm:text-2xl font-semibold text-[#7B3A15]">
                     Your <span className="text-[#C9824A] font-bold">No.1 Stay Destination</span> in Guwahati
                 </p>
                 <p className="text-center text-xl sm:text-2xl font-semibold text-[#7B3A15]">
@@ -232,10 +232,44 @@ export default function MainLanding() {
                     <span className="text-[#C9824A] font-bold tracking-wide">
                         ₹350<span className="text-[#7B3A15] font-medium">/night</span>
                     </span>
-                </p>
-                <p className="text-lg text-[#8B3B0F]/80 ">
+                </p> */}
+                {/* <p className="text-lg text-[#8B3B0F]/80 ">
                     Premium Stays @ Affordable Prices
-                </p>
+                </p> */}
+                <div className="text-center  px-3">
+                    {/* 🌟 Main Title */}
+                    <h1
+                        className="text-3xl sm:text-5xl md:text-6xl font-extrabold leading-tight 
+               bg-gradient-to-r from-[#8B3B0F] via-[#C9824A] to-[#E6B326]
+               bg-clip-text text-transparent drop-shadow-[0_2px_10px_rgba(200,130,74,0.25)]
+               tracking-wide animate-pulse-slow"
+                    >
+                        Premium Stays in Guwahati
+                    </h1>
+
+                    {/* 🏷 Subheading with highlighted price */}
+                    <p
+                        className="text-lg sm:text-2xl md:text-3xl mt-3 font-semibold 
+               text-[#7B3A15] flex justify-center items-center gap-2"
+                    >
+                        Starting at{" "}
+                        <span
+                            className="text-[#C9824A] font-extrabold tracking-wider 
+                 relative after:content-[''] after:absolute after:-bottom-1 after:left-0
+                 after:w-full after:h-[3px] after:bg-gradient-to-r from-[#E6B326] to-[#C9824A]
+                 after:rounded-full"
+                        >
+                            ₹350
+                        </span>
+                        <span className="text-[#7B3A15] font-medium">/night</span>
+                    </p>
+
+                    {/* ✨ Tagline (optional) */}
+                    {/* <p className="text-sm sm:text-base text-[#8B3B0F]/80 mt-2 italic">
+                        Experience comfort, culture & community — all under one roof.
+                    </p> */}
+                </div>
+
 
 
 

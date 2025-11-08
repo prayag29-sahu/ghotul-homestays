@@ -163,6 +163,7 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaWifi, FaUtensils, FaTv, FaFan, FaParking, FaCampground } from "react-icons/fa";
 import { BsSnow } from "react-icons/bs";
+import { GiPineTree } from "react-icons/gi";
 
 
 const slides = [
@@ -170,14 +171,7 @@ const slides = [
     { desktop: "/Images/slide/2.png", mobile: "/Images/slide/2.png" },
     { desktop: "/Images/slide/3.png", mobile: "/Images/slide/3.png" },
 ];
-const amenities = [
-    { src: "/amenities/hotspot.mp4", label: "WiFi" },
-    { src: "/amenities/television.mp4", label: "TV" },
-    { src: "/amenities/air-conditioner.mp4", label: "AC" },
-    { src: "/amenities/cutlery.mp4", label: "Kitchen" },
-    // { src: "/amenities/tent.mp4", label: "Terrace" },
-    { src: "/amenities/parking.mp4", label: "Parking" },
-];
+
 
 
 export default function HeroCarousel() {
@@ -264,60 +258,68 @@ export default function HeroCarousel() {
                 initial={{ y: 50, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.5 }}
-                className="absolute h-10 bottom-0 w-full light-brown-bg/80 backdrop-blur-md py-2 sm:py-2 flex justify-around sm:justify-center gap-6 sm:gap-12 text-white font-semibold shadow-md"
+                className="absolute h-14 bottom-0 w-full  backdrop-blur-md py-2 sm:py-2 flex justify-around sm:justify-center gap-6 sm:gap-12 text-white font-semibold shadow-md"
             >
                 {[
-                    { icon: <FaWifi />, label: "WiFi" },
                     { icon: <FaTv />, label: "TV" },
+                    { icon: <FaParking />, label: "Parking" },
+                    { icon: <FaWifi />, label: "WiFi" },
                     { icon: <BsSnow />, label: "AC" },
                     { icon: <FaUtensils />, label: "Kitchen" },
                     { icon: <FaCampground />, label: "Tarace" },
-                    { icon: <FaParking />, label: "Parking" },
+                    
                 ].map((item, idx) => (
                     <motion.div
                         key={idx}
                         whileHover={{ scale: 1.1 }}
                         className="flex flex-col items-center gap-1 text-sm sm:text-base"
                     >
-                        <div className="text-xl sm:text-2xl">{item.icon}</div>
+                        <div className="text-xl sm:text-2xl brown-text">{item.icon}</div>
+                        <p className="brown-text">{item.label}</p>
                         
                     </motion.div>
                 ))}
             </motion.div> */}
-            <div className="absolute bottom-0 left-0 w-full overflow-hidden py-1 ">
-                {/* 🔁 Infinite Scrolling Container */}
-                <motion.div
-                    className="flex gap-4 sm:gap-6 px-5"
-                    animate={{ x: ["0%", "-50%"] }}
-                    transition={{ repeat: Infinity, duration: 5, ease: "linear" }}
-                >
-                    {/* Duplicate the array for seamless loop */}
-                    {[...amenities, ...amenities].map((item, idx) => (
-                        <motion.div
-                            key={idx}
-                            whileHover={{
-                                scale: 1.1,
-                                rotate: 2,
-                                x:10,
-                                filter: "drop-shadow(0 0 12px rgba(255,255,255,0.6))",
-                            }}
-                            transition={{ type: "spring", stiffness: 300, damping: 15 }}
-                            className="flex flex-col items-center justify-center text-center flex-shrink-0"
-                        >
-                            <div className="w-[47px] h-[47px] sm:w-[55px] sm:h-[55px] brown-bg flex items-center justify-center backdrop-blur-sm border border-white/20 shadow-md hover:shadow-xl overflow-hidden">
-                                <video
-                                    src={item.src}
-                                    autoPlay
-                                    loop
-                                    muted
-                                    playsInline
-                                    className="w-11 h-11 sm:w-13 sm:h-13 object-contain"
-                                />
-                            </div>
-                        </motion.div>
-                    ))}
-                </motion.div>
-            </div>
+            <motion.div
+                initial={{ y: 50, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.5 }}
+                className="
+    absolute bottom-0 w-full h-14
+    flex justify-around sm:justify-center gap-6 sm:gap-12 items-center
+    backdrop-blur-lg
+    bg-gradient-to-r from-white/35 via-[#fdf5ec]/30 to-white/35
+    border-t border-[#8B3B0F]/20
+    shadow-[0_-2px_15px_rgba(139,59,15,0.1)]
+    text-[#8B3B0F] font-semibold
+    rounded-t-2xl
+  "
+            >
+                {[
+                    { icon: <FaTv />, label: "TV" },
+                    { icon: <FaParking />, label: "Parking" },
+                    { icon: <FaWifi />, label: "WiFi" },
+                    { icon: <BsSnow />, label: "AC" },
+                    { icon: <FaUtensils />, label: "Kitchen" },
+                    { icon: <GiPineTree />, label: "Garden" },
+                ].map((item, idx) => (
+                    <motion.div
+                        key={idx}
+                        whileHover={{
+                            scale: 1.2,
+                            y: -3,
+                            textShadow: "0 0 10px rgba(139,59,15,0.4)",
+                        }}
+                        transition={{ type: "spring", stiffness: 250 }}
+                        className="flex flex-col items-center gap-0.5 text-xs sm:text-sm relative"
+                    >
+                        <div className="text-xl sm:text-2xl">{item.icon}</div>
+                        <p className="font-medium">{item.label}</p>
+                    </motion.div>
+                ))}
+            </motion.div>
+
+
         </div>
     );
 }
