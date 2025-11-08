@@ -1063,7 +1063,7 @@ export default function BottomNav() {
             const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
             const scrollPercent = scrollTop / scrollHeight;
             setCall(true);
-            setShowCTA(scrollPercent > 0.15);
+            setShowCTA(scrollPercent > 0.25);
 
         };
         window.addEventListener("scroll", handleScroll);
@@ -1095,158 +1095,218 @@ export default function BottomNav() {
     };
 
     return (
-        <div
-            className="md:hidden fixed bottom-0 left-0 w-full
-            flex items-center justify-center
- px-4 py-2
-            z-40
-            bg-gradient-to-r from-[#8B3B0F]/50 via-[#C9824A]/40 to-[#E6B326]/40
-            backdrop-blur-lg
-            border-t border-[#E9CBA7]/30
-            shadow-[0_-2px_15px_rgba(139,59,15,0.2)]
-            text-white"
-        >
-            {/* ✅ Animated CTA Button (Visible only after 50% scroll) */}
-            <AnimatePresence>
-                {showCTA && (
-                    <motion.button
-                        key="cta"
-                        onClick={() => setOpenModal(true)}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 20 }}
-                        transition={{ duration: 0.4, ease: "easeOut" }}
-                        whileHover={{
-                            scale: 1.12,
-                            backgroundColor: "#A04E1E",
-                            textShadow: "0px 0px 10px rgba(255,255,255,0.9)",
-                            boxShadow: "0 0 40px rgba(230,179,38,0.7)",
+        <>
 
-                        }}
 
-                        whileTap={{ scale: 0.95 }}
-                        className="relative flex items-center justify-center mr-7 px-7 py-3 sm:px-8 sm:py-3.5 rounded-full font-semibold text-white text-[0.95rem] sm:text-base bg-gradient-to-r from-[#8B3B0F] via-[#C9824A] to-[#E6B326] shadow-lg overflow-hidden group"
-                    >
-                        <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-[2.5s] ease-in-out rounded-full"></span>
-                        <span className="absolute inset-0 rounded-full border-2 border-[#E6B326]/40 animate-[pulseRing_2s_ease-in-out_infinite]"></span>
-                        <span className="absolute inset-0 rounded-full bg-gradient-to-r from-[#E6B326]/20 to-transparent blur-2xl"></span>
-                        <span className="relative z-10 tracking-wide">
-                            🎉 Unlock Exclusive Stay Deals !
-                        </span>
 
-                    </motion.button>
-                )}
-            </AnimatePresence>
-
-            {/* 📞 Call Button (Always Visible) */}
-            <motion.a
-                href="tel:+919365737060"
-                className={`bg-[#8B3B0F] ${showCTA ? "left-0" : "left-40"} text-white p-3 rounded-full 
-  shadow-[0_0_20px_rgba(139,59,15,0.4)] relative overflow-hidde`}
-
-                animate={{
-                    scale: [1, 1.1, 1],
-                    rotate: [0, 5, -5, 0],
-                    boxShadow: [
-                        "0 0 15px rgba(139,59,15,0.3)",
-                        "0 0 25px rgba(198,116,52,0.6)",
-                        "0 0 15px rgba(139,59,15,0.3)",
-                    ],
-                }}
-                transition={{
-                    repeat: Infinity,
-                    repeatType: "mirror",
-                    duration: 2,
-                    ease: "easeInOut",
-                }}
-                whileHover={{
-                    scale: 1.15,
-                    rotate: 0,
-                    boxShadow: "0 0 30px rgba(198,116,52,0.8)",
-                }}
+            <div
+                className={`md:hidden fixed bottom-0 left-0 w-full
+    flex items-center justify-center px-4 py-2 z-40 text-white
+    transition-all duration-500 ease-in-out
+    ${showCTA
+                        ? "bg-gradient-to-r from-[#8B3B0F]/25 via-[#C9824A]/20 to-[#E6B326]/20 backdrop-blur-sm border-t border-[#E9CBA7]/20 shadow-[0_-2px_10px_rgba(139,59,15,0.15)]"
+                        : "bg-transparent border-none shadow-none backdrop-blur-0"
+                    }`}
             >
-                <span className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#C67B39]/30 to-transparent blur-2xl"></span>
-                <FaPhoneAlt className="text-xl relative z-10" />
-            </motion.a>
-
-            {/* 🧾 Modal (same as before) */}
-            {openModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-2 sm:p-6 overflow-y-auto">
-                    <motion.div
-                        initial={{ scale: 0.85, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        exit={{ scale: 0.8, opacity: 0 }}
-                        transition={{ type: "spring", stiffness: 200, damping: 20 }}
-                        className="relative bg-gradient-to-br from-[#fffaf3] to-white rounded-2xl shadow-2xl w-full max-w-sm sm:max-w-md p-4 sm:p-6 border border-[#8B3B0F]/20 overflow-hidden"
-                    >
-                        {/* Close Button */}
-                        <button
-                            onClick={() => setOpenModal(false)}
-                            className="absolute top-2 right-3 text-gray-600 hover:text-[#8B3B0F] text-2xl transition-all"
-                            aria-label="Close callback form"
+                {/* ✅ Animated CTA Button (Visible only after 50% scroll) */}
+                <AnimatePresence>
+                    {showCTA && (
+                        <motion.button
+                            key="cta"
+                            onClick={() => setOpenModal(true)}
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: 20 }}
+                            transition={{ duration: 0.4, ease: "easeOut" }}
+                            whileHover={{
+                                scale: 1.12,
+                                backgroundColor: "#A04E1E",
+                                textShadow: "0px 0px 10px rgba(255,255,255,0.9)",
+                                boxShadow: "0 0 45px rgba(230,179,38,0.8)",
+                            }}
+                            whileTap={{ scale: 0.95 }}
+                            className="relative flex items-center justify-center mr-7 px-7 py-3 sm:px-8 sm:py-3.5 
+    rounded-full font-semibold text-white text-[0.95rem] sm:text-base 
+    bg-gradient-to-r from-[#A04E1E] via-[#C9824A] to-[#E6B326] 
+    shadow-[0_0_25px_rgba(230,179,38,0.5)] overflow-hidden group
+    border border-[#FFD36A]/80 transition-all duration-500 ease-in-out"
                         >
-                            ✕
-                        </button>
+                            {/* ✨ Moving Highlight (Visible both sides) */}
+                            <span
+  className={`absolute inset-0 bg-gradient-to-r from-[#E6B326]/30 via-white/40 to-[#FFD36A]/30
+  translate-x-[-200%] group-hover:translate-x-[200%]
+  transition-transform duration-[2.5s] ease-in-out rounded-full`}
+></span>
 
-                        {/* Header */}
-                        <div className="text-center mb-4 sm:mb-5 mt-2">
-                            <h3 className="text-xl sm:text-2xl font-bold text-[#8B3B0F] mb-1">
-                                Get a <span className="text-[#d97706]">Callback</span>
-                            </h3>
-                            <p className="text-xs sm:text-sm text-gray-600">
-                                We’ll get back to you within <span className="font-semibold">30 minutes</span>.
-                            </p>
-                        </div>
 
-                        {/* Form */}
-                        <form onSubmit={submitForm} className="space-y-3 sm:space-y-4">
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div className="flex flex-col text-xs sm:text-sm">
-                                    <label className="mb-1 font-medium text-gray-700">Name</label>
-                                    <input
-                                        required
-                                        value={form.name}
-                                        onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                                        placeholder="Full Name*"
-                                        className="p-2 sm:p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none transition-all text-sm"
-                                    />
-                                </div>
-                                <div className="flex flex-col text-xs sm:text-sm">
-                                    <label className="mb-1 font-medium text-gray-700">Phone</label>
-                                    <input
-                                        required
-                                        value={form.phone}
-                                        onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
-                                        placeholder="Phone Number*"
-                                        className="p-2 sm:p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none transition-all text-sm"
-                                    />
-                                </div>
-                            </div>
+                            {/* 💫 Thicker Border Glow */}
+                            <span className="absolute inset-0 rounded-full border-[2.5px] border-[#FFD36A]/70 shadow-[0_0_25px_#FFD36A] animate-[pulseRing_2s_ease-in-out_infinite]"></span>
 
-                            <div className="flex flex-col text-xs sm:text-sm">
-                                <label className="font-medium text-gray-700">Message</label>
-                                <textarea
-                                    value={form.message}
-                                    onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-                                    rows={3}
-                                    placeholder="Message or query..."
-                                    className="w-full p-2 sm:p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none transition-all text-sm"
-                                />
-                            </div>
+                            {/* 🌟 Outer Ambient Glow */}
+                            <span className="absolute inset-0 rounded-full bg-gradient-to-r from-[#FFD36A]/15 via-[#E6B326]/20 to-transparent blur-xl opacity-80"></span>
 
-                            <motion.button
-                                whileTap={{ scale: 0.95 }}
-                                whileHover={{ scale: 1.03 }}
-                                type="submit"
-                                disabled={submitted}
-                                className="flex-1 bg-[#8B3B0F] hover:bg-[#a45a23] text-white py-2 sm:py-3 rounded-full font-semibold text-sm sm:text-base transition-all shadow-md hover:shadow-lg"
-                            >
-                                {submitted ? "Sending..." : "Request Callback"}
-                            </motion.button>
-                        </form>
+                            {/* 🎉 Text Content */}
+                            <span className="relative z-10 tracking-wide drop-shadow-[0_0_6px_rgba(255,255,255,0.5)]">
+                                🎉 Unlock Exclusive Stay Deals !
+                            </span>
+
+                            {/* 🌀 Keyframes for Soft Pulse */}
+                            <style jsx>{` @keyframes pulseRing {
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(230, 179, 38, 0.4);
+      }
+      50% {
+        box-shadow: 0 0 45px rgba(230, 179, 38, 0.8);
+      }
+    }
+  `}</style>
+                        </motion.button>
+
+                    )}
+                </AnimatePresence>
+
+                {/* 📞 Call Button (Always Visible) */}
+                <motion.a
+                    href="tel:+919365737060"
+                    whileHover={{ scale: 1.25, rotate: 5 }}
+                    transition={{ type: "spring", stiffness: 200, damping: 10 }}
+                    className={`relative flex items-center justify-center cursor-pointer 
+      ${showCTA ? "left-0" : "left-40"} 
+      p-4 sm:p-5 rounded-full
+      border-2 border-[#E6B326]
+      brown-bg
+      shadow-[0_0_25px_#E6B326,0_0_50px_#C9824A,0_0_75px_#8B3B0F]
+      text-[#fff8e1]
+      transition-all duration-500 ease-in-out`}
+                    aria-label="Call Ghotul Homestays"
+                >
+                    {/* 🔄 Floating Icon Motion */}
+                    <motion.div
+                        animate={{
+                            rotate: [0, -10, 10, -8, 8, 0],
+                            y: [0, -2, 0, 2, 0],
+                        }}
+                        transition={{
+                            duration: 1.6,
+                            repeat: Infinity,
+                            ease: "easeInOut",
+                        }}
+                    >
+                        <FaPhoneAlt className="text-2xl drop-shadow-[0_0_12px_#E6B326]" />
                     </motion.div>
-                </div>
-            )}
-        </div>
+
+                    {/* 💫 Inner Glow Layer */}
+                    <span className="absolute inset-0 rounded-full bg-[#E6B326]/25 blur-xl"></span>
+
+                    {/* 🌊 Neon Outer Pulse */}
+                    <motion.span
+                        className="absolute inset-0 rounded-full bg-[#E6B326]/20 blur-2xl"
+                        animate={{
+                            scale: [1, 1.4, 1],
+                            opacity: [0.5, 0.1, 0.5],
+                        }}
+                        transition={{
+                            duration: 2.8,
+                            repeat: Infinity,
+                            ease: "easeInOut",
+                        }}
+                    />
+
+                    {/* ✨ Light Sweep Border Shine */}
+                    {/* <span className="absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-[#FFD36A]/40 to-transparent blur-md animate-[neonSweep_3s_linear_infinite]"></span> */}
+
+                    {/* 🌀 Keyframes for Border Sweep */}
+                    {/* <style jsx>{`
+      @keyframes neonSweep {
+        0% {
+          transform: translateX(-200%);
+        }
+        100% {
+          transform: translateX(200%);
+        }
+      }
+    `}</style> */}
+                </motion.a>
+
+                {openModal && (
+                    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-2 sm:p-6 overflow-y-auto">
+                        <motion.div
+                            initial={{ scale: 0.85, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            exit={{ scale: 0.8, opacity: 0 }}
+                            transition={{ type: "spring", stiffness: 200, damping: 20 }}
+                            className="relative bg-gradient-to-br from-[#fffaf3] to-white rounded-2xl shadow-2xl w-full max-w-sm sm:max-w-md p-4 sm:p-6 border border-[#8B3B0F]/20 overflow-hidden"
+                        >
+                            {/* Close Button */}
+                            <button
+                                onClick={() => setOpenModal(false)}
+                                className="absolute top-2 right-3 text-gray-600 hover:text-[#8B3B0F] text-2xl transition-all"
+                                aria-label="Close callback form"
+                            >
+                                ✕
+                            </button>
+
+                            {/* Header */}
+                            <div className="text-center mb-4 sm:mb-5 mt-2">
+                                <h3 className="text-xl sm:text-2xl font-bold text-[#8B3B0F] mb-1">
+                                    Get a <span className="text-[#d97706]">Callback</span>
+                                </h3>
+                                <p className="text-xs sm:text-sm text-gray-600">
+                                    We’ll get back to you within <span className="font-semibold">30 minutes</span>.
+                                </p>
+                            </div>
+
+                            {/* Form */}
+                            <form onSubmit={submitForm} className="space-y-3 sm:space-y-4">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div className="flex flex-col text-xs sm:text-sm">
+                                        <label className="mb-1 font-medium text-gray-700">Name</label>
+                                        <input
+                                            required
+                                            value={form.name}
+                                            onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+                                            placeholder="Full Name*"
+                                            className="p-2 sm:p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none transition-all text-sm"
+                                        />
+                                    </div>
+                                    <div className="flex flex-col text-xs sm:text-sm">
+                                        <label className="mb-1 font-medium text-gray-700">Phone</label>
+                                        <input
+                                            required
+                                            value={form.phone}
+                                            onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
+                                            placeholder="Phone Number*"
+                                            className="p-2 sm:p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none transition-all text-sm"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div className="flex flex-col text-xs sm:text-sm">
+                                    <label className="font-medium text-gray-700">Message</label>
+                                    <textarea
+                                        value={form.message}
+                                        onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+                                        rows={3}
+                                        placeholder="Message or query..."
+                                        className="w-full p-2 sm:p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none transition-all text-sm"
+                                    />
+                                </div>
+
+                                <motion.button
+                                    whileTap={{ scale: 0.95 }}
+                                    whileHover={{ scale: 1.03 }}
+                                    type="submit"
+                                    disabled={submitted}
+                                    className="flex-1 bg-[#8B3B0F] hover:bg-[#a45a23] text-white py-2 sm:py-3 rounded-full font-semibold text-sm sm:text-base transition-all shadow-md hover:shadow-lg"
+                                >
+                                    {submitted ? "Sending..." : "Request Callback"}
+                                </motion.button>
+                            </form>
+                        </motion.div>
+                    </div>
+                )}
+            </div>
+
+        </>
     );
 }

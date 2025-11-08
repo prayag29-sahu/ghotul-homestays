@@ -278,31 +278,31 @@
 //                             </motion.a>
 
 
-//                             <motion.a
-//                                 href="tel:+919365737060"
-//                                 whileHover={{ scale: 1.2, rotate: 10 }}
-//                                 transition={{ type: "spring", stiffness: 300 }}
-//                                 className="relative brown-bg p-4 rounded-full border-[3px] border-black shadow-xl text-[#4b0082] flex items-center justify-center cursor-pointer"
-//                                 aria-label="Call Ghotul Homestays"
-//                             >
+                            // <motion.a
+                            //     href="tel:+919365737060"
+                            //     whileHover={{ scale: 1.2, rotate: 10 }}
+                            //     transition={{ type: "spring", stiffness: 300 }}
+                            //     className="relative brown-bg p-4 rounded-full border-[3px] border-black shadow-xl text-[#4b0082] flex items-center justify-center cursor-pointer"
+                            //     aria-label="Call Ghotul Homestays"
+                            // >
 
-//                                 <motion.div
-//                                     animate={{
-//                                         rotate: [0, -10, 10, -8, 8, 0],
-//                                         y: [0, -2, 0, 2, 0],
-//                                     }}
-//                                     transition={{
-//                                         duration: 1.5,
-//                                         repeat: Infinity,
-//                                         ease: "easeInOut",
-//                                     }}
-//                                 >
-//                                     <FaPhoneAlt className="text-sm" />
-//                                 </motion.div>
+                            //     <motion.div
+                            //         animate={{
+                            //             rotate: [0, -10, 10, -8, 8, 0],
+                            //             y: [0, -2, 0, 2, 0],
+                            //         }}
+                            //         transition={{
+                            //             duration: 1.5,
+                            //             repeat: Infinity,
+                            //             ease: "easeInOut",
+                            //         }}
+                            //     >
+                            //         <FaPhoneAlt className="text-sm" />
+                            //     </motion.div>
 
 
-//                                 <span className="absolute inset-0 rounded-full border-[3px] border-[#4b0082]/40 animate-ping pointer-events-none"></span>
-//                             </motion.a>
+                            //     <span className="absolute inset-0 rounded-full border-[3px] border-[#4b0082]/40 animate-ping pointer-events-none"></span>
+                            // </motion.a>
 //                         </div> */}
 
 //                         <button aria-label="open menu" onClick={() => setMenuOpen(!menuOpen)} className="text-3xl focus:outline-none">

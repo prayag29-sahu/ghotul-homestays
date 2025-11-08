@@ -311,7 +311,7 @@
 
 
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -350,6 +350,22 @@ export default function Footer() {
       setStatus("error");
     }
   };
+
+  const [showButton, setShowButton] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = (scrollTop / docHeight) * 100;
+
+      // ✅ Show button when scrolled more than 50%
+      setShowButton(scrollPercent > 10);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <footer className="bg-[#151414] pb-16 text-gray-300">
@@ -685,13 +701,18 @@ export default function Footer() {
 
 
       {/* Scroll to top button */}
-      <button
-        className="fixed bottom-22 sm:bottom-10 right-4 z-50 w-10 h-10 brown-bg text-white rounded-full flex items-center justify-center shadow-lg hover:bg-yellow-700 hover:scale-110 transition-all duration-300"
-        aria-label="Scroll to top"
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      >
-        ↑
-      </button>
+      {showButton && (
+        <button
+          className="fixed bottom-20 sm:bottom-10 right-4 z-50 w-10 h-10 
+                     bg-[#8B3B0F] text-white rounded-full flex items-center justify-center
+                     shadow-lg hover:bg-[#C9824A] hover:scale-110 
+                     transition-all duration-300 ease-in-out backdrop-blur-sm"
+          aria-label="Scroll to top"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        >
+          ↑
+        </button>
+      )}
 
     </footer>
   );
