@@ -23,8 +23,7 @@ import { useRouter } from "next/navigation";
 import LoginPage from "../Pages/Login";
 import Popup from "./Popup";
 import AvailabilityCalendar from "../Pages/AvailabilityCalander";
-import { FaFacebookF, FaInstagram, FaWhatsapp, FaPhoneAlt } from "react-icons/fa";
-import { motion } from "framer-motion";
+import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa";
 
 interface NavbarProps {
     user: User | null;

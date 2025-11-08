@@ -558,7 +558,7 @@ export default function Navbar({ user }: NavbarProps) {
                         : "relative overflow-hidden bg-ghotul-gradient text-white shadow-[0_4px_20px_rgba(123,58,21,0.35)] before:absolute before:inset-0 before:bg-gradient-to-tr before:from-white/10 before:to-transparent before:opacity-20 before:pointer-events-none transition-all duration-500 backdrop-blur-sm"
                     }`}
             >
-                <nav className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-4 lg:px-10 transition-all duration-300">
+                <nav className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-2 lg:px-10 transition-all duration-300">
                     {/* Logo */}
                     <Link
                         href="/"

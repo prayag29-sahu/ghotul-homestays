@@ -97,10 +97,14 @@
 
 
 
+
+
+// 1st version withou optimized 
+
 "use client";
 
 import { motion } from "framer-motion";
-import { FaGoogle, FaHotel, FaLock, FaUserFriends, FaUtensils, FaWifi } from "react-icons/fa";
+import { FaGoogle, FaHotel,FaUserFriends} from "react-icons/fa";
 import { MdVerified } from "react-icons/md";
 import Image from "next/image";
 import { FaStar } from "react-icons/fa";
@@ -215,17 +219,17 @@ export default function StatsSection() {
               >
                 {item.icon}
               </motion.div>
-              
+
               <h3 className="text-lg sm:text-xl font-bold text-[#8B3B0F] z-10 leading-tight">
                 {item.number}
               </h3>
 
-             
+
               <p className="text-xs sm:text-sm text-gray-700 mt-0.5 z-10">
                 {item.label}
               </p>
 
-           
+
               <motion.span
                 initial={{ width: 0 }}
                 whileHover={{ width: "40%" }}
@@ -238,7 +242,7 @@ export default function StatsSection() {
       </section> */}
 
 
-      <section className="w-full bg-gradient-to-b from-[#fefcf9] to-[#fffaf3] -mt-5 py-8 overflow-hidden">
+      <section className="w-full bg-gradient-to-b from-[#fefcf9] to-[#fffaf3] -mt-10 py-8 overflow-hidden">
         <h2 className="text-center text-2xl sm:text-3xl font-bold text-[#8B3B0F] mb-3">
           Trusted by Our Guests
         </h2>
@@ -470,10 +474,6 @@ export default function StatsSection() {
                   className="block h-[2px] bg-[#C9824A]/60 mt-3 rounded-full relative z-10"
                 />
               </motion.div>
-
-
-
-
             );
           })}
         </motion.div>
@@ -484,40 +484,9 @@ export default function StatsSection() {
 }
 
 
-// "use client";
-// import { motion } from "framer-motion";
 
-// const reviews = [
-//   { name: "Aditi Verma", text: "A serene village experience! Loved the warmth & food.", location: "Bhopal" },
-//   { name: "Rahul Deshmukh", text: "Perfect mix of comfort & tradition. Highly recommend!", location: "Nagpur" },
-//   { name: "Nikita Sharma", text: "The hosts were lovely and the rooms super cozy.", location: "Indore" },
-//   { name: "Ankit Soni", text: "Campfire nights were magical. Worth every moment!", location: "Raipur" },
-// ];
 
-// export default function ReviewScroller() {
-//   return (
-//     <section className="bg-gradient-to-b from-[#fefcf9] to-[#fffaf3] py-8 overflow-hidden">
-//       <h2 className="text-center text-2xl sm:text-3xl font-bold text-[#8B3B0F] mb-6">
-//         Guest Experiences
-//       </h2>
 
-//       <motion.div
-//         className="flex gap-4 sm:gap-8 w-max mx-auto"
-//         animate={{ x: ["0%", "-50%"] }}
-//         transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
-//       >
-//         {[...reviews, ...reviews].map((r, i) => (
-//           <motion.div
-//             key={i}
-//             className="bg-white border border-[#8B3B0F]/10 shadow-md rounded-xl p-4 w-[250px] sm:w-[300px] flex-shrink-0"
-//             whileHover={{ scale: 1.05 }}
-//           >
-//             <p className="text-gray-700 italic mb-3">“{r.text}”</p>
-//             <p className="text-[#8B3B0F] font-semibold">{r.name}</p>
-//             <p className="text-sm text-gray-500">{r.location}</p>
-//           </motion.div>
-//         ))}
-//       </motion.div>
-//     </section>
-//   );
-// }
+
+
+

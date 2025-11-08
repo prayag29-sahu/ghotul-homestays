@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 // // 1st corrected version without optimized
 
 // /* eslint-disable @next/next/no-img-element */
@@ -166,14 +167,14 @@
 //                         }}
 //                         className="relative flex items-center justify-center gap-2 px-7 py-3 sm:px-8 sm:py-3.5 rounded-full font-semibold text-white text-[0.95rem] sm:text-base bg-gradient-to-r from-[#8B3B0F] via-[#C9824A] to-[#E6B326] shadow-lg overflow-hidden group"
 //                     >
-//                         {/* 🔥 Animated background light shimmer */}
-//                         <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-[2.5s] ease-in-out rounded-full"></span>
+// {/* 🔥 Animated background light shimmer */}
+// <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-[2.5s] ease-in-out rounded-full"></span>
 
-//                         {/* 💫 Outer ring pulse */}
-//                         <span className="absolute inset-0 rounded-full border-2 border-[#E6B326]/40 animate-[pulseRing_2s_ease-in-out_infinite]"></span>
+// {/* 💫 Outer ring pulse */}
+// <span className="absolute inset-0 rounded-full border-2 border-[#E6B326]/40 animate-[pulseRing_2s_ease-in-out_infinite]"></span>
 
-//                         {/* ✨ Glow aura */}
-//                         <span className="absolute inset-0 rounded-full bg-gradient-to-r from-[#E6B326]/20 to-transparent blur-2xl"></span>
+// {/* ✨ Glow aura */}
+// <span className="absolute inset-0 rounded-full bg-gradient-to-r from-[#E6B326]/20 to-transparent blur-2xl"></span>
 
 //                         {/* 🎯 CTA text */}
 //                         <span className="relative z-10 tracking-wide">
@@ -535,12 +536,10 @@
 
 // 2nd version with optimized
 
-/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import { motion } from "framer-motion";
-import { FaPhoneAlt } from "react-icons/fa";
 import Slider from "./HeroCarousel";
 import ReviewScroller from "./StateSection";
 import Image from "next/image";
@@ -701,6 +700,20 @@ export default function MainLanding() {
                         <motion.button
                             aria-label="Unlock exclusive stay deals"
                             onClick={() => setOpenModal(true)}
+                            initial={{ scale: 1 }}
+                            animate={{
+                                scale: [1, 1.05, 1], // 👈 small → big → small
+                                boxShadow: [
+                                    "0 0 10px rgba(230,179,38,0.3)",
+                                    "0 0 25px rgba(230,179,38,0.6)",
+                                    "0 0 10px rgba(230,179,38,0.3)",
+                                ],
+                            }}
+                            transition={{
+                                duration: 2.5, // smooth slow breathing cycle
+                                repeat: Infinity,
+                                ease: "easeInOut",
+                            }}
                             whileHover={{
                                 scale: 1.12,
                                 backgroundColor: "#A04E1E",
@@ -708,14 +721,46 @@ export default function MainLanding() {
                                 boxShadow: "0 0 40px rgba(230,179,38,0.7)",
                             }}
                             whileTap={{ scale: 0.95 }}
-                            transition={{ duration: 0.4 }}
                             className="relative flex items-center justify-center gap-2 px-7 py-3 sm:px-8 sm:py-3.5 rounded-full font-semibold text-white text-[0.95rem] sm:text-base bg-gradient-to-r from-[#8B3B0F] via-[#C9824A] to-[#E6B326] shadow-lg overflow-hidden focus:outline-none focus:ring-4 focus:ring-[#C9824A]/40"
                         >
-                            <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-[2.5s] ease-in-out rounded-full"></span>
-                            <span className="absolute inset-0 rounded-full border-2 border-[#E6B326]/40 animate-[pulseRing_2s_ease-in-out_infinite]"></span>
-                            <span className="absolute inset-0 rounded-full bg-gradient-to-r from-[#E6B326]/20 to-transparent blur-2xl"></span>
-                            <span className="relative z-10 tracking-wide">🎉 Unlock Exclusive Stay Deals!</span>
+                            {/* ✨ Moving Light Shimmer */}
+                            <motion.span
+                                aria-hidden="true"
+                                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent rounded-full"
+                                animate={{ x: ["-200%", "200%"] }}
+                                transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+                            ></motion.span>
+
+                            {/* 💫 Pulsing Border */}
+                            <span
+                                aria-hidden="true"
+                                className="absolute inset-0 rounded-full border-2 border-[#E6B326]/40 animate-[pulseRing_2s_ease-in-out_infinite]"
+                            ></span>
+
+                            {/* 🌟 Soft Glow */}
+                            <span
+                                aria-hidden="true"
+                                className="absolute inset-0 rounded-full bg-gradient-to-r from-[#E6B326]/20 to-transparent blur-2xl"
+                            ></span>
+
+                            {/* 🎯 Text */}
+                            <span className="relative z-10 tracking-wide">
+                                🎉 Unlock Exclusive Stay Deals!
+                            </span>
+
+                            <style jsx>{`
+    @keyframes pulseRing {
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(230, 179, 38, 0.4);
+      }
+      50% {
+        box-shadow: 0 0 45px rgba(230, 179, 38, 0.8);
+      }
+    }
+  `}</style>
                         </motion.button>
+
+
                     </div>
                 </div>
             </section>
