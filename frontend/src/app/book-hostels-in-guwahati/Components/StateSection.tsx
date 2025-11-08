@@ -215,7 +215,6 @@ export default function StatsSection() {
               >
                 {item.icon}
               </motion.div>
-
               
               <h3 className="text-lg sm:text-xl font-bold text-[#8B3B0F] z-10 leading-tight">
                 {item.number}
