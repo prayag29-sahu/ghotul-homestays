@@ -200,8 +200,7 @@ export default function StatsSection() {
               border border-[#8B3B0F]/10 relative overflow-hidden
               max-h-[110px] sm:max-h-[120px]
             "
-            >
-                          <div
+            >                   <div
                 className={`absolute inset-0 bg-gradient-to-br ${item.color} opacity-10 blur-2xl`}
               />
               <motion.div
