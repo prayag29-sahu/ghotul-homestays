@@ -207,7 +207,7 @@ export default function StatsSection() {
                 animate={{ y: [0, -3, 0] }}
                 transition={{
                   repeat: Infinity,
-                  duration: 2.5,
+                duration: 2.5,
                   ease: "easeInOut",
                   delay: i * 0.1,
                 }}
