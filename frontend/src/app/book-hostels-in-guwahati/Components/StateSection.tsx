@@ -251,9 +251,9 @@ export default function StatsSection() {
         >
           {[...stats, ...stats].map((item, i) => (
             <motion.div
-  key={i}
-  whileHover={{ scale: 1.05, rotate: 2 }}
-  className="
+              key={i}
+              whileHover={{ scale: 1.05, rotate: 2 }}
+              className="
     relative flex flex-col items-center justify-center text-center
     rounded-2xl p-4 sm:p-5
     text-white flex-shrink-0 overflow-hidden
@@ -262,47 +262,47 @@ export default function StatsSection() {
     shadow-[0_0_20px_rgba(255,215,0,0.1),inset_0_0_20px_rgba(255,215,0,0.1)]
     transition-all duration-500 ease-in-out hover:shadow-[0_0_25px_rgba(255,215,0,0.3),inset_0_0_25px_rgba(255,215,0,0.3)]
   "
->
-  {/* Animated Golden Border Frame */}
-  <div className="absolute inset-0 rounded-2xl border-[2px] border-transparent animate-goldenBorder before:content-[''] before:absolute before:inset-0 before:rounded-2xl before:p-[2px] before:bg-[linear-gradient(120deg,#FFD700,#FFAE42,#fff,#FFD700,#FFAE42)] before:bg-[length:300%_300%] before:animate-borderFlow before:mask border-mask"></div>
+            >
+              {/* Animated Golden Border Frame */}
+              <div className="absolute inset-0 rounded-2xl border-[2px] border-transparent animate-goldenBorder before:content-[''] before:absolute before:inset-0 before:rounded-2xl before:p-[2px] before:bg-[linear-gradient(120deg,#FFD700,#FFAE42,#fff,#FFD700,#FFAE42)] before:bg-[length:300%_300%] before:animate-borderFlow before:mask border-mask"></div>
 
-  {/* Background Glow */}
-  <div
-    className={`absolute inset-0 bg-gradient-to-br ${item.color} opacity-10 blur-2xl`}
-  ></div>
+              {/* Background Glow */}
+              <div
+                className={`absolute inset-0 bg-gradient-to-br ${item.color} opacity-10 blur-2xl`}
+              ></div>
 
-  {/* Icon */}
-  <motion.div
-    animate={{ y: [0, -5, 0] }}
-    transition={{
-      repeat: Infinity,
-      duration: 2.5,
-      ease: "easeInOut",
-      delay: i * 0.15,
-    }}
-    className="text-3xl sm:text-4xl z-10 drop-shadow-[0_0_10px_rgba(255,215,0,0.7)]"
-  >
-    {item.icon}
-  </motion.div>
+              {/* Icon */}
+              <motion.div
+                animate={{ y: [0, -5, 0] }}
+                transition={{
+                  repeat: Infinity,
+                  duration: 2.5,
+                  ease: "easeInOut",
+                  delay: i * 0.15,
+                }}
+                className="text-3xl sm:text-4xl z-10 drop-shadow-[0_0_10px_rgba(255,215,0,0.7)]"
+              >
+                {item.icon}
+              </motion.div>
 
-  {/* Number */}
-  <h3 className="text-lg sm:text-xl font-bold z-10 brown-text bg-clip-text bg-gradient-to-r from-yellow-300 via-yellow-100 to-yellow-400">
-    {item.number}
-  </h3>
+              {/* Number */}
+              <h3 className="text-lg sm:text-xl font-bold z-10 brown-text bg-clip-text bg-gradient-to-r from-yellow-300 via-yellow-100 to-yellow-400">
+                {item.number}
+              </h3>
 
-  {/* Label */}
-  <p className="text-xs sm:text-sm text-black font-semibold z-10">
-    {item.label}
-  </p>
+              {/* Label */}
+              <p className="text-xs sm:text-sm text-black font-semibold z-10">
+                {item.label}
+              </p>
 
-  {/* Underline Glow */}
-  <motion.span
-    initial={{ width: 0 }}
-    whileHover={{ width: "60%" }}
-    transition={{ duration: 0.3 }}
-    className="block h-[1px] bg-gradient-to-r from-yellow-300 via-yellow-200 to-yellow-300 rounded-full z-10 mt-1"
-  />
-</motion.div>
+              {/* Underline Glow */}
+              <motion.span
+                initial={{ width: 0 }}
+                whileHover={{ width: "60%" }}
+                transition={{ duration: 0.3 }}
+                className="block h-[1px] bg-gradient-to-r from-yellow-300 via-yellow-200 to-yellow-300 rounded-full z-10 mt-1"
+              />
+            </motion.div>
 
 
           ))}
