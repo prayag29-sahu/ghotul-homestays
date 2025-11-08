@@ -49,6 +49,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import "@/styles/globals.css";
 import { AuthProvider } from "../authContext";
 import LayoutWithAuth from "../app/LayoutWithAuth"; // ✅ client component
 
