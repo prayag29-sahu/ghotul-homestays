@@ -47,7 +47,7 @@ export default function LayoutWithAuth({ children }: LayoutWithAuthProps) {
     const pathname = usePathname();
 
     // ✅ Hide Navbar & NavFoot only on Landing Page
-    const hideNavbarAndNavFootAndFooter = pathname === "/landingpage" || pathname === "/landing";
+    const hideNavbarAndNavFootAndFooter = pathname === "/book-hostels-in-guwahati" ;
 
     return (
         <HomeLayout>

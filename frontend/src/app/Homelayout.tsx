@@ -52,7 +52,7 @@
 // splashscreen only on home page 
 "use client";
 
-import { useState, useEffect, ReactNode } from "react";
+import { useState, ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import SplashScreen from "@/components/Pages/SpashScreen";
 
