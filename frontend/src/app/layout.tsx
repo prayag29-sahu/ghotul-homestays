@@ -53,6 +53,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "../authContext";
 import LayoutWithAuth from "../app/LayoutWithAuth"; // ✅ client component
+import { GoogleTagManager } from "@next/third-parties/google";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
@@ -69,7 +70,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      <GoogleTagManager gtmId="GTM-KTKD63X5" />
       <body className={`${inter.variable} font-sans`}>
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KTKD63X5"
+          height="0" width="0" style={{ display: "none", visibility: "hidden" }}></iframe></noscript>
         <AuthProvider>
           <LayoutWithAuth>{children}</LayoutWithAuth>
         </AuthProvider>
