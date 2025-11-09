@@ -1049,8 +1049,6 @@ import Slider from "./HeroCarousel";
 import ReviewScroller from "./StateSection";
 import Image from "next/image";
 
-const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
-
 // ✅ Memoize static data (prevents re-rendering)
 const ROOM_DATA = [
     { id: "1", title: "6-bed Dorm", price: 550, image: "/Images/Rooms/1.jpeg", des: "Cozy shared dorm with 6 beds, perfect for small groups or solo travelers." },
@@ -1129,7 +1127,7 @@ export default function MainLanding() {
             setStatus("sending");
 
             try {
-                const res = await fetch(`${baseUrl}/api/landingQuery/sendLandingInquiry`, { 
+                const res = await fetch("/api/landingQuery", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(form),
