@@ -392,17 +392,12 @@
 
 
 
-
-/* eslint-disable @next/next/no-img-element */
 "use client";
 
-import Link from "next/link";
-import Image from "next/image";
-import CountUp from "react-countup";
+
 import Taj from "../../../public/Images/NavMain.png";
 import {
     UsersIcon,
-    GlobeAltIcon,
     QuestionMarkCircleIcon,
     LightBulbIcon,
     StarIcon,
@@ -410,7 +405,7 @@ import {
 
 } from "@heroicons/react/24/solid";
 // import { FaBed, FaHome, FaSmileBeam } from "react-icons/fa";
-import { GiPartyPopper, GiFeather, GiCrystalBall } from "react-icons/gi";
+import {  GiFeather, GiCrystalBall } from "react-icons/gi";
 
 const TraditionsPage = () => {
     // const stats = [
@@ -538,7 +533,7 @@ const TraditionsPage = () => {
                     {/* Heading */}
                     <div className="text-center mb-10 sm:mb-12">
                         <span className="brown-bg text-xs sm:text-sm md:text-base px-4 py-1 rounded-full uppercase tracking-widest ">
-                            About Us :-
+                            About Us 
                         </span>
                         <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold mt-4  ">
                             Story Behind Ghotul
