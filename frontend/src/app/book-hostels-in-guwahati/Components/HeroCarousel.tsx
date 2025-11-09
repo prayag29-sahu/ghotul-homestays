@@ -123,9 +123,9 @@ const BsSnow = dynamic(() => import("react-icons/bs").then((mod) => mod.BsSnow),
 const GiPineTree = dynamic(() => import("react-icons/gi").then((mod) => mod.GiPineTree), { ssr: false });
 
 const slides = [
-    { desktop: "/Images/slide/1.png", mobile: "/Images/slide/1.png" },
-    { desktop: "/Images/slide/2.png", mobile: "/Images/slide/2.png" },
-    { desktop: "/Images/slide/3.png", mobile: "/Images/slide/3.png" },
+    { desktop: "/Images/slide/1.jpeg", mobile: "/Images/slide/1.jpeg" },
+    { desktop: "/Images/slide/2.jpeg", mobile: "/Images/slide/2.jpeg" },
+    { desktop: "/Images/slide/7.jpeg", mobile: "/Images/slide/7.jpeg" },
 ];
 
 export default function HeroCarousel() {
@@ -163,18 +163,17 @@ export default function HeroCarousel() {
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 exit={{ opacity: 0 }}
-                                transition={{ duration: 0.8, ease: "easeOut" }}
+                                transition={{ duration: 0.3, ease: "easeOut" }}
                                 className="absolute inset-0"
                             >
                                 <Image
                                     src={slide.desktop}
-                                    alt={`Ghotul Homestay Slide ${i + 1}`}
+                                    alt="Ghotul Homestay"
                                     fill
+                                    priority={i === 0} // 👈 first image prioritized
                                     sizes="100vw"
-                                    priority={i === 0} // only first image is priority
-                                    loading={i === 0 ? "eager" : "lazy"}
-                                    className="object-cover"
                                 />
+
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
                             </motion.div>
                         )

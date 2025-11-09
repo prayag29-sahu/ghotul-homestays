@@ -724,21 +724,23 @@
 
 
 
-
-
 "use client";
-import React, { useEffect, useState } from "react";
-import Image from "next/image";
+
+import React, { useEffect, useState, Suspense } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
-  FaFacebookF,
-  FaInstagram,
   FaTelegramPlane,
-  FaWhatsapp,
   FaPhoneAlt,
   FaMapMarkerAlt,
   FaEnvelope,
 } from "react-icons/fa";
+import { motion } from "framer-motion";
+
+// 🌐 Lazy-load heavy social icons for faster initial render
+const FaFacebookF = dynamic(() => import("react-icons/fa").then((mod) => mod.FaFacebookF), { ssr: false });
+const FaInstagram = dynamic(() => import("react-icons/fa").then((mod) => mod.FaInstagram), { ssr: false });
+const FaWhatsapp = dynamic(() => import("react-icons/fa").then((mod) => mod.FaWhatsapp), { ssr: false });
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -748,7 +750,7 @@ export default function Footer() {
   // 📩 Email form submit
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
+    if (!email.trim()) return;
     setStatus("sending");
     try {
       const res = await fetch("/api/notifyOwner", {
@@ -766,33 +768,29 @@ export default function Footer() {
     }
   };
 
-  // 🔼 Scroll-to-top visibility logic
+  // 🔼 Scroll-to-top visibility logic (optimized passive listener)
   useEffect(() => {
     const handleScroll = () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const scrollPercent = (scrollTop / docHeight) * 100;
-      setShowButton(scrollPercent > 10);
+      setShowButton(scrollTop / docHeight > 0.1);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <footer
+    <motion.footer
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 0.5, duration: 0.6, ease: "easeOut" }}
       aria-label="Ghotul Hostel Footer"
-      className="bg-[#141313] pb-16 text-gray-200"
+      className="bg-[#1a1817] text-gray-300 min-h-[450px] pb-16 overflow-hidden"
     >
       <div className="max-w-[1540px] mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
         {/* 1️⃣ Address & Contact */}
         <div>
-          <Image
-            src="/Images/ghotul-logo.png"
-            alt="Ghotul Hostel Logo"
-            width={60}
-            height={60}
-            className="mb-4"
-          />
+
           <address className="not-italic text-sm text-gray-300 space-y-2 leading-relaxed">
             <p className="text-white font-semibold text-base">
               Ghotul Backpackers Hostel
@@ -814,7 +812,7 @@ export default function Footer() {
               </a>
             </p>
             <p>
-              📸 Instagram:{" "}
+              <span className="text-[#E6B326]">Instagram:</span>{" "}
               <Link
                 href="https://instagram.com/ghotulstays"
                 target="_blank"
@@ -824,14 +822,13 @@ export default function Footer() {
               </Link>
             </p>
             <p>
-              📍{" "}
               <Link
                 href="https://maps.app.goo.gl/pNPDa8DojKjz1EZm6?g_st=aw"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#FFD36A] hover:underline"
+                className="text-[#FFD36A] hover:underline flex items-center gap-2"
               >
-                View on Google Maps
+                <FaMapMarkerAlt className="text-[#FFD36A]" /> View on Google Maps
               </Link>
             </p>
             <p>
@@ -839,50 +836,47 @@ export default function Footer() {
               <span className="font-semibold">Check-out:</span> 11:00 AM
             </p>
             <p className="font-semibold text-[#FFD36A]">
-              👩‍💼 Front Desk Hours: 9:00 AM – 10:00 PM
+              👩‍💼 Front Desk: 9:00 AM – 10:00 PM
             </p>
           </address>
 
-          {/* 🌐 Socials */}
-          <div className="flex space-x-4 mt-5">
-            {[
-              {
-                href: "https://www.facebook.com/share/1az82PR2Dx/",
-                icon: <FaFacebookF />,
-                color: "#1877F2",
-              },
-              {
-                href: "https://wa.me/919365737060",
-                icon: <FaWhatsapp />,
-                color: "#25D366",
-              },
-              {
-                href: "https://instagram.com/ghotulstays",
-                icon: <FaInstagram />,
-                color: "#E1306C",
-              },
-            ].map((social, i) => (
-              <a
-                key={i}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`text-white p-2 rounded-full transition transform hover:scale-110`}
-                style={{
-                  backgroundColor: social.color,
-                  boxShadow: `0 0 12px ${social.color}50`,
-                }}
-                aria-label={`Visit us on ${social.href.includes("facebook")
-                    ? "Facebook"
-                    : social.href.includes("wa.me")
-                      ? "WhatsApp"
-                      : "Instagram"
-                  }`}
-              >
-                {social.icon}
-              </a>
-            ))}
-          </div>
+          {/* 🌐 Socials (lazy loaded icons) */}
+          <Suspense fallback={<div className="h-8" />}>
+            <div className="flex space-x-4 mt-5">
+              {[
+                {
+                  href: "https://www.facebook.com/share/1az82PR2Dx/",
+                  icon: <FaFacebookF />,
+                  color: "#1877F2",
+                },
+                {
+                  href: "https://wa.me/919365737060",
+                  icon: <FaWhatsapp />,
+                  color: "#25D366",
+                },
+                {
+                  href: "https://instagram.com/ghotulstays",
+                  icon: <FaInstagram />,
+                  color: "#E1306C",
+                },
+              ].map((social, i) => (
+                <motion.a
+                  key={i}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.15 }}
+                  className="text-white p-2 rounded-full"
+                  style={{
+                    backgroundColor: social.color,
+                    boxShadow: `0 0 12px ${social.color}50`,
+                  }}
+                >
+                  {social.icon}
+                </motion.a>
+              ))}
+            </div>
+          </Suspense>
         </div>
 
         {/* 2️⃣ Useful Links */}
@@ -944,12 +938,14 @@ export default function Footer() {
             </button>
           </form>
 
-          {status === "success" && (
-            <p className="text-green-400 text-sm text-center">Email sent ✅</p>
-          )}
-          {status === "error" && (
-            <p className="text-red-400 text-sm text-center">Failed ❌</p>
-          )}
+          <div className="h-[20px] flex items-center justify-center">
+            {status === "success" && (
+              <p className="text-green-400 text-sm">Email sent ✅</p>
+            )}
+            {status === "error" && (
+              <p className="text-red-400 text-sm">Failed ❌</p>
+            )}
+          </div>
 
           {/* Policies */}
           <details className="text-gray-400 text-sm mt-5">
@@ -979,11 +975,14 @@ export default function Footer() {
       </div>
 
       {/* 🧱 Footer Bottom */}
-      <div className="bg-[#1d1c1b] py-5 border-t border-[#E6B326]/10">
-        <div className="max-w-[1540px] mx-auto flex flex-col md:flex-row justify-between items-center px-6 text-sm text-gray-200">
+      <div className="bg-[#22201e] py-5 border-t border-[#E6B326]/10">
+        <div className="max-w-[1540px] mx-auto flex flex-col md:flex-row justify-between items-center px-6 text-sm text-gray-300">
           <p className="text-center md:text-left mb-3 md:mb-0">
-            © 2025 <span className="text-[#FFD36A] font-semibold">Ghotul Backpackers Hostel</span> |
-            Designed with ❤️ by Team Ghotul |{" "}
+            © 2025{" "}
+            <span className="text-[#FFD36A] font-semibold">
+              Ghotul Backpackers Hostel
+            </span>{" "}
+            | Designed with ❤️ by Team Ghotul |{" "}
             <Link href="/TermsConditions" className="text-[#FFD36A] hover:underline">
               Terms
             </Link>{" "}
@@ -997,7 +996,13 @@ export default function Footer() {
             {["Home", "Contact", "About"].map((name, i) => (
               <li key={i}>
                 <Link
-                  href={name === "Home" ? "/" : name === "Contact" ? "/Contact" : "/Traditions"}
+                  href={
+                    name === "Home"
+                      ? "/"
+                      : name === "Contact"
+                        ? "/Contact"
+                        : "/Traditions"
+                  }
                   className="hover:text-[#FFD36A] transition"
                 >
                   {name}
@@ -1010,7 +1015,10 @@ export default function Footer() {
 
       {/* 🔝 Scroll To Top */}
       {showButton && (
-        <button
+        <motion.button
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.3 }}
           className="fixed bottom-20 sm:bottom-10 right-4 z-50 w-10 h-10 
                      bg-[#E6B326] text-[#141313] rounded-full flex items-center justify-center
                      shadow-[0_0_20px_rgba(230,179,38,0.5)] hover:scale-110 
@@ -1019,8 +1027,8 @@ export default function Footer() {
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         >
           ↑
-        </button>
+        </motion.button>
       )}
-    </footer>
+    </motion.footer>
   );
 }

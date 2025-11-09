@@ -48,49 +48,13 @@
 
 // 1st working version without optimized
 
-// import type { Metadata } from "next";
-// import { Inter } from "next/font/google";
-// import "./globals.css";
-// import { AuthProvider } from "../authContext";
-// import LayoutWithAuth from "../app/LayoutWithAuth"; // ✅ client component
-
-// const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-
-// export const metadata: Metadata = {
-//   title: "Ghotul-stays",
-//   description: "Where Every Story Finds A Home",
-//   icons: {
-//     icon: "/Images/ghotul-logo.png",
-//     shortcut: "/logo.png",
-//     apple: "/logo.png",
-//   },
-// };
-
-// export default function RootLayout({ children }: { children: React.ReactNode }) {
-//   return (
-//     <html lang="en">
-//       <body className={`${inter.variable} font-sans`}>
-//         <AuthProvider>
-//           <LayoutWithAuth>{children}</LayoutWithAuth>
-//         </AuthProvider>
-//       </body>
-//     </html>
-//   );
-// }
-
-
-
-// 2nd optimized version
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import ClientLayout from "./ClientLayout"; // ✅ Import the wrapper
+import { AuthProvider } from "../authContext";
+import LayoutWithAuth from "../app/LayoutWithAuth"; // ✅ client component
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
   title: "Ghotul-stays",
@@ -106,9 +70,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body className={`${inter.variable} font-sans`}>
-        {/* ✅ Use client layout wrapper here */}
-        <ClientLayout>{children}</ClientLayout>
+        <AuthProvider>
+          <LayoutWithAuth>{children}</LayoutWithAuth>
+        </AuthProvider>
       </body>
     </html>
   );
 }
+
+

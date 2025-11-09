@@ -1051,11 +1051,11 @@ import Image from "next/image";
 
 // ✅ Memoize static data (prevents re-rendering)
 const ROOM_DATA = [
-    { id: "1", title: "6-bed Dorm", price: 550, image: "/Images/RoomDetails/Drom6/1.png", des: "Cozy shared dorm with 6 beds, perfect for small groups or solo travelers." },
-    { id: "2", title: "8-bed Dorm", price: 450, image: "/Images/RoomDetails/Drom8/1.png", des: "Comfortable 8-bed dorm, ideal for budget-friendly stays with fellow travelers." },
-    { id: "3", title: "10-bed Dorm", price: 350, image: "/Images/RoomDetails/Drom10/1.png", des: "Spacious 10-bed dorm, best for backpackers seeking the most affordable option." },
-    { id: "4", title: "Private Room", price: 1500, image: "/Images/RoomDetails/PrivateRoom1/1.png", des: "Enjoy privacy and comfort in a private room designed for a peaceful stay." },
-    { id: "5", title: "Suite Room", price: 2500, image: "/Images/RoomDetails/suite/1.png", des: "Spacious and premium suite with extra comfort and style for a relaxing experience." },
+    { id: "1", title: "6-bed Dorm", price: 550, image: "/Images/Rooms/1.jpeg", des: "Cozy shared dorm with 6 beds, perfect for small groups or solo travelers." },
+    { id: "2", title: "8-bed Dorm", price: 450, image: "/Images/Rooms/2.jpeg", des: "Comfortable 8-bed dorm, ideal for budget-friendly stays with fellow travelers." },
+    { id: "3", title: "10-bed Dorm", price: 350, image: "/Images/Rooms/3.jpeg", des: "Spacious 10-bed dorm, best for backpackers seeking the most affordable option." },
+    { id: "4", title: "Private Room", price: 1500, image: "/Images/Rooms/4.jpeg", des: "Enjoy privacy and comfort in a private room designed for a peaceful stay." },
+    { id: "5", title: "Suite Room", price: 2500, image: "/Images/Rooms/6.jpeg", des: "Spacious and premium suite with extra comfort and style for a relaxing experience." },
 ];
 
 export default function MainLanding() {
