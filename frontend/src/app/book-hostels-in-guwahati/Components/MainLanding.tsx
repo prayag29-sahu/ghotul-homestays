@@ -932,41 +932,41 @@
 //                 </label>
 
 //                 {/* Room Type */}
-//                 <label className="block text-sm font-medium text-gray-700 relative">
-//                     Room Type
-//                     <input
-//                         type="text"
-//                         value={form.roomType}
-//                         onChange={(e) => {
-//                             const v = e.target.value;
-//                             setForm((f) => ({ ...f, roomType: v }));
-//                             setShowRoomSuggestions(v.length > 0);
+// <label className="block text-sm font-medium text-gray-700 relative">
+//     Room Type
+//     <input
+//         type="text"
+//         value={form.roomType}
+//         onChange={(e) => {
+//             const v = e.target.value;
+//             setForm((f) => ({ ...f, roomType: v }));
+//             setShowRoomSuggestions(v.length > 0);
+//         }}
+//         onFocus={() => setShowRoomSuggestions(true)}
+//         placeholder="Select Room Type*"
+//         className="mt-1 w-full p-2 sm:p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none text-sm"
+//     />
+//     {showRoomSuggestions && (
+//         <div className="absolute z-50 w-full bg-white border border-[#8B3B0F]/20 rounded-md shadow-md mt-1 max-h-36 overflow-auto">
+//             {["Dorm", "Private", "Suite"]
+//                 .filter((t) =>
+//                     t.toLowerCase().includes(form.roomType.toLowerCase())
+//                 )
+//                 .map((t) => (
+//                     <div
+//                         key={t}
+//                         onClick={() => {
+//                             setForm((f) => ({ ...f, roomType: t }));
+//                             setShowRoomSuggestions(false);
 //                         }}
-//                         onFocus={() => setShowRoomSuggestions(true)}
-//                         placeholder="Select Room Type*"
-//                         className="mt-1 w-full p-2 sm:p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none text-sm"
-//                     />
-//                     {showRoomSuggestions && (
-//                         <div className="absolute z-50 w-full bg-white border border-[#8B3B0F]/20 rounded-md shadow-md mt-1 max-h-36 overflow-auto">
-//                             {["Dorm", "Private", "Suite"]
-//                                 .filter((t) =>
-//                                     t.toLowerCase().includes(form.roomType.toLowerCase())
-//                                 )
-//                                 .map((t) => (
-//                                     <div
-//                                         key={t}
-//                                         onClick={() => {
-//                                             setForm((f) => ({ ...f, roomType: t }));
-//                                             setShowRoomSuggestions(false);
-//                                         }}
-//                                         className="px-3 py-2 hover:bg-[#8B3B0F]/10 cursor-pointer text-gray-700"
-//                                     >
-//                                         {t}
-//                                     </div>
-//                                 ))}
-//                         </div>
-//                     )}
-//                 </label>
+//                         className="px-3 py-2 hover:bg-[#8B3B0F]/10 cursor-pointer text-gray-700"
+//                     >
+//                         {t}
+//                     </div>
+//                 ))}
+//         </div>
+//     )}
+// </label>
 
 //                 {/* Guests */}
 //                 <label className="block text-sm font-medium text-gray-700">
@@ -1129,7 +1129,7 @@ export default function MainLanding() {
             setStatus("sending");
 
             try {
-                const res = await fetch(`${baseUrl}/api/landingQuery`, { 
+                const res = await fetch(`${baseUrl}/api/landingQuery`, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(form),
@@ -1336,14 +1336,40 @@ export default function MainLanding() {
                                     />
                                 </label>
 
-                                <label className="block text-sm font-medium text-gray-700">
+                                <label className="block text-sm font-medium text-gray-700 relative">
                                     Room Type
                                     <input
+                                        type="text"
                                         value={form.roomType}
-                                        onChange={(e) => setForm((f) => ({ ...f, roomType: e.target.value }))}
-                                        placeholder="Room Type (optional)"
-                                        className="mt-1 w-full p-2 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/40 outline-none"
+                                        onChange={(e) => {
+                                            const v = e.target.value;
+                                            setForm((f) => ({ ...f, roomType: v }));
+                                            setShowRoomSuggestions(v.length > 0);
+                                        }}
+                                        onFocus={() => setShowRoomSuggestions(true)}
+                                        placeholder="Select Room Type*"
+                                        className="mt-1 w-full p-2 sm:p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none text-sm"
                                     />
+                                    {showRoomSuggestions && (
+                                        <div className="absolute z-50 w-full bg-white border border-[#8B3B0F]/20 rounded-md shadow-md mt-1 max-h-36 overflow-auto">
+                                            {["Dorm", "Private", "Suite"]
+                                                .filter((t) =>
+                                                    t.toLowerCase().includes(form.roomType.toLowerCase())
+                                                )
+                                                .map((t) => (
+                                                    <div
+                                                        key={t}
+                                                        onClick={() => {
+                                                            setForm((f) => ({ ...f, roomType: t }));
+                                                            setShowRoomSuggestions(false);
+                                                        }}
+                                                        className="px-3 py-2 hover:bg-[#8B3B0F]/10 cursor-pointer text-gray-700"
+                                                    >
+                                                        {t}
+                                                    </div>
+                                                ))}
+                                        </div>
+                                    )}
                                 </label>
 
                                 <label className="block text-sm font-medium text-gray-700">

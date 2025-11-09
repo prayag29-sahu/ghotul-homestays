@@ -564,16 +564,12 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaPhoneAlt } from "react-icons/fa";
-
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
 export default function BottomNav() {
     const [showCTA, setShowCTA] = useState(false);
-    const [openModal, setOpenModal] = useState(false);
+
     const [submitted, setSubmitted] = useState(false);
-    const [form, setForm] = useState({
-        name: "",
-        phone: "",
-        message: "",
-    });
+
 
     // ✅ Optimized Scroll (throttled)
     useEffect(() => {
@@ -601,39 +597,67 @@ export default function BottomNav() {
     }, []);
 
     // ✅ Submit Form
+    const [openModal, setOpenModal] = useState(false);
+    const [showRoomSuggestions, setShowRoomSuggestions] = useState(false);
+    const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+
+    const [form, setForm] = useState({
+        name: "",
+        phone: "",
+        roomType: "",
+        persons: 1,
+        message: "",
+    });
+
+    // 🧠 Submit Logic
     const submitForm = useCallback(
         async (e?: React.FormEvent) => {
             e?.preventDefault();
             if (!form.name || !form.phone) return;
+            setStatus("sending");
 
-            setSubmitted(true);
             try {
-                const res = await fetch("/api/landingQuery", {
+                const res = await fetch(`${baseUrl}/api/landingQuery`, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(form),
                 });
+
                 const data = await res.json();
                 if (data.success) {
-                    setForm({ name: "", phone: "", message: "" });
-                    setTimeout(() => setOpenModal(false), 800);
+                    setStatus("success");
+                    setTimeout(() => {
+                        setForm({ name: "", phone: "", roomType: "", persons: 1, message: "" });
+                        setStatus("idle");
+                        setOpenModal(false);
+                    }, 1200);
+                } else {
+                    setStatus("error");
                 }
-            } catch (err) {
-                console.error("❌ Error submitting form:", err);
-            } finally {
-                setTimeout(() => setSubmitted(false), 800);
+            } catch (error) {
+                console.error("❌ Error:", error);
+                setStatus("error");
             }
         },
         [form]
     );
+
+    // 🔸 Escape key closes modal
+    useEffect(() => {
+        const handleKey = (e: KeyboardEvent) => {
+            if (e.key === "Escape") setOpenModal(false);
+        };
+        document.addEventListener("keydown", handleKey);
+        return () => document.removeEventListener("keydown", handleKey);
+    }, []);
 
     return (
         <>
             {/* 📱 Mobile Footer CTA */}
             <footer
                 className={`md:hidden fixed bottom-0 left-0 w-full flex items-center justify-center px-4 py-2 z-40 text-white transition-all duration-500 ease-in-out ${showCTA
-                        ? "bg-gradient-to-r from-[#8B3B0F]/25 via-[#C9824A]/20 to-[#E6B326]/20 backdrop-blur-sm border-t border-[#E9CBA7]/20 shadow-[0_-2px_10px_rgba(139,59,15,0.15)]"
-                        : "bg-transparent border-none shadow-none"
+                    ? "bg-gradient-to-r from-[#8B3B0F]/25 via-[#C9824A]/20 to-[#E6B326]/20 backdrop-blur-sm border-t border-[#E9CBA7]/20 shadow-[0_-2px_10px_rgba(139,59,15,0.15)]"
+                    : "bg-transparent border-none shadow-none"
                     }`}
             >
                 {/* 🎯 CTA Button */}
@@ -688,75 +712,139 @@ export default function BottomNav() {
             {/* 🧭 Callback Form Modal */}
             <AnimatePresence>
                 {openModal && (
-                    <motion.div
-                        className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.25 }}
+                    <div
+                        className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Callback form"
                     >
                         <motion.div
                             initial={{ scale: 0.85, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
                             exit={{ scale: 0.8, opacity: 0 }}
-                            transition={{ type: "spring", stiffness: 200, damping: 18 }}
-                            className="relative bg-gradient-to-br from-[#fffaf3] to-white rounded-2xl shadow-2xl w-full max-w-sm sm:max-w-md p-5 border border-[#8B3B0F]/20"
+                            transition={{ type: "spring", stiffness: 220, damping: 20 }}
+                            className="relative bg-gradient-to-br from-[#fffaf3] to-white rounded-2xl shadow-2xl w-full max-w-md p-6 border border-[#8B3B0F]/20"
                         >
                             <button
                                 onClick={() => setOpenModal(false)}
+                                aria-label="Close callback form"
                                 className="absolute top-2 right-3 text-gray-600 hover:text-[#8B3B0F] text-2xl transition-all"
                             >
                                 ✕
                             </button>
 
-                            <div className="text-center mb-4 mt-2">
-                                <h3 className="text-xl sm:text-2xl font-bold text-[#8B3B0F] mb-1">
+                            <div className="text-center mb-5 mt-2">
+                                <h3 className="text-2xl font-bold text-[#8B3B0F] mb-1">
                                     Get a <span className="text-[#d97706]">Callback</span>
                                 </h3>
-                                <p className="text-xs sm:text-sm text-gray-600">
-                                    We’ll get back to you within{" "}
-                                    <span className="font-semibold">30 minutes</span>.
+                                <p className="text-sm text-gray-600">
+                                    We’ll get back to you within <b>30 minutes</b>.
                                 </p>
                             </div>
 
-                            <form onSubmit={submitForm} className="space-y-3 sm:space-y-4">
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <form onSubmit={submitForm} className="space-y-3">
+                                <label className="block text-sm font-medium text-gray-700">
+                                    Name
                                     <input
                                         required
                                         value={form.name}
-                                        onChange={(e) => setForm({ ...form, name: e.target.value })}
+                                        onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                                         placeholder="Full Name*"
-                                        className="p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none text-sm"
+                                        className="mt-1 w-full p-2 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/40 outline-none"
                                     />
+                                </label>
+
+                                <label className="block text-sm font-medium text-gray-700">
+                                    Phone
                                     <input
                                         required
                                         value={form.phone}
-                                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                                        onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
                                         placeholder="Phone Number*"
-                                        className="p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none text-sm"
+                                        className="mt-1 w-full p-2 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/40 outline-none"
                                     />
-                                </div>
+                                </label>
 
-                                <textarea
-                                    value={form.message}
-                                    onChange={(e) => setForm({ ...form, message: e.target.value })}
-                                    rows={3}
-                                    placeholder="Message or query..."
-                                    className="w-full p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none text-sm"
-                                />
+                                <label className="block text-sm font-medium text-gray-700 relative">
+                                    Room Type
+                                    <input
+                                        type="text"
+                                        value={form.roomType}
+                                        onChange={(e) => {
+                                            const v = e.target.value;
+                                            setForm((f) => ({ ...f, roomType: v }));
+                                            setShowRoomSuggestions(v.length > 0);
+                                        }}
+                                        onFocus={() => setShowRoomSuggestions(true)}
+                                        placeholder="Select Room Type*"
+                                        className="mt-1 w-full p-2 sm:p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none text-sm"
+                                    />
+                                    {showRoomSuggestions && (
+                                        <div className="absolute z-50 w-full bg-white border border-[#8B3B0F]/20 rounded-md shadow-md mt-1 max-h-36 overflow-auto">
+                                            {["Dorm", "Private", "Suite"]
+                                                .filter((t) =>
+                                                    t.toLowerCase().includes(form.roomType.toLowerCase())
+                                                )
+                                                .map((t) => (
+                                                    <div
+                                                        key={t}
+                                                        onClick={() => {
+                                                            setForm((f) => ({ ...f, roomType: t }));
+                                                            setShowRoomSuggestions(false);
+                                                        }}
+                                                        className="px-3 py-2 hover:bg-[#8B3B0F]/10 cursor-pointer text-gray-700"
+                                                    >
+                                                        {t}
+                                                    </div>
+                                                ))}
+                                        </div>
+                                    )}
+                                </label>
+
+                                <label className="block text-sm font-medium text-gray-700">
+                                    Guests
+                                    <input
+                                        type="number"
+                                        min={1}
+                                        value={form.persons}
+                                        onChange={(e) =>
+                                            setForm((f) => ({ ...f, persons: Number(e.target.value) }))
+                                        }
+                                        className="mt-1 w-full p-2 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/40 outline-none"
+                                    />
+                                </label>
+
+                                <label className="block text-sm font-medium text-gray-700">
+                                    Message
+                                    <textarea
+                                        rows={3}
+                                        value={form.message}
+                                        onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+                                        placeholder="Your message or query..."
+                                        className="mt-1 w-full p-2 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/40 outline-none"
+                                    />
+                                </label>
 
                                 <motion.button
+                                    type="submit"
                                     whileTap={{ scale: 0.95 }}
                                     whileHover={{ scale: 1.03 }}
-                                    type="submit"
-                                    disabled={submitted}
-                                    className="w-full bg-[#8B3B0F] hover:bg-[#a45a23] text-white py-3 rounded-full font-semibold text-base transition-all shadow-md hover:shadow-lg"
+                                    disabled={status === "sending"}
+                                    className="w-full bg-[#8B3B0F] hover:bg-[#A34717] text-white py-2 rounded-full font-semibold shadow-md transition-all"
                                 >
-                                    {submitted ? "Sending..." : "Request Callback"}
+                                    {status === "sending"
+                                        ? "Sending..."
+                                        : status === "success"
+                                            ? "Sent ✅"
+                                            : "Request Callback"}
                                 </motion.button>
+
+                                {status === "error" && (
+                                    <p className="text-sm text-red-600">Failed to send inquiry ❌</p>
+                                )}
                             </form>
                         </motion.div>
-                    </motion.div>
+                    </div>
                 )}
             </AnimatePresence>
         </>
