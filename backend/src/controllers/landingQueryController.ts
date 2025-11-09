@@ -1,0 +1,80 @@
+import { Request, Response } from "express";
+import fetch from "node-fetch";
+import dotenv from "dotenv";
+
+dotenv.config();
+
+const BREVO_API_KEY = process.env.BREVO_API_KEY!;
+const OWNER_EMAIL = "ghotulind@gmail.com";
+
+export const sendLandingInquiry = async (req: Request, res: Response) => {
+    try {
+        const { name, phone, roomType, persons, message } = req.body;
+        if (!name || !phone) {
+            return res.status(400).json({ success: false, message: "Name and phone required" });
+        }
+
+        // 1️⃣ Owner email
+        const ownerBody = {
+            sender: { name: "Ghotul Website", email: OWNER_EMAIL },
+            to: [{ email: OWNER_EMAIL }],
+            subject: `📩 New Inquiry from ${name} - Ghotul Landing Page`,
+            htmlContent: `
+      <div style="font-family:Segoe UI;background:#fdfbf8;padding:30px;">
+        <h2 style="color:#8B3B0F;">New Inquiry Received</h2>
+        <p><b>Name:</b> ${name}</p>
+        <p><b>Phone:</b> ${phone}</p>
+        <p><b>Room Type:</b> ${roomType || "Not specified"}</p>
+        <p><b>Guests:</b> ${persons}</p>
+        <p><b>Message:</b> ${message || "No message provided"}</p>
+        <hr/>
+        <p>Visit <a href="https://ghotulstays.com">ghotulstays.com</a></p>
+      </div>`,
+        };
+
+        // 2️⃣ Thank you email
+        const userBody = {
+            sender: { name: "Ghotul Homestays", email: OWNER_EMAIL },
+            to: [{ email: phone.includes("@") ? phone : `${phone}@example.com` }],
+            subject: "🌿 Thank You for Reaching Out - Ghotul Homestays",
+            htmlContent: `
+      <div style="font-family:Segoe UI;background:#fffaf3;padding:30px;text-align:center;">
+        <h2 style="color:#8B3B0F;">Thank you, ${name}!</h2>
+        <p>We’ve received your inquiry and will contact you shortly.</p>
+        <a href="https://ghotulstays.com" style="background:#8B3B0F;color:#fff;padding:10px 20px;text-decoration:none;border-radius:8px;">Visit Website</a>
+      </div>`,
+        };
+
+        const [ownerRes, userRes] = await Promise.all([
+            fetch("https://api.brevo.com/v3/smtp/email", {
+                method: "POST",
+                headers: {
+                    accept: "application/json",
+                    "api-key": BREVO_API_KEY,
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(ownerBody),
+            }),
+            fetch("https://api.brevo.com/v3/smtp/email", {
+                method: "POST",
+                headers: {
+                    accept: "application/json",
+                    "api-key": BREVO_API_KEY,
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(userBody),
+            }),
+        ]);
+
+        const ownerResult = await ownerRes.json();
+        const userResult = await userRes.json();
+
+        console.log("✅ Owner email:", ownerResult);
+        console.log("✅ User email:", userResult);
+
+        res.status(200).json({ success: true, message: "Inquiry sent successfully ✅" });
+    } catch (err: any) {
+        console.error("❌ Error in landingQuery:", err);
+        res.status(500).json({ success: false, message: "Server error ❌" });
+    }
+};

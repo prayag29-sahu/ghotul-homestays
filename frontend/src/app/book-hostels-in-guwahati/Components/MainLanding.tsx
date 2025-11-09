@@ -615,59 +615,59 @@
 //     }, [rooms.length]);
 
 //     // 🔸 Modal State
-//     const [openModal, setOpenModal] = useState(false);
-//     const [form, setForm] = useState({
-//         name: "",
-//         phone: "",
-//         roomType: "",
-//         persons: 1,
-//         message: "",
-//     });
-//     const [status, setStatus] = useState<
-//         "idle" | "sending" | "success" | "error"
-//     >("idle");
-//     const [showRoomSuggestions, setShowRoomSuggestions] = useState(false);
+// const [openModal, setOpenModal] = useState(false);
+// const [form, setForm] = useState({
+//     name: "",
+//     phone: "",
+//     roomType: "",
+//     persons: 1,
+//     message: "",
+// });
+// const [status, setStatus] = useState<
+//     "idle" | "sending" | "success" | "error"
+// >("idle");
+// const [showRoomSuggestions, setShowRoomSuggestions] = useState(false);
 
-//     const submitForm = useCallback(
-//         async (e?: React.FormEvent) => {
-//             e?.preventDefault();
-//             if (!form.name || !form.phone) return;
-//             setStatus("sending");
-//             try {
-//                 const res = await fetch("/api/landingQuery", {
-//                     method: "POST",
-//                     headers: { "Content-Type": "application/json" },
-//                     body: JSON.stringify(form),
-//                 });
-//                 const data = await res.json();
-//                 if (data.success) {
-//                     setStatus("success");
-//                     setTimeout(() => {
-//                         setOpenModal(false);
-//                         setForm({ name: "", phone: "", roomType: "", persons: 1, message: "" });
-//                         setStatus("idle");
-//                     }, 1000);
-//                 } else setStatus("error");
-//             } catch {
-//                 setStatus("error");
-//             }
-//         },
-//         [form]
-//     );
+// const submitForm = useCallback(
+//     async (e?: React.FormEvent) => {
+//         e?.preventDefault();
+//         if (!form.name || !form.phone) return;
+//         setStatus("sending");
+//         try {
+//             const res = await fetch("/api/landingQuery", {
+//                 method: "POST",
+//                 headers: { "Content-Type": "application/json" },
+//                 body: JSON.stringify(form),
+//             });
+//             const data = await res.json();
+//             if (data.success) {
+//                 setStatus("success");
+//                 setTimeout(() => {
+//                     setOpenModal(false);
+//                     setForm({ name: "", phone: "", roomType: "", persons: 1, message: "" });
+//                     setStatus("idle");
+//                 }, 1000);
+//             } else setStatus("error");
+//         } catch {
+//             setStatus("error");
+//         }
+//     },
+//     [form]
+// );
 
-//     const booking = useCallback((roomId: string): void => {
-//         if (roomId === "5") roomId = "6";
-//         window.location.href = `/rooms/${roomId}`;
-//     }, []);
+// const booking = useCallback((roomId: string): void => {
+//     if (roomId === "5") roomId = "6";
+//     window.location.href = `/rooms/${roomId}`;
+// }, []);
 
-//     // 🔸 Escape key closes modal
-//     useEffect(() => {
-//         const handleKey = (e: KeyboardEvent) => {
-//             if (e.key === "Escape") setOpenModal(false);
-//         };
-//         document.addEventListener("keydown", handleKey);
-//         return () => document.removeEventListener("keydown", handleKey);
-//     }, []);
+// // 🔸 Escape key closes modal
+// useEffect(() => {
+//     const handleKey = (e: KeyboardEvent) => {
+//         if (e.key === "Escape") setOpenModal(false);
+//     };
+//     document.addEventListener("keydown", handleKey);
+//     return () => document.removeEventListener("keydown", handleKey);
+// }, []);
 
 //     return (
 //         <main className="pt-[86px]" id="main">
@@ -873,163 +873,163 @@
 //                 </div>
 //             </section>
 
-//             {/* CALLBACK MODAL */}
-//             {openModal && (
-//                 <div
-//                     className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-2 sm:p-6 overflow-y-auto"
-//                     role="dialog"
-//                     aria-modal="true"
-//                     aria-label="Callback form"
-//                 >
-//                     <motion.div
-//                         initial={{ scale: 0.85, opacity: 0 }}
-//                         animate={{ scale: 1, opacity: 1 }}
-//                         exit={{ scale: 0.8, opacity: 0 }}
-//                         transition={{ type: "spring", stiffness: 200, damping: 20 }}
-//                         className="relative bg-gradient-to-br from-[#fffaf3] to-white rounded-2xl shadow-2xl w-full max-w-sm sm:max-w-md p-4 sm:p-6 border border-[#8B3B0F]/20 overflow-hidden"
-//                     >
-//                         <button
-//                             onClick={() => setOpenModal(false)}
-//                             aria-label="Close callback form"
-//                             className="absolute top-2 right-3 text-gray-600 hover:text-[#8B3B0F] text-2xl transition-all"
-//                         >
-//                             ✕
-//                         </button>
+// {/* CALLBACK MODAL */}
+// {openModal && (
+//     <div
+//         className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-2 sm:p-6 overflow-y-auto"
+//         role="dialog"
+//         aria-modal="true"
+//         aria-label="Callback form"
+//     >
+//         <motion.div
+//             initial={{ scale: 0.85, opacity: 0 }}
+//             animate={{ scale: 1, opacity: 1 }}
+//             exit={{ scale: 0.8, opacity: 0 }}
+//             transition={{ type: "spring", stiffness: 200, damping: 20 }}
+//             className="relative bg-gradient-to-br from-[#fffaf3] to-white rounded-2xl shadow-2xl w-full max-w-sm sm:max-w-md p-4 sm:p-6 border border-[#8B3B0F]/20 overflow-hidden"
+//         >
+//             <button
+//                 onClick={() => setOpenModal(false)}
+//                 aria-label="Close callback form"
+//                 className="absolute top-2 right-3 text-gray-600 hover:text-[#8B3B0F] text-2xl transition-all"
+//             >
+//                 ✕
+//             </button>
 
-//                         <div className="text-center mb-5 mt-2">
-//                             <h3 className="text-xl sm:text-2xl font-bold text-[#8B3B0F] mb-1">
-//                                 Get a <span className="text-[#d97706]">Callback</span>
-//                             </h3>
-//                             <p className="text-xs sm:text-sm text-gray-600">
-//                                 We’ll get back to you within{" "}
-//                                 <span className="font-semibold">30 minutes</span>.
-//                             </p>
-//                         </div>
+//             <div className="text-center mb-5 mt-2">
+//                 <h3 className="text-xl sm:text-2xl font-bold text-[#8B3B0F] mb-1">
+//                     Get a <span className="text-[#d97706]">Callback</span>
+//                 </h3>
+//                 <p className="text-xs sm:text-sm text-gray-600">
+//                     We’ll get back to you within{" "}
+//                     <span className="font-semibold">30 minutes</span>.
+//                 </p>
+//             </div>
 
-//                         <form onSubmit={submitForm} className="space-y-3 sm:space-y-4">
-//                             {/* Name */}
-//                             <label className="block text-sm font-medium text-gray-700">
-//                                 Name
-//                                 <input
-//                                     required
-//                                     value={form.name}
-//                                     onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-//                                     placeholder="Full Name*"
-//                                     className="mt-1 w-full p-2 sm:p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none text-sm"
-//                                 />
-//                             </label>
+//             <form onSubmit={submitForm} className="space-y-3 sm:space-y-4">
+//                 {/* Name */}
+//                 <label className="block text-sm font-medium text-gray-700">
+//                     Name
+//                     <input
+//                         required
+//                         value={form.name}
+//                         onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+//                         placeholder="Full Name*"
+//                         className="mt-1 w-full p-2 sm:p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none text-sm"
+//                     />
+//                 </label>
 
-//                             {/* Phone */}
-//                             <label className="block text-sm font-medium text-gray-700">
-//                                 Phone
-//                                 <input
-//                                     required
-//                                     value={form.phone}
-//                                     onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
-//                                     placeholder="Phone Number*"
-//                                     className="mt-1 w-full p-2 sm:p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none text-sm"
-//                                 />
-//                             </label>
+//                 {/* Phone */}
+//                 <label className="block text-sm font-medium text-gray-700">
+//                     Phone
+//                     <input
+//                         required
+//                         value={form.phone}
+//                         onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
+//                         placeholder="Phone Number*"
+//                         className="mt-1 w-full p-2 sm:p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none text-sm"
+//                     />
+//                 </label>
 
-//                             {/* Room Type */}
-//                             <label className="block text-sm font-medium text-gray-700 relative">
-//                                 Room Type
-//                                 <input
-//                                     type="text"
-//                                     value={form.roomType}
-//                                     onChange={(e) => {
-//                                         const v = e.target.value;
-//                                         setForm((f) => ({ ...f, roomType: v }));
-//                                         setShowRoomSuggestions(v.length > 0);
-//                                     }}
-//                                     onFocus={() => setShowRoomSuggestions(true)}
-//                                     placeholder="Select Room Type*"
-//                                     className="mt-1 w-full p-2 sm:p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none text-sm"
-//                                 />
-//                                 {showRoomSuggestions && (
-//                                     <div className="absolute z-50 w-full bg-white border border-[#8B3B0F]/20 rounded-md shadow-md mt-1 max-h-36 overflow-auto">
-//                                         {["Dorm", "Private", "Suite"]
-//                                             .filter((t) =>
-//                                                 t.toLowerCase().includes(form.roomType.toLowerCase())
-//                                             )
-//                                             .map((t) => (
-//                                                 <div
-//                                                     key={t}
-//                                                     onClick={() => {
-//                                                         setForm((f) => ({ ...f, roomType: t }));
-//                                                         setShowRoomSuggestions(false);
-//                                                     }}
-//                                                     className="px-3 py-2 hover:bg-[#8B3B0F]/10 cursor-pointer text-gray-700"
-//                                                 >
-//                                                     {t}
-//                                                 </div>
-//                                             ))}
+//                 {/* Room Type */}
+//                 <label className="block text-sm font-medium text-gray-700 relative">
+//                     Room Type
+//                     <input
+//                         type="text"
+//                         value={form.roomType}
+//                         onChange={(e) => {
+//                             const v = e.target.value;
+//                             setForm((f) => ({ ...f, roomType: v }));
+//                             setShowRoomSuggestions(v.length > 0);
+//                         }}
+//                         onFocus={() => setShowRoomSuggestions(true)}
+//                         placeholder="Select Room Type*"
+//                         className="mt-1 w-full p-2 sm:p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none text-sm"
+//                     />
+//                     {showRoomSuggestions && (
+//                         <div className="absolute z-50 w-full bg-white border border-[#8B3B0F]/20 rounded-md shadow-md mt-1 max-h-36 overflow-auto">
+//                             {["Dorm", "Private", "Suite"]
+//                                 .filter((t) =>
+//                                     t.toLowerCase().includes(form.roomType.toLowerCase())
+//                                 )
+//                                 .map((t) => (
+//                                     <div
+//                                         key={t}
+//                                         onClick={() => {
+//                                             setForm((f) => ({ ...f, roomType: t }));
+//                                             setShowRoomSuggestions(false);
+//                                         }}
+//                                         className="px-3 py-2 hover:bg-[#8B3B0F]/10 cursor-pointer text-gray-700"
+//                                     >
+//                                         {t}
 //                                     </div>
-//                                 )}
-//                             </label>
+//                                 ))}
+//                         </div>
+//                     )}
+//                 </label>
 
-//                             {/* Guests */}
-//                             <label className="block text-sm font-medium text-gray-700">
-//                                 Number of Guests
-//                                 <input
-//                                     type="number"
-//                                     min={1}
-//                                     value={form.persons}
-//                                     onChange={(e) =>
-//                                         setForm((f) => ({ ...f, persons: Number(e.target.value) }))
-//                                     }
-//                                     placeholder="No. of Guests*"
-//                                     className="mt-1 w-full p-2 sm:p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none text-sm"
-//                                 />
-//                             </label>
+//                 {/* Guests */}
+//                 <label className="block text-sm font-medium text-gray-700">
+//                     Number of Guests
+//                     <input
+//                         type="number"
+//                         min={1}
+//                         value={form.persons}
+//                         onChange={(e) =>
+//                             setForm((f) => ({ ...f, persons: Number(e.target.value) }))
+//                         }
+//                         placeholder="No. of Guests*"
+//                         className="mt-1 w-full p-2 sm:p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none text-sm"
+//                     />
+//                 </label>
 
-//                             {/* Message */}
-//                             <label className="block text-sm font-medium text-gray-700">
-//                                 Message
-//                                 <textarea
-//                                     value={form.message}
-//                                     onChange={(e) =>
-//                                         setForm((f) => ({ ...f, message: e.target.value }))
-//                                     }
-//                                     rows={3}
-//                                     placeholder="Message or query..."
-//                                     className="mt-1 w-full p-2 sm:p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none text-sm"
-//                                 />
-//                             </label>
+//                 {/* Message */}
+//                 <label className="block text-sm font-medium text-gray-700">
+//                     Message
+//                     <textarea
+//                         value={form.message}
+//                         onChange={(e) =>
+//                             setForm((f) => ({ ...f, message: e.target.value }))
+//                         }
+//                         rows={3}
+//                         placeholder="Message or query..."
+//                         className="mt-1 w-full p-2 sm:p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none text-sm"
+//                     />
+//                 </label>
 
-//                             <motion.button
-//                                 type="submit"
-//                                 whileTap={{ scale: 0.95 }}
-//                                 whileHover={{ scale: 1.03 }}
-//                                 disabled={status === "sending"}
-//                                 className="w-full bg-[#8B3B0F] hover:bg-[#A34717] text-white py-2 sm:py-3 rounded-full font-semibold text-sm sm:text-base transition-all shadow-md hover:shadow-lg"
-//                             >
-//                                 {status === "sending"
-//                                     ? "Sending..."
-//                                     : status === "success"
-//                                         ? "Sent Successfully ✅"
-//                                         : "Request Callback"}
-//                             </motion.button>
+//                 <motion.button
+//                     type="submit"
+//                     whileTap={{ scale: 0.95 }}
+//                     whileHover={{ scale: 1.03 }}
+//                     disabled={status === "sending"}
+//                     className="w-full bg-[#8B3B0F] hover:bg-[#A34717] text-white py-2 sm:py-3 rounded-full font-semibold text-sm sm:text-base transition-all shadow-md hover:shadow-lg"
+//                 >
+//                     {status === "sending"
+//                         ? "Sending..."
+//                         : status === "success"
+//                             ? "Sent Successfully ✅"
+//                             : "Request Callback"}
+//                 </motion.button>
 
-//                             {status === "error" && (
-//                                 <p className="text-sm text-red-600">Failed to send inquiry ❌</p>
-//                             )}
+//                 {status === "error" && (
+//                     <p className="text-sm text-red-600">Failed to send inquiry ❌</p>
+//                 )}
 
-//                             <div className="text-center text-xs sm:text-sm text-gray-700 mt-3">
-//                                 Prefer instant query?{" "}
-//                                 <a
-//                                     href="https://wa.me/919365737060"
-//                                     target="_blank"
-//                                     rel="noreferrer"
-//                                     className="font-semibold text-[#8B3B0F] hover:text-[#25D366] underline underline-offset-2 transition-colors"
-//                                 >
-//                                     Chat on WhatsApp <span className="font-medium">+91 9365737060</span>
-//                                 </a>
-//                             </div>
-//                         </form>
-//                     </motion.div>
+//                 <div className="text-center text-xs sm:text-sm text-gray-700 mt-3">
+//                     Prefer instant query?{" "}
+//                     <a
+//                         href="https://wa.me/919365737060"
+//                         target="_blank"
+//                         rel="noreferrer"
+//                         className="font-semibold text-[#8B3B0F] hover:text-[#25D366] underline underline-offset-2 transition-colors"
+//                     >
+//                         Chat on WhatsApp <span className="font-medium">+91 9365737060</span>
+//                     </a>
 //                 </div>
-//             )}
+//             </form>
+//         </motion.div>
+//     </div>
+// )}
 //         </main>
 //     );
 // }
@@ -1043,11 +1043,13 @@
 
 "use client";
 
-import React, { useEffect,  useState, useCallback, useMemo } from "react";
+import React, { useEffect, useState, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Slider from "./HeroCarousel";
 import ReviewScroller from "./StateSection";
 import Image from "next/image";
+
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
 
 // ✅ Memoize static data (prevents re-rendering)
 const ROOM_DATA = [
@@ -1066,9 +1068,7 @@ export default function MainLanding() {
 
     const [index, setIndex] = useState(0);
     const [roomIndex, setRoomIndex] = useState(0);
-    const [openModal, setOpenModal] = useState(false);
-    const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
-    const [form, setForm] = useState({ name: "", phone: "", roomType: "", persons: 1, message: "" });
+
     // const [showRoomSuggestions, setShowRoomSuggestions] = useState(false);
     // const autoplayRef = useRef<number | null>(null);
 
@@ -1102,12 +1102,26 @@ export default function MainLanding() {
     }, []);
 
     // 🔹 Booking
-    const booking = useCallback((roomId: string) => {
+
+    const booking = useCallback((roomId: string): void => {
         if (roomId === "5") roomId = "6";
         window.location.href = `/rooms/${roomId}`;
     }, []);
 
-    // 🔹 Form Submit
+    // 🔸 submit form modal
+    const [openModal, setOpenModal] = useState(false);
+    const [showRoomSuggestions, setShowRoomSuggestions] = useState(false);
+    const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+
+    const [form, setForm] = useState({
+        name: "",
+        phone: "",
+        roomType: "",
+        persons: 1,
+        message: "",
+    });
+
+    // 🧠 Submit Logic
     const submitForm = useCallback(
         async (e?: React.FormEvent) => {
             e?.preventDefault();
@@ -1115,26 +1129,39 @@ export default function MainLanding() {
             setStatus("sending");
 
             try {
-                const res = await fetch("/api/landingQuery", {
+                const res = await fetch(`${baseUrl}/api/landingQuery/sendLandingInquiry`, { 
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(form),
                 });
+
                 const data = await res.json();
                 if (data.success) {
                     setStatus("success");
                     setTimeout(() => {
-                        setOpenModal(false);
                         setForm({ name: "", phone: "", roomType: "", persons: 1, message: "" });
                         setStatus("idle");
-                    }, 1000);
-                } else setStatus("error");
-            } catch {
+                        setOpenModal(false);
+                    }, 1200);
+                } else {
+                    setStatus("error");
+                }
+            } catch (error) {
+                console.error("❌ Error:", error);
                 setStatus("error");
             }
         },
         [form]
     );
+
+    // 🔸 Escape key closes modal
+    useEffect(() => {
+        const handleKey = (e: KeyboardEvent) => {
+            if (e.key === "Escape") setOpenModal(false);
+        };
+        document.addEventListener("keydown", handleKey);
+        return () => document.removeEventListener("keydown", handleKey);
+    }, []);
 
     return (
         <main className="pt-[86px]" id="main">
@@ -1256,60 +1283,113 @@ export default function MainLanding() {
             {/* 📞 CALLBACK MODAL */}
             <AnimatePresence>
                 {openModal && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.25 }}
-                        className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto"
+                    <div
+                        className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Callback form"
                     >
                         <motion.div
                             initial={{ scale: 0.85, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
                             exit={{ scale: 0.8, opacity: 0 }}
-                            transition={{ type: "spring", stiffness: 200, damping: 20 }}
-                            className="relative bg-gradient-to-br from-[#fffaf3] to-white rounded-2xl shadow-2xl w-full max-w-sm sm:max-w-md p-5 border border-[#8B3B0F]/20"
+                            transition={{ type: "spring", stiffness: 220, damping: 20 }}
+                            className="relative bg-gradient-to-br from-[#fffaf3] to-white rounded-2xl shadow-2xl w-full max-w-md p-6 border border-[#8B3B0F]/20"
                         >
                             <button
                                 onClick={() => setOpenModal(false)}
-                                className="absolute top-2 right-3 text-gray-600 hover:text-[#8B3B0F] text-2xl"
+                                aria-label="Close callback form"
+                                className="absolute top-2 right-3 text-gray-600 hover:text-[#8B3B0F] text-2xl transition-all"
                             >
                                 ✕
                             </button>
 
-                            <form onSubmit={submitForm} className="space-y-3 sm:space-y-4 mt-5">
-                                <input
-                                    required
-                                    value={form.name}
-                                    onChange={(e) => setForm({ ...form, name: e.target.value })}
-                                    placeholder="Full Name*"
-                                    className="w-full p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none text-sm"
-                                />
-                                <input
-                                    required
-                                    value={form.phone}
-                                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                                    placeholder="Phone Number*"
-                                    className="w-full p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none text-sm"
-                                />
-                                <textarea
-                                    value={form.message}
-                                    onChange={(e) => setForm({ ...form, message: e.target.value })}
-                                    rows={3}
-                                    placeholder="Message..."
-                                    className="w-full p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none text-sm"
-                                />
+                            <div className="text-center mb-5 mt-2">
+                                <h3 className="text-2xl font-bold text-[#8B3B0F] mb-1">
+                                    Get a <span className="text-[#d97706]">Callback</span>
+                                </h3>
+                                <p className="text-sm text-gray-600">
+                                    We’ll get back to you within <b>30 minutes</b>.
+                                </p>
+                            </div>
+
+                            <form onSubmit={submitForm} className="space-y-3">
+                                <label className="block text-sm font-medium text-gray-700">
+                                    Name
+                                    <input
+                                        required
+                                        value={form.name}
+                                        onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+                                        placeholder="Full Name*"
+                                        className="mt-1 w-full p-2 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/40 outline-none"
+                                    />
+                                </label>
+
+                                <label className="block text-sm font-medium text-gray-700">
+                                    Phone
+                                    <input
+                                        required
+                                        value={form.phone}
+                                        onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
+                                        placeholder="Phone Number*"
+                                        className="mt-1 w-full p-2 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/40 outline-none"
+                                    />
+                                </label>
+
+                                <label className="block text-sm font-medium text-gray-700">
+                                    Room Type
+                                    <input
+                                        value={form.roomType}
+                                        onChange={(e) => setForm((f) => ({ ...f, roomType: e.target.value }))}
+                                        placeholder="Room Type (optional)"
+                                        className="mt-1 w-full p-2 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/40 outline-none"
+                                    />
+                                </label>
+
+                                <label className="block text-sm font-medium text-gray-700">
+                                    Guests
+                                    <input
+                                        type="number"
+                                        min={1}
+                                        value={form.persons}
+                                        onChange={(e) =>
+                                            setForm((f) => ({ ...f, persons: Number(e.target.value) }))
+                                        }
+                                        className="mt-1 w-full p-2 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/40 outline-none"
+                                    />
+                                </label>
+
+                                <label className="block text-sm font-medium text-gray-700">
+                                    Message
+                                    <textarea
+                                        rows={3}
+                                        value={form.message}
+                                        onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+                                        placeholder="Your message or query..."
+                                        className="mt-1 w-full p-2 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/40 outline-none"
+                                    />
+                                </label>
+
                                 <motion.button
+                                    type="submit"
                                     whileTap={{ scale: 0.95 }}
                                     whileHover={{ scale: 1.03 }}
                                     disabled={status === "sending"}
-                                    className="w-full bg-[#8B3B0F] hover:bg-[#A34717] text-white py-3 rounded-full font-semibold text-sm sm:text-base"
+                                    className="w-full bg-[#8B3B0F] hover:bg-[#A34717] text-white py-2 rounded-full font-semibold shadow-md transition-all"
                                 >
-                                    {status === "sending" ? "Sending..." : status === "success" ? "Sent ✅" : "Request Callback"}
+                                    {status === "sending"
+                                        ? "Sending..."
+                                        : status === "success"
+                                            ? "Sent ✅"
+                                            : "Request Callback"}
                                 </motion.button>
+
+                                {status === "error" && (
+                                    <p className="text-sm text-red-600">Failed to send inquiry ❌</p>
+                                )}
                             </form>
                         </motion.div>
-                    </motion.div>
+                    </div>
                 )}
             </AnimatePresence>
         </main>
