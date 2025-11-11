@@ -372,7 +372,6 @@ export default function Footer() {
     <footer className="bg-[#151414] pb-16 text-gray-300">
       {/* Contact / Info Section */}
       <div className="max-w-[1540px] mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
-        {/* Address & Socials */}
         <div>
           <Image
             src="/Images/ghotul-logo.png"
