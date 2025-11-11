@@ -373,14 +373,14 @@ export default function Footer() {
       {/* Contact / Info Section */}
       <div className="max-w-[1540px] mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
         <div>
-          <Image
+          {/* <Image
             src="/Images/ghotul-logo.png"
             alt="Ghotul Logo"
             width={50}
             height={50}
             fetchPriority="high"
             className="mb-4"
-          />
+          /> */}
           <address className="not-italic text-gray-400 text-sm mb-6 space-y-2">
             <p>
               <span className="text-white font-semibold">
