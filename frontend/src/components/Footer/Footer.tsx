@@ -424,25 +424,6 @@ export default function Footer() {
             <p>👩‍💼 Front Desk Hours: 9:00 AM – 10:00 PM</p>
           </address>
           <div className="flex space-x-4 mt-4">
-            {/* <Link
-              href="https://www.facebook.com/share/1az82PR2Dx/ "
-              className="bg-[#3B5998] p-2 rounded-full text-white flex items-center justify-center"
-            >
-              <FaFacebookF />
-            </Link>
-
-            <Link
-              href="https://wa.me/919365737060"
-              className="bg-[#25D366] p-2 rounded-full text-white flex items-center justify-center"
-            >
-              <FaWhatsapp />
-            </Link>
-            <Link
-              href="https://instagram.com/ghotulstays"
-              className="bg-[#C13584] p-2 rounded-full text-white flex items-center justify-center"
-            >
-              <FaInstagram />
-            </Link> */}
             <a
               href="https://www.facebook.com/share/1az82PR2Dx/"
               target="_blank"
