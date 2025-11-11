@@ -55,6 +55,7 @@ import "./globals.css";
 import { AuthProvider } from "../authContext";
 import LayoutWithAuth from "../app/LayoutWithAuth"; // ✅ client component
 
+
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
@@ -70,7 +71,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-     <head>
+      <head>
         {/* ✅ GTM Script (Manual Safe Version) */}
         <script
           dangerouslySetInnerHTML={{
@@ -90,7 +91,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KTKD63X5"
           height="0" width="0" style={{ display: "none", visibility: "hidden" }}></iframe></noscript>
         <AuthProvider>
-          <LayoutWithAuth>{children}</LayoutWithAuth>
+          <LayoutWithAuth>
+            {children}
+          </LayoutWithAuth>
         </AuthProvider>
       </body>
     </html>
