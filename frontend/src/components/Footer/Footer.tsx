@@ -499,12 +499,8 @@ export default function Footer() {
             >
               About Us
             </Link>
-
-
             <Link
               href="/FAQ"
-
-
             >
               FAQ
             </Link>
