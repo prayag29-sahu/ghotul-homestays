@@ -475,8 +475,6 @@ export default function Footer() {
            
             <Link
               href="/Destinations"
-
-
             >
               Destinations
             </Link>
