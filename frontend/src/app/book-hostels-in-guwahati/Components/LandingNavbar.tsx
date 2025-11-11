@@ -860,6 +860,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { User, signOut } from "firebase/auth";
 import { auth } from "@/firebase/client";
+import "./landing.css"
 import { useRouter } from "next/navigation";
 import {
     ChevronDownIcon,

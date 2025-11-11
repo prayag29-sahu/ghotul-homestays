@@ -1,4 +1,4 @@
-/* @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap'); */
+
 @import "tailwindcss";
 @tailwind base;
 @tailwind components;
@@ -39,21 +39,7 @@ nextjs-portal {
   background-color: #fdf9f3;
 }
 
-@keyframes spacing {
-  0% {
-    letter-spacing: 0em;
-    opacity: 0;
-  }
 
-  50% {
-    opacity: 1;
-  }
-
-  100% {
-    letter-spacing: 0.3em;
-    opacity: 1;
-  }
-}
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(20px) scale(0.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
@@ -240,10 +226,6 @@ nextjs-portal {
   background-repeat: no-repeat;
 }
 
-/* nice card shadow */
-.gh-card {
-  box-shadow: 0 6px 24px rgba(165, 94, 30, 0.08), 0 2px 6px rgba(165,94,30,0.06);
-}
 
 /* mobile single-line form - small inputs inline */
 @media (max-width: 640px) {
@@ -257,103 +239,10 @@ nextjs-portal {
 
 
 
-@keyframes gradient-move {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.navbar-glow header {
-  box-shadow: 0 0 20px rgba(139, 59, 15, 0.4);
-  transition: box-shadow 0.4s ease;
-}
-
-/* 
-@keyframes gradient-flow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.animate-gradient-flow {
-  animation: gradient-flow 8s ease infinite;
-}
-.bg-gradient-move {
- background: linear-gradient(270deg, #8B3B0F, #C46B1A, #E6B673, #F4E4C1);
-  background: linear-gradient(270deg, #7B3A15, #B76F3A, #E0B97D, #FFF2E1);
-  background-size: 800% 800%;
-  animation: gradient-move 15s ease infinite;
-} */
-.bg-ghotul-gradient {
-  background: linear-gradient(270deg, #7B3A15, #B76F3A, #E0B97D, #FFF2E1);
-  background-size: 250% 250%;
-  animation: gradient-flow 10s ease infinite;
-}
-
-@keyframes gradient-flow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-@keyframes pulseRing {
-  0% {
-    transform: scale(1);
-    opacity: 0.6;
-  }
-  50% {
-    transform: scale(1.1);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1);
-    opacity: 0.6;
-  }
-}
 
 
 
-@keyframes borderFlow {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
 
-/* Mask trick to make animated border look hollow */
-.border-mask {
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
 
-.animate-goldenBorder::before {
-  content: "";
-}
 
-.animate-borderFlow {
-  animation: borderFlow 3s linear infinite;
-}
+

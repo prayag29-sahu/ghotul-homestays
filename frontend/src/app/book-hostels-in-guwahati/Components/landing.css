@@ -1,0 +1,35 @@
+/* Mask trick to make animated border look hollow */
+.border-mask {
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+.animate-goldenBorder::before {
+    content: "";
+}
+
+.animate-borderFlow {
+    animation: borderFlow 3s linear infinite;
+}
+
+
+@keyframes borderFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.bg-ghotul-gradient {
+    background: linear-gradient(270deg, #7B3A15, #B76F3A, #E0B97D, #FFF2E1);
+    background-size: 250% 250%;
+    animation: gradient-flow 10s ease infinite;
+}

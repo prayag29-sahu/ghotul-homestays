@@ -397,6 +397,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FaGoogle, FaHotel, FaUserFriends, FaStar } from "react-icons/fa";
 import { MdVerified } from "react-icons/md";
 import Image from "next/image";
+import "./landing.css"
 import React, { useState, useMemo, useEffect, useRef } from "react";
 
 type Review = {
