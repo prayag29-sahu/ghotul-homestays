@@ -618,7 +618,6 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Copyright */}
       <div className="bg-[#202020] py-6">
         <div className="max-w-[1540px] mx-auto flex flex-col md:flex-row justify-between items-center px-6 text-sm text-gray-200">
           <p className="text-center md:text-left">
