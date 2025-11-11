@@ -472,9 +472,7 @@ export default function Footer() {
             <li>
               <Link href="/blogs">Blogs</Link>
             </li>
-            {/* <li>
-              <Link href="/Eventss">Events</Link>
-            </li> */}
+           
             <Link
               href="/Destinations"
 
