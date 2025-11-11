@@ -472,7 +472,7 @@ export default function Footer() {
             <li>
               <Link href="/blogs">Blogs</Link>
             </li>
-           
+
             <Link
               href="/Destinations"
             >
@@ -522,7 +522,7 @@ export default function Footer() {
               Do not miss to subscribe to our new feeds. Kindly fill the form below.
             </p>
 
-           
+
             <form
               onSubmit={handleSubmit}
               className="flex w-full max-w-md mx-auto"
@@ -662,10 +662,7 @@ export default function Footer() {
       {/* Scroll to top button */}
       {showButton && (
         <button
-          className="fixed bottom-20 sm:bottom-10 right-4 z-50 w-10 h-10 
-                     bg-[#8B3B0F] text-white rounded-full flex items-center justify-center
-                     shadow-lg hover:bg-[#C9824A] hover:scale-110 
-                     transition-all duration-300 ease-in-out backdrop-blur-sm"
+          className="fixed bottom-20 sm:bottom-10 right-4 z-50 w-10 h-10  bg-[#8B3B0F] text-white rounded-full flex items-center justify-center shadow-lg hover:bg-[#C9824A] hover:scale-110  transition-all duration-300 ease-in-out backdrop-blur-sm"
           aria-label="Scroll to top"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         >
@@ -978,9 +975,9 @@ export default function Footer() {
 //           initial={{ opacity: 0 }}
 //           animate={{ opacity: 1 }}
 //           transition={{ duration: 0.3 }}
-//           className="fixed bottom-20 sm:bottom-10 right-4 z-50 w-10 h-10 
+//           className="fixed bottom-20 sm:bottom-10 right-4 z-50 w-10 h-10
 //                      bg-[#E6B326] text-[#141313] rounded-full flex items-center justify-center
-//                      shadow-[0_0_20px_rgba(230,179,38,0.5)] hover:scale-110 
+//                      shadow-[0_0_20px_rgba(230,179,38,0.5)] hover:scale-110
 //                      transition-all duration-300 ease-in-out"
 //           aria-label="Scroll to top"
 //           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
