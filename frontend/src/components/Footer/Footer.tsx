@@ -379,6 +379,7 @@ export default function Footer() {
             alt="Ghotul Logo"
             width={50}
             height={50}
+            fetchPriority="high"
             className="mb-4"
           />
           <address className="not-italic text-gray-400 text-sm mb-6 space-y-2">
