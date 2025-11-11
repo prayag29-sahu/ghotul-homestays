@@ -522,25 +522,7 @@ export default function Footer() {
               Do not miss to subscribe to our new feeds. Kindly fill the form below.
             </p>
 
-            {/* ✅ Working Email Notify Form */}
-            {/* <form onSubmit={handleSubmit} className="flex w-full max-w-md mx-auto">
-              <input
-                type="email"
-                placeholder="Email Address"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="flex-1 px-4 py-3 bg-[#2E2E2E] text-white text-sm rounded-l focus:outline-none"
-              />
-              <button
-                aria-label="Email send"
-                type="submit"
-                disabled={status === "sending"}
-                className="bg-[#A34717] px-4 flex items-center justify-center rounded-r hover:bg-[#8d3b13] transition"
-              >
-                <FaTelegramPlane className="text-white text-xl -rotate-6" />
-              </button>
-            </form> */}
+           
             <form
               onSubmit={handleSubmit}
               className="flex w-full max-w-md mx-auto"
