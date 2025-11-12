@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import Table from "./components/Table";
+import "../book-hostels-in-guwahati/Components/landing.css"
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
 
@@ -30,8 +31,11 @@ export default function MarketingDashboard() {
     );
 
     return (
-        
-        <div className="min-h-screen bg-[#fffaf3] px-3 sm:px-6 py-6 mt-20">
+        <>
+        <div className="h-20 w-full bg-ghotul-gradient">
+
+        </div>
+        <div className="min-h-screen bg-[#fffaf3] px-3 sm:px-6 py-6 ">
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
                 <h1 className="text-xl sm:text-2xl font-bold text-[#8B3B0F]">
@@ -53,5 +57,6 @@ export default function MarketingDashboard() {
             {/* Table */}
             <Table data={filtered} />
         </div>
+        </>
     );
 }
