@@ -60,7 +60,7 @@ export default function Table({ data }: { data: any[] }) {
                                     key={idx}
                                     className="border-b hover:bg-[#fff5eb] transition-colors duration-200"
                                 >
-                                    <td className="py-2 px-4">{item.name}</td>
+                                    <td className="py-2 px-4 text-xl">{item.name}</td>
                                     <td className="py-2 px-4">{item.phone}</td>
                                     <td className="py-2 px-4">{item.roomType || "—"}</td>
                                     <td className="py-2 px-4">{item.persons}</td>
@@ -69,17 +69,6 @@ export default function Table({ data }: { data: any[] }) {
                                     </td>
                                     <td className="py-2 px-4 text-gray-500 text-xs">
                                         {new Date(item.createdAt).toLocaleString("en-IN")}
-                                    </td>
-                                    <td className="py-2 px-4 flex gap-2">
-                                        <button className="text-blue-600 hover:text-blue-800 text-sm font-medium">
-                                            View
-                                        </button>
-                                        <button className="text-green-600 hover:text-green-800 text-sm font-medium">
-                                            Send
-                                        </button>
-                                        <button className="text-red-600 hover:text-red-800 text-sm font-medium">
-                                            Delete
-                                        </button>
                                     </td>
                                 </tr>
                             ))
