@@ -663,6 +663,24 @@ export default function BottomNav() {
                 {/* 🎯 CTA Button */}
                 <AnimatePresence>
                     {showCTA && (
+                        // <motion.button
+                        //     key="cta"
+                        //     onClick={() => setOpenModal(true)}
+                        //     aria-label="Open callback request form"
+                        //     initial={{ opacity: 0, y: 20 }}
+                        //     animate={{ opacity: 1, y: 0 }}
+                        //     exit={{ opacity: 0, y: 20 }}
+                        //     transition={{ duration: 0.35, ease: "easeOut" }}
+                        //     whileHover={{
+                        //         scale: 1.1,
+                        //         backgroundColor: "#A04E1E",
+                        //         boxShadow: "0 0 45px rgba(230,179,38,0.8)",
+                        //     }}
+                        //     whileTap={{ scale: 0.96 }}
+                        //     className="relative flex items-center justify-center mr-7 px-7 py-3 sm:px-8 sm:py-3.5 rounded-full font-semibold text-white text-[0.95rem] sm:text-base bg-gradient-to-r from-[#A04E1E] via-[#C9824A] to-[#E6B326] shadow-[0_0_25px_rgba(230,179,38,0.5)] overflow-hidden group border border-[#FFD36A]/80 transition-all duration-500 ease-in-out"
+                        // >
+                        //     🎉 Unlock Exclusive Stay Deals!
+                        // </motion.button>
                         <motion.button
                             key="cta"
                             onClick={() => setOpenModal(true)}
@@ -677,20 +695,31 @@ export default function BottomNav() {
                                 boxShadow: "0 0 45px rgba(230,179,38,0.8)",
                             }}
                             whileTap={{ scale: 0.96 }}
-                            className="relative flex items-center justify-center mr-7 px-7 py-3 sm:px-8 sm:py-3.5 rounded-full font-semibold text-white text-[0.95rem] sm:text-base bg-gradient-to-r from-[#A04E1E] via-[#C9824A] to-[#E6B326] shadow-[0_0_25px_rgba(230,179,38,0.5)] overflow-hidden group border border-[#FFD36A]/80 transition-all duration-500 ease-in-out"
+                            className="
+    relative flex items-center justify-center
+    mr-7 px-3 sm:px-8 rounded-full font-semibold
+    text-white text-[0.9rem] sm:text-base
+    bg-gradient-to-r from-[#A04E1E] via-[#C9824A] to-[#E6B326]
+    shadow-[0_0_25px_rgba(230,179,38,0.5)]
+    border border-[#FFD36A]/80
+    transition-all duration-500 ease-in-out
+    h-10 sm:h-12   /* ✅ fixed height */
+    whitespace-nowrap overflow-hidden text-ellipsis /* ✅ no wrapping */
+  "
                         >
-                            🎉 Unlock Exclusive Stay Deals!
+                            👉 Unlock Exclusive Stay Deals!
                         </motion.button>
+
                     )}
                 </AnimatePresence>
 
                 {/* 📞 Floating Call Button */}
                 <motion.a
-                    href="tel:+919365737060"
+                    href="tel:+918016907367"
                     aria-label="Call Ghotul Homestays"
                     whileHover={{ scale: 1.2 }}
                     transition={{ type: "spring", stiffness: 180, damping: 12 }}
-                    className={`relative flex items-center justify-center cursor-pointer ${showCTA ? "left-0" : "left-40"
+                    className={`relative flex items-center justify-center cursor-pointer ${showCTA ? "left-0" : "left-33"
                         } p-4 sm:p-5 rounded-full border-2 border-[#E6B326] brown-bg shadow-[0_0_25px_#E6B326,0_0_50px_#C9824A,0_0_75px_#8B3B0F] text-[#fff8e1] transition-all duration-500 ease-in-out`}
                 >
                     <motion.div

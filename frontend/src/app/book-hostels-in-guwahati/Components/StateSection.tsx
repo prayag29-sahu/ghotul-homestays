@@ -481,9 +481,9 @@ export default function StatsSection() {
       {/* 🔹 Floating Stats Section (Infinite Scroll) */}
       <section
         ref={sectionRef}
-        className="w-full bg-gradient-to-b from-[#fefcf9] to-[#fffaf3] -mt-10 py-8 overflow-hidden"
+        className="w-full bg-gradient-to-b from-[#fefcf9] to-[#fffaf3] -mt-3 mb-5 overflow-hidden"
       >
-        <h2 className="text-center text-2xl sm:text-3xl font-bold text-[#8B3B0F] mb-3">
+        <h2 className="text-center text-2xl sm:text-2xl font-bold text-[#8B3B0F] mb-5">
           Trusted by Our Guests
         </h2>
 
@@ -535,8 +535,8 @@ export default function StatsSection() {
       </section>
 
       {/* 🔹 Reviews Section */}
-      <section className="relative bg-gradient-to-b from-[#fffaf3] to-[#fefcf9] py-10 pt-0 sm:py-14 overflow-hidden">
-        <h2 className="text-center text-2xl sm:text-3xl font-bold text-[#8B3B0F] mb-8 relative z-10">
+      <section className="relative bg-gradient-to-b from-[#fffaf3] to-[#fefcf9] py-8 pt-0 sm:py-14 overflow-hidden">
+        <h2 className="text-center text-2xl sm:text-3xl font-bold text-[#8B3B0F] mb-5 relative z-10">
           Guwahati’s <span className="text-[#C9824A]">Top-Rated</span> Hostel Stay
         </h2>
 

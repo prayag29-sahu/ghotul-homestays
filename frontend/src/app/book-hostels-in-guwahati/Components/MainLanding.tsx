@@ -1164,14 +1164,14 @@ export default function MainLanding() {
     }, []);
 
     return (
-        <main className="pt-[86px]" id="main">
+        <main className="pt-[86px] bg-gradient-to-b from-[#fffaf3] to-[#fefcf9]" id="main">
             {/* 🏞️ HERO SLIDER */}
             <section aria-label="Hero banner">
                 <Slider />
             </section>
 
             {/* 🧭 HERO TITLE + CTA */}
-            <section aria-labelledby="hero-heading" className="text-center py-8 bg-gradient-to-b from-[#fefcf9] to-[#fffaf3]">
+            <section aria-labelledby="hero-heading" className="text-center py-8 pt-3 bg-gradient-to-b from-[#fefcf9] to-[#fffaf3]">
                 <div className="px-3">
                     <h1
                         id="hero-heading"
@@ -1180,7 +1180,7 @@ export default function MainLanding() {
                         Premium Stays in Guwahati
                     </h1>
 
-                    <p className="text-lg sm:text-2xl md:text-3xl mt-3 font-semibold text-[#7B3A15] flex justify-center items-center gap-2">
+                    <p className="text-lg sm:text-2xl md:text-3xl mt-0 font-semibold text-[#7B3A15] flex justify-center items-center gap-2">
                         Starting at{" "}
                         <span className="text-[#C9824A] font-extrabold tracking-wider relative after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[3px] after:bg-gradient-to-r from-[#E6B326] to-[#C9824A] after:rounded-full">
                             ₹350
@@ -1188,7 +1188,7 @@ export default function MainLanding() {
                         <span className="text-[#7B3A15] font-medium">/night</span>
                     </p>
 
-                    <div className="mt-4 flex justify-center">
+                    <div className="mt-2 flex justify-center">
                         <motion.button
                             aria-label="Unlock exclusive stay deals"
                             onClick={() => setOpenModal(true)}
@@ -1215,7 +1215,7 @@ export default function MainLanding() {
                                 animate={{ x: ["-200%", "200%"] }}
                                 transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
                             ></motion.span>
-                            🎉 Unlock Exclusive Stay Deals!
+                            👉 Unlock Exclusive Stay Deals!
                         </motion.button>
                     </div>
                 </div>
@@ -1249,7 +1249,7 @@ export default function MainLanding() {
                                         <div className="p-5 bg-gradient-to-br from-[#fffaf3] to-[#fff5e6] border-t border-[#8B3B0F]/10 shadow-inner">
                                             <div className="flex items-center justify-between mb-2">
                                                 <h3 className="font-semibold text-[#8B3B0F] text-lg sm:text-xl">{r.title}</h3>
-                                                <p className="text-[#C9824A] font-semibold">₹{r.price}</p>
+                                                {/* <p className="text-[#C9824A] font-semibold">₹{r.price}</p> */}
                                             </div>
                                             <p className="text-[0.9rem] text-gray-700 italic">{r.des}</p>
                                             <motion.button
