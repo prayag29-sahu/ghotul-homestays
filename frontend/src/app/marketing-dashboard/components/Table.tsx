@@ -95,11 +95,11 @@ export default function Table({ data }: { data: any[] }) {
                             className="bg-white rounded-xl shadow-md border border-[#8B3B0F]/10 p-4"
                         >
                             <div className="flex justify-between items-center mb-2">
-                                <h2 className="text-[#8B3B0F] font-semibold text-sm">
+                                <h2 className="text-[#8B3B0F] uppercase font-semibold text-xl">
                                     {item.name}
                                 </h2>
                                 <p className="text-xs text-gray-500">
-                                    {new Date(item.createdAt).toLocaleDateString("en-IN")}
+                                    {new Date(item.createdAt).toLocaleString("en-IN")}
                                 </p>
                             </div>
 
@@ -116,11 +116,7 @@ export default function Table({ data }: { data: any[] }) {
                                 </p>
                             )}
 
-                            <div className="flex justify-end gap-3 mt-3 text-sm">
-                                <button className="text-blue-600 font-medium">View</button>
-                                <button className="text-green-600 font-medium">Send</button>
-                                <button className="text-red-600 font-medium">Delete</button>
-                            </div>
+                          
                         </div>
                     ))
                 ) : (
