@@ -30,9 +30,10 @@ export default function MarketingDashboard() {
     );
 
     return (
-        <div className="min-h-screen bg-[#fffaf3] p-6">
+        <div className="min-h-screen bg-[#fffaf3] p-6 mt-20">
             <div className="flex justify-between items-center mb-6">
                 <h1 className="text-2xl font-bold text-[#8B3B0F]">📊 Marketing Dashboard</h1>
+                <h3 className="text-2xl font-bold text-[#8B3B0F]">Form Submition Data :- </h3>
                 <input
                     type="text"
                     placeholder="Search by name or phone..."
