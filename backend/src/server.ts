@@ -15,6 +15,7 @@ import reviewRoutes from "./routes/reviewRoutes.js";
 import verifyRoutes from "./routes/verifyRoutes.js";
 import landingQueryRoutes from "./routes/landingQueryRoutes.js"; 
 
+
 dotenv.config();
 
 const app = express();
@@ -53,6 +54,7 @@ app.use("/api/requestSignup", requestSignupRoutes);
 app.use("/api/reviews", reviewRoutes);
 app.use("/api/verify", verifyRoutes);
 app.use("/api/landingQuery", landingQueryRoutes);
+
 
 
 // ✅ Health Check Route
