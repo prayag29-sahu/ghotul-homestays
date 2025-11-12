@@ -55,18 +55,6 @@ export default function MarketingDashboard() {
                     Form Submission Data :-
                 </h1>
 
-                {/* <div className="flex flex-col sm:flex-row items-center gap-3">
-                    <input
-                        type="text"
-                        placeholder="Search by name or phone..."
-                        className="border border-[#8B3B0F]/30 px-3 sm:px-4 py-2 text-sm rounded-md outline-none focus:ring-2 focus:ring-[#8B3B0F]/30 w-full sm:w-72"
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                    />
-                    <button className="bg-[#8B3B0F] hover:bg-[#A34717] text-white px-4 py-2 rounded-md shadow-sm text-sm font-semibold">
-                        + Add Entry
-                    </button>
-                </div> */}
             </div>
 
             {/* Table */}
