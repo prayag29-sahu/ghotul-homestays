@@ -40,6 +40,13 @@ export default function MarketingDashboard() {
                 <h1 className="text-xl sm:text-2xl font-bold text-[#8B3B0F]">
                     Form Submission Data :-
                 </h1>
+                <input
+                    type="text"
+                    placeholder="Search by name or phone..."
+                    className="border border-[#8B3B0F]/30 px-4 py-2 rounded-md outline-none focus:ring-2 focus:ring-[#8B3B0F]/30"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                />
 
             </div>
 
