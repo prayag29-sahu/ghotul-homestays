@@ -1313,12 +1313,7 @@ export default function MainLanding() {
                                 </p>
                             </div>
 
-                            {/* <form onSubmit={submitForm} className="space-y-3">
-                             */}
-                            <form
-                                className="space-y-3"
-                            >
-
+                            <form onSubmit={submitForm} className="space-y-3">
                                 <label className="block text-sm font-medium text-gray-700">
                                     Name
                                     <input
