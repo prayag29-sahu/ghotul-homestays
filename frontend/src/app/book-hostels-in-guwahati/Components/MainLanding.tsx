@@ -1069,6 +1069,8 @@ export default function MainLanding() {
 
     const [index, setIndex] = useState(0);
     const [roomIndex, setRoomIndex] = useState(0);
+    const [showSuccessPopup, setShowSuccessPopup] = useState(false);
+
 
     // const [showRoomSuggestions, setShowRoomSuggestions] = useState(false);
     // const autoplayRef = useRef<number | null>(null);
@@ -1129,6 +1131,7 @@ export default function MainLanding() {
             if (!form.name || !form.phone) return;
             setStatus("sending");
 
+
             try {
                 const res = await fetch(`${baseUrl}/api/landingQuery`, {
                     method: "POST",
@@ -1139,11 +1142,13 @@ export default function MainLanding() {
                 const data = await res.json();
                 if (data.success) {
                     setStatus("success");
+                    setShowSuccessPopup(true); // OPEN POPUP
                     setTimeout(() => {
                         setForm({ name: "", phone: "", roomType: "", persons: 1, message: "" });
                         setStatus("idle");
                         setOpenModal(false);
                     }, 1200);
+
                 } else {
                     setStatus("error");
                 }
@@ -1416,7 +1421,7 @@ export default function MainLanding() {
                                 {status === "error" && (
                                     <p className="text-sm text-red-600">Failed to send inquiry ❌</p>
                                 )}
-                                {status === "success" && (
+                                {showSuccessPopup &&  (
                                     <>
                                         {/*  GTM Trigger Element */}
                                         <span id="form_submitted" style={{ display: "none" }}></span>
@@ -1431,7 +1436,7 @@ export default function MainLanding() {
                                             >
                                                 {/* ❌ Close Button */}
                                                 <button
-                                                    onClick={() => setStatus("idle")}
+                                                    onClick={() => setShowSuccessPopup(false)}
                                                     className="absolute top-3 right-3 text-lg text-gray-500 hover:text-[#8B3B0F] transition"
                                                 >
                                                     ✕
@@ -1504,13 +1509,13 @@ export default function MainLanding() {
                                                     >
                                                         <FaPhoneAlt className="text-2xl drop-shadow-[0_0_12px_#E6B326]" />
                                                     </motion.div>
-                                                    
+
                                                 </motion.a>
-{/* 📞 Small Caption Under Icon */}
+                                                {/* 📞 Small Caption Under Icon */}
                                                 <span className="mt-2 text-lg font-medium text-gray-700">
                                                     Tap to Call Directly
                                                 </span>
-                                                
+
                                             </motion.div>
                                         </div>
                                     </>
