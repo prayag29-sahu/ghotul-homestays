@@ -1015,17 +1015,17 @@
 //                     <p className="text-sm text-red-600">Failed to send inquiry ❌</p>
 //                 )}
 
-//                 <div className="text-center text-xs sm:text-sm text-gray-700 mt-3">
-//                     Prefer instant query?{" "}
-//                     <a
-//                         href="https://wa.me/919365737060"
-//                         target="_blank"
-//                         rel="noreferrer"
-//                         className="font-semibold text-[#8B3B0F] hover:text-[#25D366] underline underline-offset-2 transition-colors"
-//                     >
-//                         Chat on WhatsApp <span className="font-medium">+91 9365737060</span>
-//                     </a>
-//                 </div>
+// <div className="text-center text-xs sm:text-sm text-gray-700 mt-3">
+//     Prefer instant query?{" "}
+//     <a
+//         href="https://wa.me/919365737060"
+//         target="_blank"
+//         rel="noreferrer"
+//         className="font-semibold text-[#8B3B0F] hover:text-[#25D366] underline underline-offset-2 transition-colors"
+//     >
+//         Chat on WhatsApp <span className="font-medium">+91 9365737060</span>
+//     </a>
+// </div>
 //             </form>
 //         </motion.div>
 //     </div>
@@ -1048,6 +1048,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Slider from "./HeroCarousel";
 import ReviewScroller from "./StateSection";
 import Image from "next/image";
+import { FaPhoneAlt } from "react-icons/fa";
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
 
@@ -1416,12 +1417,117 @@ export default function MainLanding() {
                                     <p className="text-sm text-red-600">Failed to send inquiry ❌</p>
                                 )}
                                 {status === "success" && (
-                                    <span
-                                        id="form_submitted"
-                                        style={{ display: "none" }}
-                                    ></span>
+                                    <>
+                                        {/*  GTM Trigger Element */}
+                                        <span id="form_submitted" style={{ display: "none" }}></span>
+
+                                        {/* 🌟 SUCCESS POPUP */}
+                                        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[9999] p-2">
+                                            <motion.div
+                                                initial={{ scale: 0.85, opacity: 0 }}
+                                                animate={{ scale: 1, opacity: 1 }}
+                                                transition={{ type: "spring", stiffness: 200, damping: 18 }}
+                                                className="relative bg-white rounded-2xl shadow-2xl max-w-sm w-full p-4 text-center border border-[#8B3B0F]/20"
+                                            >
+                                                {/* ❌ Close Button */}
+                                                <button
+                                                    onClick={() => setStatus("idle")}
+                                                    className="absolute top-3 right-3 text-lg text-gray-500 hover:text-[#8B3B0F] transition"
+                                                >
+                                                    ✕
+                                                </button>
+
+                                                {/* 🌟 Success Icon (Clean & Premium) */}
+                                                <div className="flex items-center justify-center mx-auto w-16 h-16 rounded-full bg-[#8B3B0F]/10 mb-2">
+                                                    <svg
+                                                        xmlns="http://www.w3.org/2000/svg"
+                                                        className="h-10 w-10 text-[#8B3B0F]"
+                                                        fill="none"
+                                                        viewBox="0 0 24 24"
+                                                        strokeWidth="2"
+                                                        stroke="currentColor"
+                                                    >
+                                                        <path
+                                                            strokeLinecap="round"
+                                                            strokeLinejoin="round"
+                                                            d="M5 13l4 4L19 7"
+                                                        />
+                                                    </svg>
+                                                </div>
+
+                                                {/* 🟤 Title */}
+                                                <h3 className="text-xl font-bold text-[#8B3B0F]">
+                                                    Thank You! Your Request is Received
+                                                </h3>
+
+                                                {/* ✨ Subtext (Improved Copywriting) */}
+                                                <p className="text-lg text-gray-700 mt-1 leading-relaxed">
+                                                    Your enquiry has reached our team.
+                                                    <br />
+                                                    Our guest coordinator will get in touch with you shortly.
+                                                    <br />
+                                                    We’re excited to help you plan your stay at
+                                                    <b className="text-[#A34717]"> Ghotul Homestays</b>
+                                                </p>
+
+                                                {/* 🟢 WhatsApp */}
+                                                <div className="text-center text-lg sm:text-sm text-gray-700 mt-2">
+                                                    Want instant assistance?{" "}
+                                                    <a
+                                                        href="https://wa.me/919365737060"
+                                                        target="_blank"
+                                                        rel="noreferrer"
+                                                        className="font-semibold text-[#8B3B0F] hover:text-[#25D366] underline underline-offset-2 transition-colors"
+                                                    >
+                                                        Chat on WhatsApp (+91 9365737060)
+                                                    </a>
+                                                </div>
+
+                                                {/* 📞 Call Button */}
+                                                <motion.a
+                                                    href="tel:+918016907367"
+                                                    aria-label="Call Ghotul Homestays"
+                                                    whileHover={{ scale: 1.2 }}
+                                                    transition={{ type: "spring", stiffness: 180, damping: 12 }}
+                                                    className={`relative flex items-center justify-center ml-35 my-5 cursor-pointer w-15 p-4 sm:p-5 rounded-full border-2 border-[#E6B326] brown-bg shadow-[0_0_25px_#E6B326,0_0_50px_#C9824A,0_0_75px_#8B3B0F] text-[#fff8e1] transition-all duration-500 ease-in-out`}
+                                                >
+                                                    <motion.div
+                                                        animate={{
+                                                            rotate: [0, -8, 8, -8, 0],
+                                                            y: [0, -2, 0, 2, 0],
+                                                        }}
+                                                        transition={{
+                                                            duration: 1.6,
+                                                            repeat: Infinity,
+                                                            ease: "easeInOut",
+                                                        }}
+                                                    >
+                                                        <FaPhoneAlt className="text-2xl drop-shadow-[0_0_12px_#E6B326]" />
+                                                    </motion.div>
+                                                    
+                                                </motion.a>
+{/* 📞 Small Caption Under Icon */}
+                                                <span className="mt-2 text-lg font-medium text-gray-700">
+                                                    Tap to Call Directly
+                                                </span>
+                                                
+                                            </motion.div>
+                                        </div>
+                                    </>
                                 )}
 
+
+                                <div className="text-center text-xs sm:text-sm text-gray-700 mt-3">
+                                    Prefer instant query?{" "}
+                                    <a
+                                        href="https://wa.me/919365737060"
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="font-semibold text-[#8B3B0F] hover:text-[#25D366] underline underline-offset-2 transition-colors"
+                                    >
+                                        Chat on WhatsApp <span className="font-medium">+91 9365737060</span>
+                                    </a>
+                                </div>
                             </form>
                         </motion.div>
                     </div>
