@@ -1145,8 +1145,8 @@ export default function MainLanding() {
                     setShowSuccessPopup(true); // OPEN POPUP
                     setTimeout(() => {
                         setForm({ name: "", phone: "", roomType: "", persons: 1, message: "" });
-                        setStatus("idle");
-                        setOpenModal(false);
+                        // setStatus("idle");
+                        // setOpenModal(false);
                     }, 1200);
 
                 } else {
@@ -1412,9 +1412,7 @@ export default function MainLanding() {
                                 >
                                     {status === "sending"
                                         ? "Sending..."
-                                        : status === "success"
-                                            ? "Sent ✅"
-                                            : "Request Callback"}
+                                        : "Request Callback"}
                                 </motion.button>
 
 
