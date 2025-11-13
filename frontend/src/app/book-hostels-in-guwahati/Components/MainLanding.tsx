@@ -1467,8 +1467,8 @@ export default function MainLanding() {
                                                 <p className="text-lg text-gray-700 mt-1 leading-relaxed">
                                                     Your enquiry has reached our team.
                                                     <br />
-                                                    We’ll reach out shortly to help you with your stay at
-                                                    <b className="text-[#A34717]">Ghotul Homestays</b>.
+                                                    We’ll reach out shortly to help you with your stay at 
+                                                    <b className="text-[#A34717]"> Ghotul Homestays</b>.
 
                                                 </p>
 
