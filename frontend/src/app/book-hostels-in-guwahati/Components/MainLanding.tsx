@@ -1313,7 +1313,12 @@ export default function MainLanding() {
                                 </p>
                             </div>
 
-                            <form onSubmit={submitForm} className="space-y-3">
+                            {/* <form onSubmit={submitForm} className="space-y-3">
+                             */}
+                            <form
+                                className="space-y-3"
+                            >
+
                                 <label className="block text-sm font-medium text-gray-700">
                                     Name
                                     <input
@@ -1397,6 +1402,7 @@ export default function MainLanding() {
                                 </label>
 
                                 <motion.button
+                                    id="call_button"
                                     type="submit"
                                     whileTap={{ scale: 0.95 }}
                                     whileHover={{ scale: 1.03 }}
@@ -1410,9 +1416,17 @@ export default function MainLanding() {
                                             : "Request Callback"}
                                 </motion.button>
 
+
                                 {status === "error" && (
                                     <p className="text-sm text-red-600">Failed to send inquiry ❌</p>
                                 )}
+                                {status === "success" && (
+                                    <span
+                                        id="form_submitted"
+                                        style={{ display: "none" }}
+                                    ></span>
+                                )}
+
                             </form>
                         </motion.div>
                     </div>
