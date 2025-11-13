@@ -1358,7 +1358,7 @@ export default function MainLanding() {
                                     />
                                     {showRoomSuggestions && (
                                         <div className="absolute z-50 w-full bg-white border border-[#8B3B0F]/20 rounded-md shadow-md mt-1 max-h-36 overflow-auto">
-                                            {["Dorm", "Private", "Suite"]
+                                            {["Dormitory Beds", "Private Room", "Suite Room"]
                                                 .filter((t) =>
                                                     t.toLowerCase().includes(form.roomType.toLowerCase())
                                                 )
