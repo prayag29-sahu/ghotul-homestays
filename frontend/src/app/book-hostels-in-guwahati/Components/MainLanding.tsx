@@ -1419,7 +1419,7 @@ export default function MainLanding() {
                                 {status === "error" && (
                                     <p className="text-sm text-red-600">Failed to send inquiry ❌</p>
                                 )}
-                                {showSuccessPopup &&  (
+                                {showSuccessPopup && (
                                     <>
                                         {/*  GTM Trigger Element */}
                                         <span id="form_submitted" style={{ display: "none" }}></span>
@@ -1467,10 +1467,9 @@ export default function MainLanding() {
                                                 <p className="text-lg text-gray-700 mt-1 leading-relaxed">
                                                     Your enquiry has reached our team.
                                                     <br />
-                                                    Our guest coordinator will get in touch with you shortly.
-                                                    <br />
-                                                    We’re excited to help you plan your stay at
-                                                    <b className="text-[#A34717]"> Ghotul Homestays</b>
+                                                    We’ll reach out shortly to help you with your stay at
+                                                    <b className="text-[#A34717]">Ghotul Homestays</b>.
+
                                                 </p>
 
                                                 {/* 🟢 WhatsApp */}
