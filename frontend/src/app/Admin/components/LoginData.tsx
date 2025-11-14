@@ -23,8 +23,8 @@ export default function AdminUsersTable() {
     const fetchData = async () => {
         try {
             const [pendingRes, verifiedRes] = await Promise.all([
-                fetch("/api/auth/pending"),
-                fetch("/api/auth/verified"),
+                fetch("/api/email/pending"),
+                fetch("/api/email/verified"),
             ]);
 
             const pendingJson = await pendingRes.json();
