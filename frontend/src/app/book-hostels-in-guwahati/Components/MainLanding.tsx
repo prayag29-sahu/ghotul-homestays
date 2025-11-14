@@ -1436,8 +1436,7 @@ export default function MainLanding() {
                                                 >
                                                     ✕
                                                 </button>
-
-                                                {/* 🌟 Success Icon (Clean & Premium) */}
+{/* 🌟 Success Icon (Clean & Premium) */}
                                                 <div className="flex items-center justify-center mx-auto w-16 h-16 rounded-full bg-[#8B3B0F]/10 mb-2">
                                                     <svg
                                                         xmlns="http://www.w3.org/2000/svg"
