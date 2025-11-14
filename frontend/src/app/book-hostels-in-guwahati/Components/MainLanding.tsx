@@ -1051,7 +1051,7 @@ import Image from "next/image";
 import { FaPhoneAlt } from "react-icons/fa";
 import { useSearchParams } from "next/navigation";
 import UTMWrapper from "@/components/UTMWrapper";
-import "react-phone-number-input/style.css";
+// import "react-phone-number-input/style.css";
 
 
 
