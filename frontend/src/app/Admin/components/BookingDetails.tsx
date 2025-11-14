@@ -31,7 +31,7 @@ export default function BookingsDashboard() {
 
     // 🟢 Fetch all bookings on load
     useEffect(() => {
-        fetch("/api/bookings/getAllBookings")
+        fetch("/api/booking/getAllBookings")
             .then((res) => res.json())
             .then((data) => {
                 if (data.success) {
