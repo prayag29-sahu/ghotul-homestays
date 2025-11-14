@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 // /* eslint-disable @typescript-eslint/no-unused-vars */
 // // // 1st corrected version without optimized
@@ -1050,7 +1051,7 @@ import ReviewScroller from "./StateSection";
 import Image from "next/image";
 import { FaPhoneAlt } from "react-icons/fa";
 // import { useSearchParams } from "next/navigation";
-// import UTMWrapper from "@/components/UTMWrapper";
+import UTMWrapper from "@/components/UTMWrapper";
 // import "react-phone-number-input/style.css";
 
 
@@ -1134,11 +1135,20 @@ export default function MainLanding() {
         persons: 1,
         message: "",
         // NEW UTM FIELDS
-        // utm_source: "",
-        // utm_medium: "",
-        // utm_campaign: "",
-        // utm_keyword: "",
+        utm_source: "",
+        utm_medium: "",
+        utm_campaign: "",
+        utm_keyword: "",
     });
+    const handleUTM = (utm: any) => {
+        setForm((prev) => ({
+            ...prev,
+            utm_source: utm.utm_source || prev.utm_source,
+            utm_medium: utm.utm_medium || prev.utm_medium,
+            utm_campaign: utm.utm_campaign || prev.utm_campaign,
+            utm_keyword: utm.utm_keyword || prev.utm_keyword,
+        }));
+    };
 
     // 🧠 Submit Logic
     const submitForm = useCallback(
@@ -1160,7 +1170,12 @@ export default function MainLanding() {
                     setStatus("success");
                     setShowSuccessPopup(true); // OPEN POPUP
                     setTimeout(() => {
-                        setForm({ name: "", phone: "", roomType: "", persons: 1, message: "" });
+                        setForm({
+                            name: "", phone: "", roomType: "", persons: 1, message: "", utm_source: "",
+                            utm_medium: "",
+                            utm_campaign: "",
+                            utm_keyword: "",
+                        });
                         // setStatus("idle");
                         // setOpenModal(false);
                     }, 1200);
@@ -1336,8 +1351,7 @@ export default function MainLanding() {
                                     We’ll get back to you within <b>30 minutes</b>.
                                 </p>
                             </div>
-                            {/* <UTMWrapper setForm={setForm} /> */}
-
+                            <UTMWrapper onUTM={handleUTM} />
                             <form id="form_shown" onSubmit={submitForm} className="space-y-3">
                                 <label className="block text-sm font-medium text-gray-700">
                                     Name

@@ -1,26 +1,46 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import { useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 
-export default function UTMWrapper({ setForm }: { setForm: any }) {
-    const searchParams = useSearchParams();
+type UTM = {
+    utm_source?: string | null;
+    utm_medium?: string | null;
+    utm_campaign?: string | null;
+    utm_keyword?: string | null;
+};
+
+export default function UTMWrapper({ onUTM }: { onUTM: (u: UTM) => void }) {
+    const params = useSearchParams();
 
     useEffect(() => {
-        const utm_source = searchParams.get("utm_source") || "";
-        const utm_medium = searchParams.get("utm_medium") || "";
-        const utm_campaign = searchParams.get("utm_campaign") || "";
-        const utm_keyword = searchParams.get("utm_keyword") || "";
+        // Read params
+        const utm: UTM = {
+            utm_source: params.get("utm_source") || null,
+            utm_medium: params.get("utm_medium") || null,
+            utm_campaign: params.get("utm_campaign") || null,
+            utm_keyword: params.get("utm_keyword") || null,
+        };
 
-        setForm((prev: any) => ({
-            ...prev,
-            utm_source,
-            utm_medium,
-            utm_campaign,
-            utm_keyword,
-        }));
-    }, [searchParams, setForm]);
+        // If any UTM present, persist to sessionStorage and call parent
+        const hasAny = Object.values(utm).some((v) => v);
+        if (hasAny) {
+            try {
+                sessionStorage.setItem("ghotul_utms", JSON.stringify(utm));
+            } catch (e) { }
+            onUTM(utm);
+            return;
+        }
+
+        // fallback: if none in URL, try sessionStorage (user navigated within site)
+        try {
+            const s = sessionStorage.getItem("ghotul_utms");
+            if (s) {
+                const parsed: UTM = JSON.parse(s);
+                onUTM(parsed);
+            }
+        } catch (e) { }
+    }, [params, onUTM]);
 
     return null;
 }
