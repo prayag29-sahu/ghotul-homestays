@@ -1160,7 +1160,7 @@ export default function MainLanding() {
                     setStatus("success");
                     setShowSuccessPopup(true); // OPEN POPUP
                     setTimeout(() => {
-                        setForm({ name: "", phone: "", roomType: "", persons: 1, message: ""});
+                        setForm({ name: "", phone: "", roomType: "", persons: 1, message: "" });
                         // setStatus("idle");
                         // setOpenModal(false);
                     }, 1200);
@@ -1355,11 +1355,16 @@ export default function MainLanding() {
                                     <input
                                         required
                                         value={form.phone}
-                                        onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
+                                        maxLength={10}       // ❗ prevents more than 10 digits
+                                        onChange={(e) => {
+                                            const digitsOnly = e.target.value.replace(/\D/g, ""); // ❗ removes all non-digits
+                                            setForm((f) => ({ ...f, phone: digitsOnly }));
+                                        }}
                                         placeholder="Phone Number*"
                                         className="mt-1 w-full p-2 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/40 outline-none"
                                     />
                                 </label>
+
 
                                 <label className="block text-sm font-medium text-gray-700">
                                     Room Type
