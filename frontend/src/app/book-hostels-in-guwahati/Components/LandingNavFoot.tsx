@@ -569,8 +569,8 @@ export default function BottomNav() {
     const [showCTA, setShowCTA] = useState(false);
 
     const [submitted, setSubmitted] = useState(false);
-        const [showSuccessPopup, setShowSuccessPopup] = useState(false);
-    
+    const [showSuccessPopup, setShowSuccessPopup] = useState(false);
+
 
 
     // ✅ Optimized Scroll (throttled)
@@ -718,7 +718,7 @@ export default function BottomNav() {
 
                 {/* 📞 Floating Call Button */}
                 <motion.a
-                id="call_button"
+                    id="call_button"
                     href="tel:+918016907367"
                     aria-label="Call Ghotul Homestays"
                     whileHover={{ scale: 1.2 }}
@@ -798,41 +798,61 @@ export default function BottomNav() {
                                     />
                                 </label>
 
-                                <label className="block text-sm font-medium text-gray-700 relative">
+                                <label className="block text-sm font-medium text-gray-700">
                                     Room Type
-                                    <input
-                                        type="text"
-                                        value={form.roomType}
-                                        onChange={(e) => {
-                                            const v = e.target.value;
-                                            setForm((f) => ({ ...f, roomType: v }));
-                                            setShowRoomSuggestions(v.length > 0);
-                                        }}
-                                        onFocus={() => setShowRoomSuggestions(true)}
-                                        placeholder="Select Room Type*"
-                                        className="mt-1 w-full p-2 sm:p-3 border border-[#8B3B0F]/30 rounded-md focus:ring-2 focus:ring-[#8B3B0F]/50 outline-none text-sm"
-                                    />
-                                    {showRoomSuggestions && (
-                                        <div className="absolute z-50 w-full bg-white border border-[#8B3B0F]/20 rounded-md shadow-md mt-1 max-h-36 overflow-auto">
-                                            {["Dormitory Beds", "Private Room", "Suite Room"]
-                                                .filter((t) =>
-                                                    t.toLowerCase().includes(form.roomType.toLowerCase())
-                                                )
-                                                .map((t) => (
-                                                    <div
-                                                        key={t}
-                                                        onClick={() => {
-                                                            setForm((f) => ({ ...f, roomType: t }));
-                                                            setShowRoomSuggestions(false);
-                                                        }}
-                                                        className="px-3 py-2 hover:bg-[#8B3B0F]/10 cursor-pointer text-gray-700"
-                                                    >
-                                                        {t}
-                                                    </div>
-                                                ))}
-                                        </div>
-                                    )}
+                                    <div className="mt-2 flex flex-wrap gap-3 sm:gap-4">
+
+                                        {["Dormitory Beds", "Private Room", "Suite Room"].map((type) => {
+
+                                            const selectedList = form.roomType
+                                                ? form.roomType.split(",").map((t) => t.trim())
+                                                : [];
+
+                                            const isSelected = selectedList.includes(type);
+
+                                            const toggleType = () => {
+                                                let updated;
+
+                                                if (isSelected) {
+                                                    // REMOVE
+                                                    updated = selectedList.filter((t) => t !== type);
+                                                } else {
+                                                    // ADD
+                                                    updated = [...selectedList, type];
+                                                }
+
+                                                // Convert back to comma-separated string
+                                                setForm((prev) => ({
+                                                    ...prev,
+                                                    roomType: updated.join(", "),
+                                                }));
+                                            };
+
+                                            return (
+                                                <label
+                                                    key={type}
+                                                    className={`flex items-center gap-2 px-3 py-2 border rounded-md cursor-pointer text-sm transition-all
+            ${isSelected
+                                                            ? "border-[#8B3B0F] bg-[#fef5ed] text-[#8B3B0F] font-semibold"
+                                                            : "border-gray-300 hover:border-[#8B3B0F]/40 text-gray-700"
+                                                        }`}
+                                                    onClick={toggleType}
+                                                >
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={isSelected}
+                                                        onChange={toggleType}
+                                                        className="accent-[#8B3B0F] w-4 h-4 cursor-pointer"
+                                                    />
+                                                    {type}
+                                                </label>
+                                            );
+                                        })}
+
+                                    </div>
                                 </label>
+
+
 
                                 <label className="block text-sm font-medium text-gray-700">
                                     Guests
@@ -877,7 +897,7 @@ export default function BottomNav() {
                                 )}
                                 {showSuccessPopup && (
                                     <>
-                                        
+
                                         {/* 🌟 SUCCESS POPUP */}
                                         <div id="form_submitted" className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[9999] p-2">
                                             <motion.div
