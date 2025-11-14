@@ -7,3 +7,4 @@ router.post("/sendBookingEmails", sendBookingEmails);
 router.post("/getAllBookings", getAllBookings);
 
 export default router;
+
