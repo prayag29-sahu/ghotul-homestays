@@ -4,6 +4,6 @@ import { sendBookingEmails,getAllBookings } from "../controllers/bookingControll
 const router = express.Router();
 
 router.post("/sendBookingEmails", sendBookingEmails);
-router.post("/getAllBookings", getAllBookings);
+router.get("/getAllBookings", getAllBookings);
 
 export default router;
