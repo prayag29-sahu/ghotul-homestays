@@ -5,7 +5,7 @@ export default function Table({ data }: { data: any[] }) {
     return (
         <>
             {/* 🌐 Desktop View */}
-            <div className="hidden sm:block overflow-x-auto bg-white rounded-xl shadow-lg">
+            <div className="hidden sm:block overflow-x-auto bg-white text-black rounded-xl shadow-lg">
                 <table className="w-full border-collapse text-sm">
                     <thead className="bg-[#8B3B0F] text-white">
                         <tr>

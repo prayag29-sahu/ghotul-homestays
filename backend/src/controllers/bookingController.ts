@@ -145,7 +145,6 @@
 
 
 
-
 import { Request, Response } from "express";
 import fetch from "node-fetch";
 import dotenv from "dotenv";
@@ -276,12 +275,35 @@ export const sendBookingEmails = async (req: Request, res: Response) => {
     const adminResult = await adminEmailResponse.json();
     console.log("✅ Admin email response:", adminResult);
 
+    // =============================
+    // 3️⃣ SAVE BOOKING IN DATABASE
+    // =============================
+    await Booking.create({
+      firstName,
+      lastName,
+      email,
+      phone,
+      room: {
+        title: room.title,
+        price: room.price,
+        totalPrice: room.totalPrice,
+      },
+      checkIn,
+      checkOut,
+      subId: subId || null,
+      bookingDate,
+      createdAt: new Date(),
+    });
+
+    console.log("✅ Booking stored in MongoDB");
+
     return res.status(200).json({
       success: true,
-      message: "Emails sent successfully ✅",
+      message: "Emails sent + Booking saved successfully ✅",
       userResult,
       adminResult,
     });
+
   } catch (error: any) {
     console.error("❌ Error sending booking email:", error);
     return res.status(500).json({
@@ -294,11 +316,11 @@ export const sendBookingEmails = async (req: Request, res: Response) => {
 
 
 /**
- * ✅ NEW: Get all bookings from MongoDB (For Admin Dashboard)
+ * ✅ Get all bookings from MongoDB (For Admin Dashboard)
  */
 export const getAllBookings = async (_req: Request, res: Response) => {
   try {
-    const all = await Booking.find().sort({ createdAt: -1 }); // latest first
+    const all = await Booking.find().sort({ createdAt: -1 });
 
     const data = all.map((item) => ({
       id: item._id,
