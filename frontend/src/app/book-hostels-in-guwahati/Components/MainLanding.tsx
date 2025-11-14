@@ -1050,6 +1050,8 @@ import ReviewScroller from "./StateSection";
 import Image from "next/image";
 import { FaPhoneAlt } from "react-icons/fa";
 import { useSearchParams } from "next/navigation";
+import UTMWrapper from "@/components/UTMWrapper";
+
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
 
@@ -1330,6 +1332,7 @@ export default function MainLanding() {
                                     We’ll get back to you within <b>30 minutes</b>.
                                 </p>
                             </div>
+<UTMWrapper setForm={setForm} />
 
                             <form id="form_shown" onSubmit={submitForm} className="space-y-3">
                                 <label className="block text-sm font-medium text-gray-700">
