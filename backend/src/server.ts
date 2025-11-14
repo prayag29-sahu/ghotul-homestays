@@ -46,7 +46,7 @@ mongoose.connect(MONGO_URI)
 app.use("/api/rooms", roomRoutes);
 app.use("/api/availability", availabilityRoutes);
 app.use("/api/notifyOwner", notifyOwnerRouter);
-app.use("/api/booking", bookingRoutes);
+app.use("/api/booking", bookingRoutes); //
 app.use("/api/contact", contactRoutes);
 app.use("/api", emailRoutes);
 app.use("/api/email", emailRoutes); //

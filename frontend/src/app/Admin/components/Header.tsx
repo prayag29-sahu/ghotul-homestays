@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export default function Header() {
     return (
-        <header className="flex justify-between items-center bg-white shadow-md rounded-xl p-4 -mb-10">
+        <header className="flex justify-between items-center bg-white shadow-md rounded-xl p-4">
             <div>
                 <h2 className="text-lg font-semibold text-gray-800">Welcome, Owner!</h2>
                 <p className="text-sm text-gray-500">

@@ -17,6 +17,7 @@ import {
     verifyOtp,
     getAllPendingUsers,
     getAllVerifiedUsers,
+    getAllEmailVerifications
 } from "../controllers/emailVerificationController.js";
 
 
@@ -28,6 +29,7 @@ router.post("/verifyOtp", verifyOtp);
 // Dashboard APIs
 router.get("/pending", getAllPendingUsers);
 router.get("/verified", getAllVerifiedUsers);
+router.get("/Emailverified", getAllEmailVerifications);
 
 export default router;
 

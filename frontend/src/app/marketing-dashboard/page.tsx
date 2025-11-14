@@ -35,7 +35,7 @@ export default function MarketingDashboard() {
         <div className="h-20 w-full bg-ghotul-gradient">
 
         </div>
-        <div className="min-h-screen bg-[#fffaf3] px-3 sm:px-6 py-6 ">
+        <div id="inquiry" className="min-h-screen bg-[#fffaf3] px-3 sm:px-6 py-6 ">
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
                 <h1 className="text-xl sm:text-2xl font-bold text-[#8B3B0F]">

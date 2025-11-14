@@ -314,38 +314,46 @@
 "use client";
 import Sidebar from "../Admin/components/Sidebar";
 import Header from "../Admin/components/Header";
-import AnalyticsCards from "../Admin/components/AnalyticsCards";
-import AvailabilityChart from "@/components/Pages/AvailabilityCalander"
+// import AnalyticsCards from "../Admin/components/AnalyticsCards";
+// import AvailabilityChart from "@/components/Pages/AvailabilityCalander"
 import RoomCard from "../Admin/components/RoomCard";
 import LoginData from "../Admin/components/LoginData"
+import BookingsDashboard from "../Admin/components/BookingDetails";
+import MarketingDashboard from "../marketing-dashboard/page";
 
 
 export default function OwnerDashboard() {
 
     return (
         <div className="pt-20 brown-bg">
-        <div className="flex bg-[#f7f8fa]  min-h-screen">
-            <Sidebar />
+            <div className="flex bg-[#f7f8fa]  min-h-screen">
+                <Sidebar />
 
-            <main className="flex-1 p-5 sm:p-10 overflow-y-auto">
-                <Header />
+                <main className="flex-1 p-5 sm:p-10 overflow-y-auto">
+                    <Header />
 
-                {/* <section className="mt-6">
+                    {/* <section className="mt-6">
                     <AnalyticsCards />
                 </section> */}
 
-                <section className="mt-10">
-                    <RoomCard />
-                </section>
-                <section className="mt-10">
-                    <LoginData />
-                </section>
+                    <section className="mt-10">
+                        <LoginData />
+                    </section>
+                    <section className="mt-10">
+                        <MarketingDashboard />
+                    </section>
+                    <section className="mt-10">
+                        <RoomCard />
+                    </section>
+                    <section className="mt-10">
+                        <BookingsDashboard />
+                    </section>
 
-                {/* <section className="mt-10 text-black">
+                    {/* <section className="mt-10 text-black">
                     <AvailabilityChart user={null} />
                 </section> */}
-            </main>
-        </div>
+                </main>
+            </div>
         </div>
     );
 }
