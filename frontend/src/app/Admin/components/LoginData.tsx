@@ -48,7 +48,7 @@ export default function AdminUsersTable() {
     const rows = activeTab === "pending" ? pendingUsers : verifiedUsers;
 
     return (
-        <div id="logins" className="w-full bg-white shadow-lg rounded-xl p-5 sm:p-8">
+        <div id="logins" className="w-full bg-white text-black shadow-lg rounded-xl p-5 sm:p-8">
             {/* HEADER */}
             <div className="flex justify-between items-center mb-6 flex-wrap gap-3">
                 <h2 className="text-xl sm:text-2xl font-bold text-[#8B3B0F]">
