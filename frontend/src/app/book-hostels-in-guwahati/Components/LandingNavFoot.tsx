@@ -718,6 +718,7 @@ export default function BottomNav() {
 
                 {/* 📞 Floating Call Button */}
                 <motion.a
+                id="call_button"
                     href="tel:+918016907367"
                     aria-label="Call Ghotul Homestays"
                     whileHover={{ scale: 1.2 }}
@@ -774,7 +775,7 @@ export default function BottomNav() {
                                 </p>
                             </div>
 
-                            <form onSubmit={submitForm} className="space-y-3">
+                            <form id="form_shown" onSubmit={submitForm} className="space-y-3">
                                 <label className="block text-sm font-medium text-gray-700">
                                     Name
                                     <input
@@ -876,11 +877,9 @@ export default function BottomNav() {
                                 )}
                                 {showSuccessPopup && (
                                     <>
-                                        {/*  GTM Trigger Element */}
-                                        <span id="form_submitted" style={{ display: "none" }}></span>
-
+                                        
                                         {/* 🌟 SUCCESS POPUP */}
-                                        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[9999] p-2">
+                                        <div id="form_submitted" className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[9999] p-2">
                                             <motion.div
                                                 initial={{ scale: 0.85, opacity: 0 }}
                                                 animate={{ scale: 1, opacity: 1 }}

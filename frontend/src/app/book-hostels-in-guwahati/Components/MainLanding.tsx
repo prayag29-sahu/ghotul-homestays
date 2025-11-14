@@ -1319,7 +1319,7 @@ export default function MainLanding() {
                                 </p>
                             </div>
 
-                            <form onSubmit={submitForm} className="space-y-3">
+                            <form id="form_shown" onSubmit={submitForm} className="space-y-3">
                                 <label className="block text-sm font-medium text-gray-700">
                                     Name
                                     <input
@@ -1403,7 +1403,7 @@ export default function MainLanding() {
                                 </label>
 
                                 <motion.button
-                                    id="call_button"
+                                    id="callback_button"
                                     type="submit"
                                     whileTap={{ scale: 0.95 }}
                                     whileHover={{ scale: 1.03 }}
@@ -1421,11 +1421,8 @@ export default function MainLanding() {
                                 )}
                                 {showSuccessPopup && (
                                     <>
-                                        {/*  GTM Trigger Element */}
-                                        <span id="form_submitted" style={{ display: "none" }}></span>
-
                                         {/* 🌟 SUCCESS POPUP */}
-                                        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[9999] p-2">
+                                        <div id="form_submitted" className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[9999] p-2">
                                             <motion.div
                                                 initial={{ scale: 0.85, opacity: 0 }}
                                                 animate={{ scale: 1, opacity: 1 }}
@@ -1467,7 +1464,7 @@ export default function MainLanding() {
                                                 <p className="text-lg text-gray-700 mt-1 leading-relaxed">
                                                     Your enquiry has reached our team.
                                                     <br />
-                                                    We’ll reach out shortly to help you with your stay at 
+                                                    We’ll reach out shortly to help you with your stay at
                                                     <b className="text-[#A34717]"> Ghotul Homestays</b>.
 
                                                 </p>
@@ -1487,6 +1484,7 @@ export default function MainLanding() {
 
                                                 {/* 📞 Call Button */}
                                                 <motion.a
+                                                id="call_button"
                                                     href="tel:+918016907367"
                                                     aria-label="Call Ghotul Homestays"
                                                     whileHover={{ scale: 1.2 }}
