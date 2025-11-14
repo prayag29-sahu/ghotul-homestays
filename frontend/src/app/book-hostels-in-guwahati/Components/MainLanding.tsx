@@ -1051,6 +1051,8 @@ import Image from "next/image";
 import { FaPhoneAlt } from "react-icons/fa";
 import { useSearchParams } from "next/navigation";
 import UTMWrapper from "@/components/UTMWrapper";
+import "react-phone-number-input/style.css";
+
 
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
@@ -1182,6 +1184,8 @@ export default function MainLanding() {
         document.addEventListener("keydown", handleKey);
         return () => document.removeEventListener("keydown", handleKey);
     }, []);
+
+    // phone number
 
     return (
         <main className="pt-[86px] bg-gradient-to-b from-[#fffaf3] to-[#fefcf9]" id="main">

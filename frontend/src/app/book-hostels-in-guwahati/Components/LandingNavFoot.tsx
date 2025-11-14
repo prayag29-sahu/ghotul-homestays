@@ -565,6 +565,7 @@ import React, { useEffect, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaPhoneAlt } from "react-icons/fa";
 import { useSearchParams } from "next/navigation";
+import UTMWrapper from "@/components/UTMWrapper";
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
 export default function BottomNav() {
     const [showCTA, setShowCTA] = useState(false);
