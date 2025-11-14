@@ -1049,8 +1049,8 @@ import Slider from "./HeroCarousel";
 import ReviewScroller from "./StateSection";
 import Image from "next/image";
 import { FaPhoneAlt } from "react-icons/fa";
-import { useSearchParams } from "next/navigation";
-import UTMWrapper from "@/components/UTMWrapper";
+// import { useSearchParams } from "next/navigation";
+// import UTMWrapper from "@/components/UTMWrapper";
 // import "react-phone-number-input/style.css";
 
 
@@ -1121,12 +1121,12 @@ export default function MainLanding() {
     const [showRoomSuggestions, setShowRoomSuggestions] = useState(false);
     const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
-    const searchParams = useSearchParams();
+    // const searchParams = useSearchParams();
 
-    const utm_source = searchParams.get("utm_source") || "";
-    const utm_medium = searchParams.get("utm_medium") || "";
-    const utm_campaign = searchParams.get("utm_campaign") || "";
-    const utm_keyword = searchParams.get("utm_keyword") || "";
+    // const utm_source = searchParams.get("utm_source") || "";
+    // const utm_medium = searchParams.get("utm_medium") || "";
+    // const utm_campaign = searchParams.get("utm_campaign") || "";
+    // const utm_keyword = searchParams.get("utm_keyword") || "";
     const [form, setForm] = useState({
         name: "",
         phone: "",
@@ -1134,10 +1134,10 @@ export default function MainLanding() {
         persons: 1,
         message: "",
         // NEW UTM FIELDS
-        utm_source: "",
-        utm_medium: "",
-        utm_campaign: "",
-        utm_keyword: "",
+        // utm_source: "",
+        // utm_medium: "",
+        // utm_campaign: "",
+        // utm_keyword: "",
     });
 
     // 🧠 Submit Logic
@@ -1160,7 +1160,7 @@ export default function MainLanding() {
                     setStatus("success");
                     setShowSuccessPopup(true); // OPEN POPUP
                     setTimeout(() => {
-                        setForm({ name: "", phone: "", roomType: "", persons: 1, message: "", utm_source: "", utm_medium: "", utm_campaign: "", utm_keyword: "" });
+                        setForm({ name: "", phone: "", roomType: "", persons: 1, message: ""});
                         // setStatus("idle");
                         // setOpenModal(false);
                     }, 1200);
@@ -1336,7 +1336,7 @@ export default function MainLanding() {
                                     We’ll get back to you within <b>30 minutes</b>.
                                 </p>
                             </div>
-<UTMWrapper setForm={setForm} />
+                            {/* <UTMWrapper setForm={setForm} /> */}
 
                             <form id="form_shown" onSubmit={submitForm} className="space-y-3">
                                 <label className="block text-sm font-medium text-gray-700">
