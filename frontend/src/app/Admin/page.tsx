@@ -317,6 +317,7 @@ import Header from "../Admin/components/Header";
 import AnalyticsCards from "../Admin/components/AnalyticsCards";
 import AvailabilityChart from "@/components/Pages/AvailabilityCalander"
 import RoomCard from "../Admin/components/RoomCard";
+import LoginData from "../Admin/components/LoginData"
 
 
 export default function OwnerDashboard() {
@@ -335,6 +336,9 @@ export default function OwnerDashboard() {
 
                 <section className="mt-10">
                     <RoomCard />
+                </section>
+                <section className="mt-10">
+                    <LoginData />
                 </section>
 
                 {/* <section className="mt-10 text-black">
