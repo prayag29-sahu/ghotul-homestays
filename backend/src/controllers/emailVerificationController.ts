@@ -221,7 +221,7 @@
 
 
 
-
+// working email verification
 
 
 
@@ -428,5 +428,56 @@ export const verifyOtp = async (req: Request, res: Response): Promise<void> => {
   } catch (err: any) {
     console.error("❌ verifyOtp error:", err?.response?.data || err.message || err);
     res.status(500).json({ success: false, error: "Internal Server Error" });
+  }
+};
+
+
+
+/**
+ * ✅ Get all pending (OTP sent but not verified) users
+ */
+export const getAllPendingUsers = async (_req: Request, res: Response) => {
+  try {
+    const snapshot = await db.collection("pendingUsers")
+      .orderBy("createdAt", "desc")
+      .get();
+
+    const data = snapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    }));
+
+    res.status(200).json({ success: true, data });
+  } catch (err: any) {
+    console.error("❌ Fetch pending users error:", err);
+    res.status(500).json({
+      success: false,
+      message: "Failed to fetch pending users ❌",
+    });
+  }
+};
+
+
+/**
+ * ✅ Get all verified (registered) users
+ */
+export const getAllVerifiedUsers = async (_req: Request, res: Response) => {
+  try {
+    const snapshot = await db.collection("users")
+      .orderBy("createdAt", "desc")
+      .get();
+
+    const data = snapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    }));
+
+    res.status(200).json({ success: true, data });
+  } catch (err: any) {
+    console.error("❌ Fetch verified users error:", err);
+    res.status(500).json({
+      success: false,
+      message: "Failed to fetch verified users ❌",
+    });
   }
 };

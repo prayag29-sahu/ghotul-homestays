@@ -101,7 +101,8 @@ const AvailabilityCalendar: React.FC = () => {
     };
 
     return (
-        <div className="w-full bg-white rounded-2xl shadow-md p-4 sm:p-6 overflow-hidden">
+
+        <div id="availability" className="pt-28">
             {/* Header */}
             <div className="flex flex-col sm:flex-row justify-between items-center mb-4 gap-3">
                 <button

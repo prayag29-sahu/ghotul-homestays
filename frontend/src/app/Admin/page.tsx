@@ -312,41 +312,14 @@
 
 
 "use client";
-import React, { useEffect, useState } from "react";
 import Sidebar from "../Admin/components/Sidebar";
 import Header from "../Admin/components/Header";
 import AnalyticsCards from "../Admin/components/AnalyticsCards";
-import AvailabilityChart from "../Admin/components/AvailabilityChart";
+import AvailabilityChart from "@/components/Pages/AvailabilityCalander"
 import RoomCard from "../Admin/components/RoomCard";
 
-interface Room {
-    id: number;
-    name: string;
-    type: string;
-    capacity: string;
-    price: number;
-    image: string;
-    facilities: string[];
-}
 
 export default function OwnerDashboard() {
-    const [rooms, setRooms] = useState<Room[]>([]);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        async function fetchRooms() {
-            try {
-                const res = await fetch("/data/room.json");
-                const data = await res.json();
-                setRooms(data);
-            } catch (err) {
-                console.error("Error fetching room data:", err);
-            } finally {
-                setLoading(false);
-            }
-        }
-        fetchRooms();
-    }, []);
 
     return (
         <div className="pt-20 brown-bg">
@@ -356,28 +329,17 @@ export default function OwnerDashboard() {
             <main className="flex-1 p-5 sm:p-10 overflow-y-auto">
                 <Header />
 
-                <section className="mt-6">
+                {/* <section className="mt-6">
                     <AnalyticsCards />
-                </section>
+                </section> */}
 
                 <section className="mt-10">
-                    <h2 className="text-xl font-semibold text-[#8B3B0F] mb-4">
-                        Room Overview
-                    </h2>
-                    {loading ? (
-                        <p className="text-gray-500">Loading rooms...</p>
-                    ) : (
-                        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                            {rooms.map((room) => (
-                                <RoomCard key={room.id} room={room} />
-                            ))}
-                        </div>
-                    )}
+                    <RoomCard />
                 </section>
 
-                <section className="mt-10">
-                    <AvailabilityChart />
-                </section>
+                {/* <section className="mt-10 text-black">
+                    <AvailabilityChart user={null} />
+                </section> */}
             </main>
         </div>
         </div>

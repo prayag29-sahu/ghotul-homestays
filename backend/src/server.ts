@@ -49,7 +49,7 @@ app.use("/api/notifyOwner", notifyOwnerRouter);
 app.use("/api/booking", bookingRoutes);
 app.use("/api/contact", contactRoutes);
 app.use("/api", emailRoutes);
-app.use("/api/email", emailRoutes);
+app.use("/api/email", emailRoutes); //
 app.use("/api/requestSignup", requestSignupRoutes);
 app.use("/api/reviews", reviewRoutes);
 app.use("/api/verify", verifyRoutes);
