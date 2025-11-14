@@ -64,7 +64,7 @@ export default function BookingsDashboard() {
     }, [search, filterRoom, bookings]);
 
     return (
-        <div id="bookings" className="p-6 text- black w-full">
+        <div id="bookings" className="p-6 text-black w-full">
             {/* Header */}
             <h1 className="text-3xl font-bold text-[#8B3B0F] mb-4">
                 Booking Management
