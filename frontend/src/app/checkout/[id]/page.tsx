@@ -8,7 +8,7 @@ import { useParams, useSearchParams } from "next/navigation";
 // import Link from "next/link";
 import { CheckCircleIcon, ArrowPathIcon } from "@heroicons/react/24/solid";
 import Link from "next/link";
-const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com" || "http://localhost:3000";
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
 export default function CheckoutPage() {
     const form = useRef<HTMLFormElement>(null);
     const params = useParams();
