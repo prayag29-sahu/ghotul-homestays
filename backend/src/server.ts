@@ -84,7 +84,6 @@ import express from "express";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
 import cors from "cors";
-import Razorpay from "razorpay";
 import crypto from "crypto";
 
 // 🧩 Import all existing routes
@@ -137,31 +136,29 @@ mongoose
 // =====================================
 app.post("/api/payment/create-order", async (req, res) => {
     try {
+        const RazorpayModule = await import("razorpay");
+        const Razorpay = RazorpayModule.default;
+
         const razorpay = new Razorpay({
-            key_id: process.env.RAZORPAY_KEY_ID!,
-            key_secret: process.env.RAZORPAY_SECRET!,
+            key_id: process.env.RAZORPAY_KEY_ID,
+            key_secret: process.env.RAZORPAY_SECRET,
         });
 
         const { amount, currency, receipt } = req.body;
 
-        const options = { amount, currency, receipt };
-
-        const order = await razorpay.orders.create(options);
-
-        if (!order) {
-            return res.status(500).json({
-                success: false,
-                message: "Order creation failed",
-            });
-        }
+        const order = await razorpay.orders.create({
+            amount,
+            currency,
+            receipt,
+        });
 
         res.json(order);
-
     } catch (error) {
         console.log("❌ ORDER ERROR:", error);
-        res.status(500).json({ success: false, message: "Order failed" });
+        res.status(500).json({ success: false });
     }
 });
+
 
 
 // ===============================================
