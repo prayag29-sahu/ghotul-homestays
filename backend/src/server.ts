@@ -136,6 +136,7 @@ mongoose
 // =====================================
 app.post("/api/payment/create-order", async (req, res) => {
     try {
+        // @ts-ignore
         const RazorpayModule = await import("razorpay");
         const Razorpay = RazorpayModule.default;
 
