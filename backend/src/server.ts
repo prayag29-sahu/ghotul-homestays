@@ -84,7 +84,7 @@ import express from "express";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
 import cors from "cors";
-const Razorpay = require("razorpay");
+import Razorpay from "razorpay";
 import crypto from "crypto";
 
 // 🧩 Import all existing routes
