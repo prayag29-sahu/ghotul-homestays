@@ -77,73 +77,74 @@ export default function CheckoutPage() {
             setStatus({ text: "Failed to send booking email ❌", type: "error" });
         }
     };
-const handlePayment = async () => {
-    const amount = Number(room.totalPrice) * 100;
+    const handlePayment = async () => {
+        const amount = Number(room.totalPrice) * 100;
 
-    // 1️⃣ Create Order
-    const orderRes = await fetch(`${baseUrl}/api/payment/create-order`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            amount,
-            currency: "INR",
-            receipt: "receipt_" + Date.now(),
-        }),
-    });
+        // 1️⃣ Create Order
+        const orderRes = await fetch(`${baseUrl}/api/payment/create-order`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                amount,
+                currency: "INR",
+                receipt: "receipt_" + Date.now(),
+            }),
+        });
 
-    const order = await orderRes.json();
-    if (!order.id) return alert("Order creation failed");
+        const order = await orderRes.json();
+        if (!order.id) return alert("Order creation failed");
+        console.log("Key:", process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID);
 
-    // 2️⃣ Razorpay Options
-    const options: any = {
-        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
-        amount: order.amount,
-        currency: order.currency,
-        name: "Ghotul Homestays",
-        order_id: order.id,
-        prefill: {
-            name: formData.firstName + " " + formData.lastName,
-            email: formData.email,
-            contact: formData.phone,
-        },
-        handler: async function (response: any) {
-            // 3️⃣ Verify Payment
-            const verifyRes = await fetch(`${baseUrl}/api/payment/verify`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(response),
-            });
+        // 2️⃣ Razorpay Options
+        const options: any = {
+            key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+            amount: order.amount,
+            currency: order.currency,
+            name: "Ghotul Homestays",
+            order_id: order.id,
+            prefill: {
+                name: formData.firstName + " " + formData.lastName,
+                email: formData.email,
+                contact: formData.phone,
+            },
+            handler: async function (response: any) {
+                // 3️⃣ Verify Payment
+                const verifyRes = await fetch(`${baseUrl}/api/payment/verify`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(response),
+                });
 
-            const verify = await verifyRes.json();
-            if (!verify.success) return alert("Payment verification failed");
+                const verify = await verifyRes.json();
+                if (!verify.success) return alert("Payment verification failed");
 
-            // 4️⃣ Save Booking + Send Emails
-            await fetch(`${baseUrl}/api/booking/sendBookingEmails`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    ...formData,
-                    room,
-                    checkIn,
-                    checkOut,
-                    subId: room.id,
-                    payment: {
-                        orderId: response.razorpay_order_id,
-                        paymentId: response.razorpay_payment_id,
-                        signature: response.razorpay_signature,
-                        status: "paid",
-                    },
-                }),
-            });
+                // 4️⃣ Save Booking + Send Emails
+                await fetch(`${baseUrl}/api/booking/sendBookingEmails`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        ...formData,
+                        room,
+                        checkIn,
+                        checkOut,
+                        subId: room.id,
+                        payment: {
+                            orderId: response.razorpay_order_id,
+                            paymentId: response.razorpay_payment_id,
+                            signature: response.razorpay_signature,
+                            status: "paid",
+                        },
+                    }),
+                });
 
-            alert("Payment + Booking Success");
-        },
-        theme: { color: "#8B3B0F" },
+                alert("Payment + Booking Success");
+            },
+            theme: { color: "#8B3B0F" },
+        };
+
+        const rzp1 = new window.Razorpay(options);
+        rzp1.open();
     };
-
-    const rzp1 = new window.Razorpay(options);
-    rzp1.open();
-};
 
     return (
         <>
