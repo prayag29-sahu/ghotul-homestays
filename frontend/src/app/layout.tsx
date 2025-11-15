@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-sync-scripts */
 /* eslint-disable @next/next/next-script-for-ga */
 // import type { Metadata } from "next";
 // import { Inter } from "next/font/google";
@@ -86,6 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             `,
           }}
         />
+        
       </head>
       <body className={`${inter.variable} font-sans`}>
         <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KTKD63X5"
@@ -95,6 +97,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </LayoutWithAuth>
         </AuthProvider>
+        <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
       </body>
     </html>
   );

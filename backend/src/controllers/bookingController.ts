@@ -290,10 +290,19 @@ export const sendBookingEmails = async (req: Request, res: Response) => {
       },
       checkIn,
       checkOut,
-      subId: subId || null,
+      subId,
       bookingDate,
-      createdAt: new Date(),
+
+      // ⭐ Payment Details
+      payment: {
+        orderId: req.body.payment?.orderId,
+        paymentId: req.body.payment?.paymentId,
+        signature: req.body.payment?.signature,
+        amount: room.totalPrice * 100,
+        status: req.body.payment?.status || "paid",
+      },
     });
+
 
     console.log("✅ Booking stored in MongoDB");
 

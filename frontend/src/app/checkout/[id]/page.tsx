@@ -8,7 +8,7 @@ import { useParams, useSearchParams } from "next/navigation";
 // import Link from "next/link";
 import { CheckCircleIcon, ArrowPathIcon } from "@heroicons/react/24/solid";
 import Link from "next/link";
-const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com" || "http://localhost:3000";
 export default function CheckoutPage() {
     const form = useRef<HTMLFormElement>(null);
     const params = useParams();
@@ -77,6 +77,73 @@ export default function CheckoutPage() {
             setStatus({ text: "Failed to send booking email ❌", type: "error" });
         }
     };
+const handlePayment = async () => {
+    const amount = Number(room.totalPrice) * 100;
+
+    // 1️⃣ Create Order
+    const orderRes = await fetch(`${baseUrl}/api/payment/create-order`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            amount,
+            currency: "INR",
+            receipt: "receipt_" + Date.now(),
+        }),
+    });
+
+    const order = await orderRes.json();
+    if (!order.id) return alert("Order creation failed");
+
+    // 2️⃣ Razorpay Options
+    const options: any = {
+        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+        amount: order.amount,
+        currency: order.currency,
+        name: "Ghotul Homestays",
+        order_id: order.id,
+        prefill: {
+            name: formData.firstName + " " + formData.lastName,
+            email: formData.email,
+            contact: formData.phone,
+        },
+        handler: async function (response: any) {
+            // 3️⃣ Verify Payment
+            const verifyRes = await fetch(`${baseUrl}/api/payment/verify`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(response),
+            });
+
+            const verify = await verifyRes.json();
+            if (!verify.success) return alert("Payment verification failed");
+
+            // 4️⃣ Save Booking + Send Emails
+            await fetch(`${baseUrl}/api/booking/sendBookingEmails`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    ...formData,
+                    room,
+                    checkIn,
+                    checkOut,
+                    subId: room.id,
+                    payment: {
+                        orderId: response.razorpay_order_id,
+                        paymentId: response.razorpay_payment_id,
+                        signature: response.razorpay_signature,
+                        status: "paid",
+                    },
+                }),
+            });
+
+            alert("Payment + Booking Success");
+        },
+        theme: { color: "#8B3B0F" },
+    };
+
+    const rzp1 = new window.Razorpay(options);
+    rzp1.open();
+};
 
     return (
         <>
@@ -143,6 +210,7 @@ export default function CheckoutPage() {
                             <button
                                 type="submit"
                                 disabled={!agreed}
+                                onClick={handlePayment}
                                 className={`${agreed ? "brown-bg hover:bg-[#a97648] cursor-pointer" : "bg-gray-400 cursor-not-allowed"} text-white font-semibold py-3 px-6 rounded-full transition-all mt-6 w-full sm:w-auto`}
                             >
                                 Confirm Booking
