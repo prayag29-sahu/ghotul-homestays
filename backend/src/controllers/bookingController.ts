@@ -337,12 +337,24 @@ export const getAllBookings = async (_req: Request, res: Response) => {
       lastName: item.lastName,
       email: item.email,
       phone: item.phone,
+
       room: item.room,
       checkIn: item.checkIn,
       checkOut: item.checkOut,
       subId: item.subId || null,
+
       bookingDate: item.bookingDate,
       createdAt: item.createdAt,
+
+      // ⭐ Correct payment block
+      payment: item.payment
+        ? {
+            orderId: item.payment.orderId || null,
+            paymentId: item.payment.paymentId || null,
+            signature: item.payment.signature || null,
+            status: item.payment.status || "paid",
+          }
+        : null,
     }));
 
     res.status(200).json({ success: true, data });
@@ -354,3 +366,4 @@ export const getAllBookings = async (_req: Request, res: Response) => {
     });
   }
 };
+
