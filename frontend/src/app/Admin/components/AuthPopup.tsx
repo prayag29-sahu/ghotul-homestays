@@ -1,15 +1,18 @@
 "use client";
 
 import React from "react";
-import { useRouter } from "next/navigation";
+import LoginPage from "@/components/Pages/Login";
 
 interface AuthPopupProps {
     message?: string;
     onClose?: () => void;  // Optional callback
 }
+function login()
+{
+    <LoginPage onLoginSuccess={() => setShowLogin(false)} />
+}
 
 export default function AuthPopup({ message, onClose }: AuthPopupProps) {
-    const router = useRouter();
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
@@ -23,7 +26,7 @@ export default function AuthPopup({ message, onClose }: AuthPopupProps) {
 
                 <div className="flex justify-center gap-3">
                     <button
-                        onClick={() => router.push("/login")}
+                        onClick={() => login}
                         className="px-6 py-2 rounded-full brown-bg text-white hover:opacity-90"
                     >
                         Login
@@ -51,3 +54,7 @@ export default function AuthPopup({ message, onClose }: AuthPopupProps) {
         </div>
     );
 }
+function setShowLogin(arg0: boolean): void {
+    throw new Error("Function not implemented.");
+}
+

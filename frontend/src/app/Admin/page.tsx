@@ -324,6 +324,7 @@ import React, { useEffect, useState } from "react";
 import { useAuth } from "../../authContext";   // ✔ your context hook
 import { useRouter } from "next/navigation";
 import AuthPopup from "./components/AuthPopup";
+import LoginPage from "@/components/Pages/Login";
 
 
 export default function OwnerDashboard() {
@@ -357,12 +358,15 @@ export default function OwnerDashboard() {
         return <p className="text-center mt-10">Checking authentication...</p>;
     }
 
+    function login(){
+        <LoginPage onLoginSuccess={() => setShowLogin(false)} />
+    }
     // Not logged in OR not admin → show AuthPopup and stop page from rendering
     if (showAuthPopup) {
         return (
             <AuthPopup
                 message="You must be logged in with admin access to view this page."
-                onClose={() => router.push("/login")}  // Optional: close → go login
+                onClose={() => login}  // Optional: close → go login
             />
         );
     }
@@ -399,3 +403,7 @@ export default function OwnerDashboard() {
         </div>
     );
 }
+function setShowLogin(arg0: boolean): void {
+    throw new Error("Function not implemented.");
+}
+
