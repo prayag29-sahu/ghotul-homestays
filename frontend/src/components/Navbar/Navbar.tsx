@@ -29,6 +29,9 @@ interface NavbarProps {
     user: User | null;
 }
 
+const ADMIN_EMAILS = ["sahuprayag229@gmail.com", "shivani.sahu003@gmail.com"];
+const MARKETING_EMAILS = ["sahuprayag229@gmail.com", "shivani.sahu003@gmail.com","Ravikantkd@gmail.com"];
+
 export default function Navbar({ user }: NavbarProps) {
     const [scrolled, setScrolled] = useState(false);
     const [moreOpen, setMoreOpen] = useState(false);
@@ -205,7 +208,7 @@ export default function Navbar({ user }: NavbarProps) {
                                             </Link>
 
                                             {/* ADMIN DASHBOARD (only admin can see) */}
-                                            {user?.email === "sahuprayag229@gmail.com" && (
+                                            {ADMIN_EMAILS.includes(user?.email ?? "") && (
                                                 <Link
                                                     href="/Admin"
                                                     onClick={() => setOpen(false)}
@@ -215,7 +218,7 @@ export default function Navbar({ user }: NavbarProps) {
                                                 </Link>
                                             )}
                                             {/* Marketing DASHBOARD (only admin can see) */}
-                                            {user?.email === "sahuprayag229@gmail.com" && (
+                                            {MARKETING_EMAILS.includes(user?.email ?? "") && (
                                                 <Link
                                                     href="/marketing-dashboard"
                                                     onClick={() => setOpen(false)}
@@ -279,7 +282,7 @@ export default function Navbar({ user }: NavbarProps) {
                                             </Link>
 
                                             {/* ADMIN DASHBOARD – only for admin */}
-                                            {user?.email === "sahuprayag229@gmail.com" && (
+                                            {ADMIN_EMAILS.includes(user?.email ?? "") && (
                                                 <Link
                                                     href="/Admin"
                                                     onClick={() => setOpen(false)}
@@ -290,7 +293,7 @@ export default function Navbar({ user }: NavbarProps) {
                                             )}
 
                                             {/* Marketing DASHBOARD (only admin can see) */}
-                                            {user?.email === "sahuprayag229@gmail.com" && (
+                                            {MARKETING_EMAILS.includes(user?.email ?? "") &&  (
                                                 <Link
                                                     href="/marketing-dashboard"
                                                     onClick={() => setOpen(false)}
