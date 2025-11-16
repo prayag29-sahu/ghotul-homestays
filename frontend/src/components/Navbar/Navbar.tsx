@@ -189,26 +189,47 @@ export default function Navbar({ user }: NavbarProps) {
                                 {open && (
                                     <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg border border-gray-200 z-50">
                                         <div className="py-1">
-                                            <p className="px-4 py-2 text-gray-800 text-sm font-semibold">{user.displayName || user.email}</p>
-                                            <hr />
 
-                                            <Link href="/" className="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100 text-sm">Home</Link>
+                                            {/* USER NAME */}
+                                            <p className="px-4 py-2 text-gray-800 text-sm font-semibold border-b">
+                                                {user.displayName || user.email}
+                                            </p>
+
+                                            {/* HOME */}
+                                            <Link
+                                                href="/"
+                                                onClick={() => setOpen(false)}
+                                                className="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100 text-sm"
+                                            >
+                                                Home
+                                            </Link>
+
+                                            {/* ADMIN DASHBOARD (only admin can see) */}
                                             {user?.email === "sahuprayag229@gmail.com" && (
-                                                <li>
-                                                    <Link
-                                                        href="/Admin"
-                                                        className="relative transition-all duration-200 hover:text-[#8B3B0F]"
-                                                    >
-                                                        Admin Dashboard
-                                                    </Link>
-                                                </li>
+                                                <Link
+                                                    href="/Admin"
+                                                    onClick={() => setOpen(false)}
+                                                    className="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100 text-sm font-medium"
+                                                >
+                                                    Admin Dashboard
+                                                </Link>
                                             )}
-                                            <button aria-label="Logout" onClick={handleLogout} className="w-full text-left px-4 py-2 text-red-600 hover:bg-gray-100 text-sm font-semibold">
+
+                                            {/* LOGOUT */}
+                                            <button
+                                                aria-label="Logout"
+                                                onClick={() => {
+                                                    handleLogout();
+                                                    setOpen(false);
+                                                }}
+                                                className="block w-full text-left px-4 py-2 text-red-600 hover:bg-gray-100 text-sm font-semibold"
+                                            >
                                                 Logout
                                             </button>
                                         </div>
                                     </div>
                                 )}
+
                             </div>
                         ) : (
                             <button aria-label="Login" onClick={() => setShowLogin(true)} className={`relative cursor-pointer flex items-center text-lg gap-1 text-white hover:text-[#8B3B0F] ${scrolled ? "text-lg brown-text" : "text-lg text-white group-hover:text-[#A34717]"}`}>
@@ -232,23 +253,47 @@ export default function Navbar({ user }: NavbarProps) {
                                 {open && (
                                     <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg border border-gray-200 z-50">
                                         <div className="py-1">
-                                            <p className="px-4 py-2 text-gray-800 text-sm font-semibold">{user.displayName || user.email}</p>
-                                            <hr />
-                                            <Link href="/" onClick={() => setOpen(false)} className="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100 text-sm">Home</Link>
+
+                                            {/* User Name */}
+                                            <p className="px-4 py-2 text-gray-800 text-sm font-semibold border-b">
+                                                {user.displayName || user.email}
+                                            </p>
+
+                                            {/* HOME */}
+                                            <Link
+                                                href="/"
+                                                onClick={() => setOpen(false)}
+                                                className="block px-4 py-2 text-gray-700 hover:bg-gray-100 text-sm"
+                                            >
+                                                Home
+                                            </Link>
+
+                                            {/* ADMIN DASHBOARD – only for admin */}
                                             {user?.email === "sahuprayag229@gmail.com" && (
-                                                <li>
-                                                    <Link
-                                                        href="/Admin"
-                                                        className="relative transition-all duration-200 hover:text-[#8B3B0F]"
-                                                    >
-                                                        Admin Dashboard
-                                                    </Link>
-                                                </li>
+                                                <Link
+                                                    href="/Admin"
+                                                    onClick={() => setOpen(false)}
+                                                    className="block px-4 py-2 text-gray-700 hover:bg-gray-100 text-sm font-medium"
+                                                >
+                                                    Admin Dashboard
+                                                </Link>
                                             )}
-                                            <button aria-label="Logout" onClick={() => { handleLogout(); setOpen(false); }} className="w-full text-left px-4 py-2 text-red-600 hover:bg-gray-100 text-sm font-semibold">Logout</button>
+
+                                            {/* LOGOUT */}
+                                            <button
+                                                aria-label="Logout"
+                                                onClick={() => {
+                                                    handleLogout();
+                                                    setOpen(false);
+                                                }}
+                                                className="block w-full text-left px-4 py-2 text-red-600 hover:bg-gray-100 text-sm font-semibold"
+                                            >
+                                                Logout
+                                            </button>
                                         </div>
                                     </div>
                                 )}
+
                             </div>
                         ) : (
                             <button aria-label="Login" onClick={() => setShowLogin(true)} className={`font-dm hover:text-[#8B3B0F] ${scrolled ? "text-brown-700" : "text-white"}`}>
