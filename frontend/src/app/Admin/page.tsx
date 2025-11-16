@@ -410,7 +410,7 @@ export default function OwnerDashboard() {
     // ADMIN DASHBOARD CONTENT
     // -------------------------
     return (
-        <div className="pt-20 brown-bg">
+        <div className="pt-20 bg-ghotul-gradient text-white">
             <div className="flex bg-[#f7f8fa] min-h-screen">
                 <Sidebar />
 
