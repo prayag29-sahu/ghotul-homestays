@@ -320,10 +320,52 @@ import RoomCard from "../Admin/components/RoomCard";
 import LoginData from "../Admin/components/LoginData"
 import BookingsDashboard from "../Admin/components/BookingDetails";
 import MarketingDashboard from "../marketing-dashboard/page";
+import React, { useEffect, useState } from "react";
+import { useAuth } from "../../authContext";   // ✔ your context hook
+import { useRouter } from "next/navigation";
+import AuthPopup from "./components/AuthPopup";
 
 
 export default function OwnerDashboard() {
+    const { user, loading } = useAuth();
+    const router = useRouter();
 
+    // Admin email
+    const ADMIN_EMAIL = "sahuprayag229@gmail.com";
+
+    // Popup control
+    const [showAuthPopup, setShowAuthPopup] = useState(false);
+
+    useEffect(() => {
+        if (loading) return;
+
+        // Not logged in → show popup
+        if (!user) {
+            setShowAuthPopup(true);
+            return;
+        }
+
+        // Logged in but not admin → show popup
+        if (user.email !== ADMIN_EMAIL) {
+            setShowAuthPopup(true);
+            return;
+        }
+    }, [user, loading]);
+
+    // While checking auth → show loader
+    if (loading) {
+        return <p className="text-center mt-10">Checking authentication...</p>;
+    }
+
+    // Not logged in OR not admin → show AuthPopup and stop page from rendering
+    if (showAuthPopup) {
+        return (
+            <AuthPopup
+                message="You must be logged in with admin access to view this page."
+                onClose={() => router.push("/login")}  // Optional: close → go login
+            />
+        );
+    }
     return (
         <div className="pt-20 brown-bg">
             <div className="flex bg-[#f7f8fa]  min-h-screen">

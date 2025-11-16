@@ -71,7 +71,7 @@ export default function Sidebar() {
           className="flex items-center gap-3 text-gray-700 hover:text-[#8B3B0F] cursor-pointer px-3 py-2 rounded-lg hover:bg-[#8B3B0F]/10"
         >
           <FaBed />
-          <span>Makrketing Enquiry</span>
+          <span>Marketing Enquiry</span>
         </li>
         <li
           onClick={() => scrollToSection("rooms")}
