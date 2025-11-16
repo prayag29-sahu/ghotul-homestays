@@ -6,6 +6,9 @@ import Table from "./components/Table";
 import "../book-hostels-in-guwahati/Components/landing.css"
 import LoginPage from "@/components/Pages/Login";
 import { useAuth } from "../../authContext";
+import { useRouter } from "next/navigation";
+
+
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
 
@@ -40,7 +43,7 @@ export default function MarketingDashboard() {
     // States
     const [showLoginPopup, setShowLoginPopup] = useState(false);
     const [authErrorMsg, setAuthErrorMsg] = useState("");
-
+    const router = useRouter();
     // -------------------------
     // AUTH CHECK
     // -------------------------
@@ -96,13 +99,17 @@ export default function MarketingDashboard() {
                         {/* RIGHT SIDE BACK BUTTON */}
                         <button
                             aria-label="close login popup"
-                            onClick={() => setShowLoginPopup(false)}
+                            onClick={() => {
+                                router.push("/");   // ✅ Direct Home Page Redirect
+                                setShowLoginPopup(false);
+                            }}
                             className="absolute top-4 right-4 flex items-center gap-2 text-[#7b4b2a] font-semibold 
-                                   bg-white/80 backdrop-blur-sm border border-[#d7c3ad] px-4 py-2 rounded-full 
-                                   shadow-sm hover:bg-[#f4ece5] transition-all z-50"
+               bg-white/80 backdrop-blur-sm border border-[#d7c3ad] px-4 py-2 rounded-full 
+               shadow-sm hover:bg-[#f4ece5] transition-all z-50"
                         >
                             Go Back →
                         </button>
+
 
                         {/* Error message */}
                         {authErrorMsg && (

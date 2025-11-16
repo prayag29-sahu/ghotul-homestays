@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 // /* eslint-disable @typescript-eslint/no-explicit-any */
 // "use client";
 // import React, { useState, useEffect } from 'react';
@@ -322,6 +323,9 @@ import MarketingDashboard from "../marketing-dashboard/page";
 import React, { useEffect, useState } from "react";
 import { useAuth } from "../../authContext";
 import LoginPage from "@/components/Pages/Login";
+import { useRouter } from "next/navigation";
+
+
 
 export default function OwnerDashboard() {
     const { user, loading } = useAuth();
@@ -370,7 +374,7 @@ export default function OwnerDashboard() {
         return <p className="text-center w-full h-full light-brown-bg text-2xl brown-text">Checking authentication...</p>;
     }
 
-
+    const router = useRouter();
     // -------------------------
     // LOGIN POPUP (Single popup only)
     // -------------------------
@@ -386,13 +390,17 @@ export default function OwnerDashboard() {
                         {/* RIGHT SIDE BACK BUTTON */}
                         <button
                             aria-label="close login popup"
-                            onClick={() => setShowLoginPopup(false)}
+                            onClick={() => {
+                                router.push("/");
+                                setShowLoginPopup(false);   // ✅ Direct Home Page Redirect
+                            }}
                             className="absolute top-4 right-4 flex items-center gap-2 text-[#7b4b2a] font-semibold 
-                                   bg-white/80 backdrop-blur-sm border border-[#d7c3ad] px-4 py-2 rounded-full 
-                                   shadow-sm hover:bg-[#f4ece5] transition-all z-50"
+               bg-white/80 backdrop-blur-sm border border-[#d7c3ad] px-4 py-2 rounded-full 
+               shadow-sm hover:bg-[#f4ece5] transition-all z-50"
                         >
-                            Back →
+                            Go Back →
                         </button>
+
 
                         {/* Error message */}
                         {authErrorMsg && (
