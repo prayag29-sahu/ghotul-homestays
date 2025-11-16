@@ -63,7 +63,7 @@ export default function Navbar({ user }: NavbarProps) {
     };
     useEffect(() => {
         if (user) {
-            const timer = setTimeout(() => setShowUserMenu(true), 2000);
+            const timer = setTimeout(() => setShowUserMenu(true), 100);
             return () => clearTimeout(timer);
         } else {
             setShowUserMenu(false);
