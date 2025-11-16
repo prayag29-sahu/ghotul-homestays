@@ -214,6 +214,16 @@ export default function Navbar({ user }: NavbarProps) {
                                                     Admin Dashboard
                                                 </Link>
                                             )}
+                                            {/* Marketing DASHBOARD (only admin can see) */}
+                                            {user?.email === "sahuprayag229@gmail.com" && (
+                                                <Link
+                                                    href="/marketing-dashboard"
+                                                    onClick={() => setOpen(false)}
+                                                    className="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100 text-sm font-medium"
+                                                >
+                                                    Marketing Dashboard
+                                                </Link>
+                                            )}
 
                                             {/* LOGOUT */}
                                             <button
@@ -276,6 +286,17 @@ export default function Navbar({ user }: NavbarProps) {
                                                     className="block px-4 py-2 text-gray-700 hover:bg-gray-100 text-sm font-medium"
                                                 >
                                                     Admin Dashboard
+                                                </Link>
+                                            )}
+
+                                            {/* Marketing DASHBOARD (only admin can see) */}
+                                            {user?.email === "sahuprayag229@gmail.com" && (
+                                                <Link
+                                                    href="/marketing-dashboard"
+                                                    onClick={() => setOpen(false)}
+                                                    className="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100 text-sm font-medium"
+                                                >
+                                                    Marketing Dashboard
                                                 </Link>
                                             )}
 

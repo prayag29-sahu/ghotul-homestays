@@ -360,7 +360,7 @@ export default function OwnerDashboard() {
 
     // While Firebase is checking user
     if (loading) {
-        return <p className="text-center mt-10">Checking authentication...</p>;
+        return <p className="text-center w-full h-full light-brown-bg text-2xl brown-text">Checking authentication...</p>;
     }
 
 

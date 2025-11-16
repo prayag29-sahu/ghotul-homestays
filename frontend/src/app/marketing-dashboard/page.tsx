@@ -4,6 +4,8 @@
 import { useEffect, useState } from "react";
 import Table from "./components/Table";
 import "../book-hostels-in-guwahati/Components/landing.css"
+import LoginPage from "@/components/Pages/Login";
+import { useAuth } from "../../authContext";
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
 
@@ -29,6 +31,88 @@ export default function MarketingDashboard() {
             d.name?.toLowerCase().includes(search.toLowerCase()) ||
             d.phone?.includes(search)
     );
+
+    // login
+        const { user, loading } = useAuth();
+    
+        const ADMIN_EMAIL = "sahuprayag229@gmail.com";
+    
+        // States
+        const [showLoginPopup, setShowLoginPopup] = useState(false);
+        const [authErrorMsg, setAuthErrorMsg] = useState("");
+    
+        // -------------------------
+        // AUTH CHECK
+        // -------------------------
+        useEffect(() => {
+            if (loading) return;
+    
+            // Not logged in → show login popup
+            if (!user) {
+                setAuthErrorMsg("Please login to access the admin dashboard.");
+                setShowLoginPopup(true);
+                return;
+            }
+    
+            // Logged in but not admin
+            if (user.email !== ADMIN_EMAIL) {
+                setAuthErrorMsg("Only admin can access this page.");
+                setShowLoginPopup(true);
+                return;
+            }
+    
+            // If admin is logged in correctly
+            setShowLoginPopup(false);
+            setAuthErrorMsg("");
+        }, [user, loading]);
+    
+    
+        // While Firebase is checking user
+        if (loading) {
+            return <p className="text-center w-full h-full light-brown-bg text-2xl brown-text">Checking authentication...</p>;
+        }
+    
+    
+        // -------------------------
+        // LOGIN POPUP (Single popup only)
+        // -------------------------
+        if (showLoginPopup) {
+            return (
+                <>
+                    {/* Background overlay */}
+                    <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
+                        <div className="bg-white rounded-lg p-6 w-[90%] max-w-md relative shadow-xl">
+    
+                            {/* Close Button */}
+                            <button
+                                aria-label="close login popup"
+                                onClick={() => setShowLoginPopup(false)}
+                                className="absolute top-2 right-2 text-gray-600 hover:text-black"
+                            >
+                                ✕
+                            </button>
+    
+                            {/* Error message */}
+                            {authErrorMsg && (
+                                <p className="text-center text-red-600 font-medium mb-4">
+                                    {authErrorMsg}
+                                </p>
+                            )}
+    
+                            {/* LOGIN FORM */}
+                            <LoginPage
+                                onLoginSuccess={() => {
+                                    setShowLoginPopup(false);
+                                    setAuthErrorMsg("");
+    
+                                    // re-check admin access
+                                }}
+                            />
+                        </div>
+                    </div>
+                </>
+            );
+        }
 
     return (
         <>
