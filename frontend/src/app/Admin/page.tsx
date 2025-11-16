@@ -310,29 +310,27 @@
 
 
 
-
 "use client";
+
 import Sidebar from "../Admin/components/Sidebar";
 import Header from "../Admin/components/Header";
-// import AnalyticsCards from "../Admin/components/AnalyticsCards";
-// import AvailabilityChart from "@/components/Pages/AvailabilityCalander"
 import RoomCard from "../Admin/components/RoomCard";
-import LoginData from "../Admin/components/LoginData"
+import LoginData from "../Admin/components/LoginData";
 import BookingsDashboard from "../Admin/components/BookingDetails";
 import MarketingDashboard from "../marketing-dashboard/page";
+
 import React, { useEffect, useState } from "react";
-import { useAuth } from "../../authContext";   // ✔ your context hook
-import AuthPopup from "./components/AuthPopup";
+import { useAuth } from "../../authContext";
 import LoginPage from "@/components/Pages/Login";
 
-
 export default function OwnerDashboard() {
-     const { user, loading } = useAuth();
+    const { user, loading } = useAuth();
 
     const ADMIN_EMAIL = "sahuprayag229@gmail.com";
 
-    const [showAuthPopup, setShowAuthPopup] = useState(false);
-    const [showLogin, setShowLogin] = useState(false);
+    // States
+    const [showLoginPopup, setShowLoginPopup] = useState(false);
+    const [authErrorMsg, setAuthErrorMsg] = useState("");
 
     // -------------------------
     // AUTH CHECK
@@ -340,98 +338,103 @@ export default function OwnerDashboard() {
     useEffect(() => {
         if (loading) return;
 
-        // Not logged in → show popup
+        // Not logged in → show login popup
         if (!user) {
-            setShowAuthPopup(true);
+            setAuthErrorMsg("Please login to access the admin dashboard.");
+            setShowLoginPopup(true);
             return;
         }
 
-        // Logged in but not admin → show popup
+        // Logged in but not admin
         if (user.email !== ADMIN_EMAIL) {
-            setShowAuthPopup(true);
+            setAuthErrorMsg("Only admin can access this page.");
+            setShowLoginPopup(true);
             return;
         }
+
+        // If admin is logged in correctly
+        setShowLoginPopup(false);
+        setAuthErrorMsg("");
     }, [user, loading]);
 
 
+    // While Firebase is checking user
     if (loading) {
         return <p className="text-center mt-10">Checking authentication...</p>;
     }
 
+
     // -------------------------
-    // If not allowed → Show Popup instead of page
+    // LOGIN POPUP (Single popup only)
     // -------------------------
-    if (showAuthPopup) {
+    if (showLoginPopup) {
         return (
             <>
-                <AuthPopup
-                    message="Only admin users can access this page."
-                    onClose={() => {
-                        setShowAuthPopup(false);
-                        setShowLogin(true); // Open login popup
-                    }}
-                />
+                {/* Background overlay */}
+                <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
+                    <div className="bg-white rounded-lg p-6 w-[90%] max-w-md relative shadow-xl">
 
-                {/* LOGIN POPUP */}
-                {showLogin && (
-                    <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
-                        <div className="bg-white rounded-lg p-6 w-[90%] max-w-md relative shadow-xl">
-                            <button
-                                aria-label="close login popup"
-                                onClick={() => setShowLogin(false)}
-                                className="absolute top-2 right-2 text-gray-600 hover:text-black"
-                            >
-                                ✕
-                            </button>
+                        {/* Close Button */}
+                        <button
+                            aria-label="close login popup"
+                            onClick={() => setShowLoginPopup(false)}
+                            className="absolute top-2 right-2 text-gray-600 hover:text-black"
+                        >
+                            ✕
+                        </button>
 
-                            <LoginPage
-                                onLoginSuccess={() => {
-                                    setShowLogin(false);
-                                    setShowAuthPopup(false);
-                                    // After login → recheck auth automatically
-                                }}
-                            />
-                        </div>
+                        {/* Error message */}
+                        {authErrorMsg && (
+                            <p className="text-center text-red-600 font-medium mb-4">
+                                {authErrorMsg}
+                            </p>
+                        )}
+
+                        {/* LOGIN FORM */}
+                        <LoginPage
+                            onLoginSuccess={() => {
+                                setShowLoginPopup(false);
+                                setAuthErrorMsg("");
+
+                                // re-check admin access
+                            }}
+                        />
                     </div>
-                )}
+                </div>
             </>
         );
     }
 
+
+    // -------------------------
+    // ADMIN DASHBOARD CONTENT
+    // -------------------------
     return (
         <div className="pt-20 brown-bg">
-            <div className="flex bg-[#f7f8fa]  min-h-screen">
+            <div className="flex bg-[#f7f8fa] min-h-screen">
                 <Sidebar />
 
                 <main className="flex-1 p-5 sm:p-10 overflow-y-auto">
                     <Header />
 
-                    {/* <section className="mt-6">
-                    <AnalyticsCards />
-                </section> */}
-
                     <section className="mt-10">
                         <LoginData />
                     </section>
+
                     <section className="mt-10">
                         <MarketingDashboard />
                     </section>
+
                     <section className="mt-10">
                         <RoomCard />
                     </section>
+
                     <section className="mt-10">
                         <BookingsDashboard />
                     </section>
 
-                    {/* <section className="mt-10 text-black">
-                    <AvailabilityChart user={null} />
-                </section> */}
                 </main>
             </div>
         </div>
     );
 }
-function setShowLogin(arg0: boolean): void {
-    throw new Error("Function not implemented.");
-}
-
