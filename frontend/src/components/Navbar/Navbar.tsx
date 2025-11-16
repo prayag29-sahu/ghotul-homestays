@@ -63,7 +63,7 @@ export default function Navbar({ user }: NavbarProps) {
     };
     useEffect(() => {
         if (user) {
-            const timer = setTimeout(() => setShowUserMenu(true), 5000);
+            const timer = setTimeout(() => setShowUserMenu(true), 2000);
             return () => clearTimeout(timer);
         } else {
             setShowUserMenu(false);
@@ -356,13 +356,31 @@ export default function Navbar({ user }: NavbarProps) {
 
             {/* Login Modal */}
             {showLogin && (
-                <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
-                    <div className="bg-white rounded-lg p-6 w-[90%] max-w-md relative shadow-xl">
-                        <button aria-label="close login popup" onClick={() => setShowLogin(false)} className="absolute top-2 right-2 text-gray-600 hover:text-black">✕</button>
+                <div className="fixed inset-0 bg-white flex justify-center items-center z-50">
+
+                    {/* FULLSCREEN LOGIN — no small container */}
+                    <div className="w-full h-full relative">
+                        <button
+                            aria-label="back"
+                            onClick={() => setShowLogin(false)}
+                            className="absolute top-4 right-4 flex items-center gap-2 text-[#7b4b2a] font-semibold 
+               bg-white/80 backdrop-blur-sm border border-[#d7c3ad] px-4 py-2 rounded-full 
+               shadow-sm hover:bg-[#f4ece5] transition-all z-50"
+                        >
+                            Go Back →
+                        </button>
+
+
+
+
+                        {/* FULLSCREEN LOGIN COMPONENT */}
                         <LoginPage onLoginSuccess={() => setShowLogin(false)} />
+
                     </div>
+
                 </div>
             )}
+
 
             {menuOpen && (
                 <div className="fixed top-0 left-0 w-[80%] max-w-xs h-full bg-white z-50 shadow-2xl flex flex-col justify-between overflow-y-auto animate-slideIn">

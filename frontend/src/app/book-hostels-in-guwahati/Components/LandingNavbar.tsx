@@ -989,8 +989,8 @@ export default function Navbar({ user }: NavbarProps) {
             {/* 🟤 NAVBAR SECTION */}
             <header
                 className={`group fixed top-0 w-full z-50 transition-all duration-500 backdrop-blur-md ${scrolled
-                        ? "bg-[#fff8f1]/95 shadow-md border-b border-[#d8b996]/50"
-                        : "relative bg-ghotul-gradient text-white shadow-[0_4px_20px_rgba(123,58,21,0.35)]"
+                    ? "bg-[#fff8f1]/95 shadow-md border-b border-[#d8b996]/50"
+                    : "relative bg-ghotul-gradient text-white shadow-[0_4px_20px_rgba(123,58,21,0.35)]"
                     }`}
             >
                 <nav className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-2 lg:px-10">
@@ -1138,14 +1138,27 @@ export default function Navbar({ user }: NavbarProps) {
 
             {showLogin && (
                 <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
-                    <div className="bg-white rounded-lg p-6 w-[90%] max-w-md relative shadow-xl">
-                        <button onClick={() => setShowLogin(false)} className="absolute top-2 right-2 text-gray-600">
-                            ✕
+
+                    {/* FULLSCREEN LOGIN WRAPPER */}
+                    <div className="bg-white w-full h-full relative shadow-xl overflow-hidden">
+
+                        {/* RIGHT BACK BUTTON */}
+                        <button
+                            onClick={() => setShowLogin(false)}
+                            className="absolute top-4 right-4 flex items-center gap-2 text-[#7b4b2a] font-semibold
+                           bg-white/80 backdrop-blur-sm border border-[#d7c3ad] px-4 py-2 rounded-full 
+                           shadow-sm hover:bg-[#f4ece5] transition-all z-50"
+                        >
+                            Back →
                         </button>
+
+                        {/* LOGIN COMPONENT */}
                         <LoginPage onLoginSuccess={() => setShowLogin(false)} />
                     </div>
+
                 </div>
             )}
+
 
             {/* ✅ MOBILE MENU */}
             {menuOpen && (

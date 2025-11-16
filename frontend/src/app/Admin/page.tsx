@@ -326,7 +326,7 @@ import LoginPage from "@/components/Pages/Login";
 export default function OwnerDashboard() {
     const { user, loading } = useAuth();
 
-    const ADMIN_EMAIL = "sahuprayag229@gmail.com";
+    // const ADMIN_EMAIL = "sahuprayag229@gmail.com";
 
     // States
     const [showLoginPopup, setShowLoginPopup] = useState(false);
@@ -338,21 +338,28 @@ export default function OwnerDashboard() {
     useEffect(() => {
         if (loading) return;
 
-        // Not logged in → show login popup
+        const ADMIN_EMAILS: string[] = [
+            "sahuprayag229@gmail.com",
+            "shivani.sahu003@gmail.com",
+        ];
+
+        // ❌ Not logged in
         if (!user) {
             setAuthErrorMsg("Please login to access the admin dashboard.");
             setShowLoginPopup(true);
             return;
         }
 
-        // Logged in but not admin
-        if (user.email !== ADMIN_EMAIL) {
+        const email = user.email ?? ""; // ⬅️ Converts null → empty string safely
+
+        // ❌ Logged in but not admin
+        if (!ADMIN_EMAILS.includes(email)) {
             setAuthErrorMsg("Only admin can access this page.");
             setShowLoginPopup(true);
             return;
         }
 
-        // If admin is logged in correctly
+        // ✅ Logged in & admin
         setShowLoginPopup(false);
         setAuthErrorMsg("");
     }, [user, loading]);
@@ -372,20 +379,25 @@ export default function OwnerDashboard() {
             <>
                 {/* Background overlay */}
                 <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
-                    <div className="bg-white rounded-lg p-6 w-[90%] max-w-md relative shadow-xl">
 
-                        {/* Close Button */}
+                    {/* FULLSCREEN CONTAINER — prevents squeezing */}
+                    <div className="bg-white w-full h-full relative shadow-xl overflow-hidden">
+
+                        {/* RIGHT SIDE BACK BUTTON */}
                         <button
                             aria-label="close login popup"
                             onClick={() => setShowLoginPopup(false)}
-                            className="absolute top-2 right-2 text-gray-600 hover:text-black"
+                            className="absolute top-4 right-4 flex items-center gap-2 text-[#7b4b2a] font-semibold 
+                                   bg-white/80 backdrop-blur-sm border border-[#d7c3ad] px-4 py-2 rounded-full 
+                                   shadow-sm hover:bg-[#f4ece5] transition-all z-50"
                         >
-                            ✕
+                            Back →
                         </button>
 
                         {/* Error message */}
                         {authErrorMsg && (
-                            <p className="text-center text-red-600 font-medium mb-4">
+                            <p className="absolute top-20 left-1/2 -translate-x-1/2 
+                                      text-center text-red-600 font-medium z-50">
                                 {authErrorMsg}
                             </p>
                         )}
@@ -395,8 +407,6 @@ export default function OwnerDashboard() {
                             onLoginSuccess={() => {
                                 setShowLoginPopup(false);
                                 setAuthErrorMsg("");
-
-                                // re-check admin access
                             }}
                         />
                     </div>
@@ -404,6 +414,7 @@ export default function OwnerDashboard() {
             </>
         );
     }
+
 
 
     // -------------------------
