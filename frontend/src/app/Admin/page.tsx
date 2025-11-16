@@ -322,21 +322,21 @@ import BookingsDashboard from "../Admin/components/BookingDetails";
 import MarketingDashboard from "../marketing-dashboard/page";
 import React, { useEffect, useState } from "react";
 import { useAuth } from "../../authContext";   // ✔ your context hook
-import { useRouter } from "next/navigation";
 import AuthPopup from "./components/AuthPopup";
 import LoginPage from "@/components/Pages/Login";
 
 
 export default function OwnerDashboard() {
-    const { user, loading } = useAuth();
-    const router = useRouter();
+     const { user, loading } = useAuth();
 
-    // Admin email
     const ADMIN_EMAIL = "sahuprayag229@gmail.com";
 
-    // Popup control
     const [showAuthPopup, setShowAuthPopup] = useState(false);
+    const [showLogin, setShowLogin] = useState(false);
 
+    // -------------------------
+    // AUTH CHECK
+    // -------------------------
     useEffect(() => {
         if (loading) return;
 
@@ -353,23 +353,51 @@ export default function OwnerDashboard() {
         }
     }, [user, loading]);
 
-    // While checking auth → show loader
+
     if (loading) {
         return <p className="text-center mt-10">Checking authentication...</p>;
     }
 
-    function login(){
-        <LoginPage onLoginSuccess={() => setShowLogin(false)} />
-    }
-    // Not logged in OR not admin → show AuthPopup and stop page from rendering
+    // -------------------------
+    // If not allowed → Show Popup instead of page
+    // -------------------------
     if (showAuthPopup) {
         return (
-            <AuthPopup
-                message="You must be logged in with admin access to view this page."
-                onClose={() => login}  // Optional: close → go login
-            />
+            <>
+                <AuthPopup
+                    message="Only admin users can access this page."
+                    onClose={() => {
+                        setShowAuthPopup(false);
+                        setShowLogin(true); // Open login popup
+                    }}
+                />
+
+                {/* LOGIN POPUP */}
+                {showLogin && (
+                    <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
+                        <div className="bg-white rounded-lg p-6 w-[90%] max-w-md relative shadow-xl">
+                            <button
+                                aria-label="close login popup"
+                                onClick={() => setShowLogin(false)}
+                                className="absolute top-2 right-2 text-gray-600 hover:text-black"
+                            >
+                                ✕
+                            </button>
+
+                            <LoginPage
+                                onLoginSuccess={() => {
+                                    setShowLogin(false);
+                                    setShowAuthPopup(false);
+                                    // After login → recheck auth automatically
+                                }}
+                            />
+                        </div>
+                    </div>
+                )}
+            </>
         );
     }
+
     return (
         <div className="pt-20 brown-bg">
             <div className="flex bg-[#f7f8fa]  min-h-screen">
