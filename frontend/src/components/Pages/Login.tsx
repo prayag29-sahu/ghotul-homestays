@@ -1206,7 +1206,7 @@ export default function LoginPageGhotul({ onLoginSuccess }: LoginPageProps) {
                 )}
 
                 {/* Container with sliding panels */}
-                <div className="absolute inset-0 flex">
+                <div className="hidden sm:flex absolute inset-0">
                     {/* Sign In / Sign Up panels (50% each) */}
                     <div
                         className={`w-1/2 p-10 flex items-center justify-center transition-all duration-700 ${isLogin ? "translate-x-0 opacity-100 z-20" : "-translate-x-full opacity-0 z-10"
@@ -1412,6 +1412,148 @@ export default function LoginPageGhotul({ onLoginSuccess }: LoginPageProps) {
                         </div>
                     </div>
                 </div>
+                {/* 🔥 MOBILE VERSION (stacked layout, no slider) */}
+                <div className="sm:hidden w-full h-full overflow-y-auto p-6">
+
+                    {isLogin ? (
+                        <>
+                            {/* MOBILE LOGIN FORM */}
+                            <h2 className="text-2xl font-bold text-[#7b4b2a]">Welcome Back to Ghotul!</h2>
+                            <p className="mt-2 text-sm text-gray-600">
+                                Your peaceful getaway awaits. Login to continue your stays, bookings & offers.
+                            </p>
+
+                            {/* Social */}
+                            <div className="flex gap-3 mt-5">
+                                <button onClick={handleGoogleLogin} className="flex-1 flex items-center justify-center gap-2 border rounded-lg px-3 py-2 bg-[#fcfaf7]">
+                                    <FaGoogle /> Google
+                                </button>
+                                <button onClick={handleFacebookLogin} className="flex items-center justify-center gap-2 border rounded-lg px-3 py-2 bg-[#fcfaf7]">
+                                    <FaFacebook /> Facebook
+                                </button>
+                            </div>
+
+                            <div className="flex items-center gap-3 my-4">
+                                <hr className="flex-1 border border-[#e6d8c3]" />
+                                <span className="text-xs text-gray-500">or use account</span>
+                                <hr className="flex-1 border border-[#e6d8c3]" />
+                            </div>
+
+                            <input
+                                type="email"
+                                placeholder="Email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                className="w-full bg-[#fcf8f5] border border-[#e6d8c3] rounded-lg px-4 py-3"
+                            />
+
+                            <div className="relative mt-3">
+                                <input
+                                    type={showPassword ? "text" : "password"}
+                                    placeholder="Password"
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                    className="w-full bg-[#fcf8f5] border border-[#e6d8c3] rounded-lg px-4 py-3"
+                                />
+                                <button className="absolute right-3 top-3 text-[#7b4b2a]" onClick={() => setShowPassword(!showPassword)}>
+                                    {showPassword ? "Hide" : "Show"}
+                                </button>
+                            </div>
+
+                            <div className="flex justify-between items-center text-sm mt-3">
+                                <label className="flex gap-2 items-center">
+                                    <input
+                                        type="checkbox"
+                                        checked={rememberMe}
+                                        onChange={(e) => setRememberMe(e.target.checked)}
+                                        className="accent-[#7b4b2a]"
+                                    />
+                                    Remember me
+                                </label>
+
+                                <button onClick={handleForgotPassword} className="text-[#7b4b2a] underline">
+                                    Forgot?
+                                </button>
+                            </div>
+
+                            <button
+                                onClick={handleEmailLogin}
+                                className="w-full bg-[#7b4b2a] text-white py-3 rounded-full font-semibold mt-5"
+                            >
+                                {isLoggingIn ? "Processing..." : "Sign In"}
+                            </button>
+
+                            <button onClick={() => setIsLogin(false)} className="mt-4 mx-auto text-[#7b4b2a]  block text-center">
+                                Do not have an account? Sign Up
+                            </button>
+                        </>
+                    ) : (
+                        <>
+                            {/* MOBILE SIGNUP FORM */}
+                            <h2 className="text-2xl font-bold text-[#7b4b2a]">Create Your Ghotul Account</h2>
+                            <p className="mt-2 text-sm text-gray-600">
+                                Experience warmth & comfort. Join our Ghotul family today.
+                            </p>
+
+                            <div className="flex gap-3 mt-5">
+                                <button onClick={handleGoogleLogin} className="flex-1 flex items-center justify-center gap-2 border rounded-lg px-3 py-2 bg-[#fcfaf7]">
+                                    <FaGoogle /> Google
+                                </button>
+                                <button onClick={handleFacebookLogin} className="flex items-center justify-center gap-2 border rounded-lg px-3 py-2 bg-[#fcfaf7]">
+                                    <FaFacebook /> Facebook
+                                </button>
+                            </div>
+
+                            <div className="flex items-center gap-3 my-4">
+                                <hr className="flex-1 border border-[#e6d8c3]" />
+                                <span className="text-xs text-gray-500">or use email</span>
+                                <hr className="flex-1 border border-[#e6d8c3]" />
+                            </div>
+
+                            <input
+                                type="text"
+                                placeholder="Full name"
+                                value={username}
+                                onChange={(e) => setUsername(e.target.value)}
+                                className="w-full bg-[#fcf8f5] border border-[#e6d8c3] rounded-lg px-4 py-3"
+                            />
+
+                            <input
+                                type="email"
+                                placeholder="Email address"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                className="w-full bg-[#fcf8f5] border border-[#e6d8c3] rounded-lg px-4 py-3 mt-3"
+                            />
+
+                            <input
+                                type="password"
+                                placeholder="Password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                className="w-full bg-[#fcf8f5] border border-[#e6d8c3] rounded-lg px-4 py-3 mt-3"
+                            />
+
+                            <p className="text-sm mt-1 mb-4">
+                                Strength:
+                                <span className="font-semibold ml-1">{getPasswordStrength(password)}</span>
+                            </p>
+
+                            <button
+                                onClick={handleEmailSignup}
+                                className="w-full bg-[#7b4b2a] text-white py-3 rounded-full font-semibold mt-1"
+                            >
+                                {isLoggingIn ? "Processing..." : "Create Account"}
+                            </button>
+
+                            <button onClick={() => setIsLogin(true)} className="mt-4 mx-auto text-[#7b4b2a]  block text-center">
+                                Already have an account? Sign In
+                            </button>
+                        </>
+                    )}
+
+                </div>
+
 
                 {/* OTP modal inside the component (centered card) */}
                 {showOtpPopup && (
