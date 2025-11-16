@@ -186,7 +186,16 @@ export default function Navbar({ user }: NavbarProps) {
                                 >
                                     {firstLetter}
                                 </button>
-
+                                {user?.email === "sahuprayag229@gmail.com" && (
+                                    <li>
+                                        <Link
+                                            href="/Admin"
+                                            className="relative transition-all duration-200 hover:text-[#8B3B0F]"
+                                        >
+                                            Admin Dashboard
+                                        </Link>
+                                    </li>
+                                )}
                                 {open && (
                                     <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg border border-gray-200 z-50">
                                         <div className="py-1">
@@ -219,6 +228,16 @@ export default function Navbar({ user }: NavbarProps) {
                                 <button aria-label="User menu" onClick={() => setOpen((prev) => !prev)} className="w-10 h-10 rounded-full brown-bg text-white flex items-center justify-center font-bold hover:shadow-lg transition hover:scale-[1.05]">
                                     {firstLetter}
                                 </button>
+                                {user?.email === "sahuprayag229@gmail.com" && (
+                                    <li>
+                                        <Link
+                                            href="/Admin"
+                                            className="relative transition-all duration-200 hover:text-[#8B3B0F]"
+                                        >
+                                            Admin Dashboard
+                                        </Link>
+                                    </li>
+                                )}
 
                                 {open && (
                                     <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg border border-gray-200 z-50">
@@ -238,48 +257,7 @@ export default function Navbar({ user }: NavbarProps) {
                         )}
 
 
-                        {/* <div className="flex items-center gap-4">
-                            
-                            <motion.a
-                                href="https://wa.me/919365737060"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                whileHover={{ scale: 1.2, rotate: 10 }}
-                                whileTap={{ scale: 0.9 }}
-                                transition={{ type: "spring", stiffness: 300 }}
-                                className="relative bg-[#25D366] p-3 rounded-full text-white flex items-center justify-center shadow-md hover:shadow-[#25D366]/60 hover:shadow-xl"
-                            >
-                                <FaWhatsapp className="text-[1rem]" />
-                                
-                                <span className="absolute inset-0 rounded-full animate-ping bg-[#25D366]/40" />
-                            </motion.a>
 
-                           
-                            <motion.a
-                                href="tel:+919365737060"
-                                whileHover={{ scale: 1.2, rotate: 10 }}
-                                transition={{ type: "spring", stiffness: 300 }}
-                                className="relative bg-white p-4 rounded-full border-[3px] border-[#4b0082] shadow-xl text-[#4b0082] flex items-center justify-center cursor-pointer"
-                                aria-label="Call Ghotul Homestays"
-                            >
-                                <motion.div
-                                    animate={{
-                                        rotate: [0, -10, 10, -8, 8, 0],
-                                        y: [0, -2, 0, 2, 0],
-                                    }}
-                                    transition={{
-                                        duration: 1.5,
-                                        repeat: Infinity,
-                                        ease: "easeInOut",
-                                    }}
-                                >
-                                    <FaPhoneAlt className="text-sm" />
-                                </motion.div>
-
-                                
-                                <span className="absolute inset-0 rounded-full border-[3px] border-[#4b0082]/40 animate-ping pointer-events-none"></span>
-                            </motion.a>
-                        </div> */}
 
                         <button aria-label="open menu" onClick={() => setMenuOpen(!menuOpen)} className="text-3xl focus:outline-none">
                             {menuOpen ? <XMarkIcon className="h-8 w-8 brown-text rounded-full bg-white" /> : <Bars3Icon className={`h-8 w-8 ${scrolled ? "text-gray-800" : "text-white"}`} />}
@@ -320,31 +298,6 @@ export default function Navbar({ user }: NavbarProps) {
                 </div>
             )}
 
-            {/* Mobile Menu */}
-            {/* {menuOpen && (
-                <div className="fixed top-0 left-0 w-3/4 max-w-xs h-full bg-white z-50 shadow-lg p-6 overflow-y-auto">
-                    <ul className="flex flex-col gap-6 text-lg uppercase text-gray-800">
-                        {[
-                            { label: "Home", href: "/" },
-                            { label: "Ghotul Tradition", href: "/Traditions" },
-                            { label: "Rooms", href: "/rooms" },
-                            { label: "Blogs", href: "/blogs" },
-                            { label: "Destinations", href: "/Destinations" },
-                            { label: "Contact Us", href: "/Contact" },
-                            { label: "Ratings", href: "/Review" },
-                            { label: "FAQ", href: "/FAQ" },
-                        ].map((item) => (
-                            <li key={item.label}>
-                                <Link href={item.href} onClick={() => setMenuOpen(false)} className="block py-2 px-3 rounded-lg hover:bg-[#8B3B0F]/10 hover:text-[#8B3B0F] transition-all duration-200">{item.label}</Link>
-                            </li>
-                        ))}
-                    </ul>
-
-                    <div className="mt-6">
-                        <button aria-label="Book a stay" onClick={() => { setMenuOpen(false); setShowDatepicker(true); }} className="block text-center w-full rounded-lg brown-bg px-6 py-2 font-dm text-lg font-bold brown-text shadow-md hover:scale-[1.05] hover:bg-[#8B3B0F]/90 hover:text-white transition">Book a Stay</button>
-                    </div>
-                </div>
-            )} */}
             {menuOpen && (
                 <div className="fixed top-0 left-0 w-[80%] max-w-xs h-full bg-white z-50 shadow-2xl flex flex-col justify-between overflow-y-auto animate-slideIn">
                     {/* --- Header Section --- */}
