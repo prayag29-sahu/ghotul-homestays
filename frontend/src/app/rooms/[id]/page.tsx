@@ -5,11 +5,11 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import RoomsData from "../../../../public/data/Room.json";
+// import RoomsData from "../../../../public/data/Room.json";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 // Heroicons
 import {
@@ -30,24 +30,54 @@ import {
     TruckIcon,
 } from "@heroicons/react/24/solid";
 
-import { SofaIcon, CoffeeIcon, ShowerHeadIcon,  CupSoda, Droplet } from "lucide-react"; // for sofa icon
+import { SofaIcon, CoffeeIcon, ShowerHeadIcon, CupSoda, Droplet } from "lucide-react"; // for sofa icon
 
 
 import "swiper/css";
 import "swiper/css/pagination";
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
 
 
 export default function RoomDetailPage() {
     const params = useParams();
     const { id } = params;
 
-    const room = RoomsData.find((room) => room.id === id);
+    const [room, setRoom] = useState<any | null>(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchRoom = async () => {
+            try {
+                const res = await fetch(`${baseUrl}/api/rooms/${id}`);
+                const json = await res.json();
+
+                // backend returns: { success: true, data: room }
+                setRoom(json.data || null);
+            } catch (err) {
+                console.error("ERROR FETCHING ROOM:", err);
+                setRoom(null);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchRoom();
+    }, [id]);
+
+    const photos = Array.isArray(room.photos) ? room.photos : [room.photos];
 
     const [checkIn, setCheckIn] = useState("");
     const [checkOut, setCheckOut] = useState("");
     const [nights, setNights] = useState(1);
     const [extraMattress, setExtraMattress] = useState(false);
-    if (!room) {
+    if (loading)
+        return (
+            <div className="flex justify-center items-center py-20">
+                <div className="w-12 h-12 border-4 border-[#8B3B0F]/30 border-t-[#8B3B0F] rounded-full animate-spin"></div>
+            </div>
+        );
+
+    if (!room)
         return (
             <div className="text-center py-20">
                 <h2 className="text-3xl font-bold">Room not found</h2>
@@ -56,7 +86,7 @@ export default function RoomDetailPage() {
                 </Link>
             </div>
         );
-    }
+
 
     return (
         <>
@@ -70,24 +100,7 @@ export default function RoomDetailPage() {
                 {/* Overlay */}
                 <div className="absolute inset-0 bg-black/25"></div>
 
-                {/* Content */}
-                {/* <div className="absolute inset-0 flex flex-col justify-end px-4 sm:px-10 pb-6">
 
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 w-full">
-
-                        <h1 className="text-lg sm:text-1xl md:text-2xl lg:text-3xl cinzel-text text-white leading-snug">
-                            🛌 Find Your Perfect room at Ghotul <br />“Choose from our range of rooms designed for travelers, backpackers, and friends alike.”
-                        </h1>
-
-                        <div className="mt-4 sm:mt-0 ml-auto w-fit px-3 sm:px-4 py-2 light-brown-bg text-gray-800 rounded shadow text-sm sm:text-lg">
-                            <Link href="/" className="text-gray-700 hover:text-black">
-                                Home
-                            </Link>{" "}
-                            &nbsp;/&nbsp;
-                            <span className="brown-text">Rooms Deatails</span>
-                        </div>
-                    </div>
-                </div> */}
             </div>
 
             {/* Room Details Section */}
@@ -107,7 +120,7 @@ export default function RoomDetailPage() {
                             pagination={{ clickable: true }}
                             className="w-full h-[300px] sm:h-[350px] lg:h-[400px] bg-white shadow-lg rounded-xl overflow-hidden"
                         >
-                            {room.photos.map((photo, index: number) => (
+                            {photos.map((photo:string, index:string) => (
                                 <SwiperSlide key={index}>
                                     <img
                                         src={photo.startsWith("/") ? photo : `/${photo}`}
@@ -116,6 +129,7 @@ export default function RoomDetailPage() {
                                     />
                                 </SwiperSlide>
                             ))}
+
                         </Swiper>
 
                         {/* Key Features */}
@@ -133,16 +147,16 @@ export default function RoomDetailPage() {
                                     { icon: SofaIcon, label: "Sofa & Table" },
                                     { icon: CoffeeIcon, label: "In-House Cafe" },
                                 ].map((f, i) => (
-                                        <div
-                                            key={i}
-                                            className="flex items-center gap-3 bg-white rounded-xl shadow-md p-3 sm:p-4 hover:scale-105 transition-transform"
-                                        >
-                                            <f.icon className="w-10 h-10 sm:w-12 sm:h-12 text-brown-600" />
-                                            <p className="font-medium brown-text text-sm sm:text-lg">
-                                                {f.label}
-                                            </p>
-                                        </div>
-                                    ))}
+                                    <div
+                                        key={i}
+                                        className="flex items-center gap-3 bg-white rounded-xl shadow-md p-3 sm:p-4 hover:scale-105 transition-transform"
+                                    >
+                                        <f.icon className="w-10 h-10 sm:w-12 sm:h-12 text-brown-600" />
+                                        <p className="font-medium brown-text text-sm sm:text-lg">
+                                            {f.label}
+                                        </p>
+                                    </div>
+                                ))}
                             </div>
 
                             {/* Description */}
