@@ -21,6 +21,7 @@
     "firebase": "^12.4.0",
     "firebase-admin": "^13.5.0",
     "mongoose": "^8.19.2",
+    "multer": "^2.0.2",
     "next": "^16.0.0",
     "node-fetch": "^3.3.2",
     "razorpay": "^2.9.6",
@@ -30,6 +31,7 @@
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.4",
+    "@types/multer": "^2.0.0",
     "@types/node": "^24.9.2",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",

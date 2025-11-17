@@ -131,6 +131,9 @@ mongoose
     });
 
 
+app.use("/uploads", express.static("uploads"));
+
+
 // =====================================
 // ⭐ RAZORPAY: CREATE ORDER (NEW ROUTE)
 // =====================================

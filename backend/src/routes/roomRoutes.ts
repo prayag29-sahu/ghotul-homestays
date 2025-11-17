@@ -123,71 +123,145 @@
 
 import express from "express";
 import Room from "../models/Room.js";
+import multer from "multer";
+import path from "path";
+import fs from "fs";
 
 const router = express.Router();
 
-/* ===============================
-    GET ALL ROOMS
-=============================== */
-router.get("/", async (req, res) => {
+/* =====================================================
+   📌 MULTER CONFIG FOR IMAGE UPLOAD
+===================================================== */
+const storage = multer.diskStorage({
+    destination: function (_req, _file, cb) {
+        const uploadPath = "uploads/rooms";
+        if (!fs.existsSync(uploadPath)) {
+            fs.mkdirSync(uploadPath, { recursive: true });
+        }
+        cb(null, uploadPath);
+    },
+
+    filename: function (_req, file, cb) {
+        const unique = Date.now() + "-" + Math.round(Math.random() * 1e9);
+        cb(null, unique + path.extname(file.originalname));
+    }
+});
+
+const upload = multer({ storage: storage });
+
+/* =====================================================
+   📌 GET ALL ROOMS
+===================================================== */
+router.get("/", async (_req, res) => {
     try {
         const rooms = await Room.find().lean();
         res.json({ success: true, data: rooms });
     } catch (err) {
         console.error("ROOM FETCH ERROR:", err);
-        res.status(500).json({ success: false, message: "Server error", error: err });
+        res.status(500).json({ message: "Server error", error: err });
     }
 });
 
-/* ===============================
-    GET SINGLE ROOM
-=============================== */
+/* =====================================================
+   📌 GET SINGLE ROOM BY ID
+===================================================== */
 router.get("/:id", async (req, res) => {
     try {
         const room = await Room.findOne({ id: req.params.id }).lean();
 
         if (!room) {
-            return res.status(404).json({ success: false, message: "Room not found" });
+            return res.status(404).json({ message: "Room not found" });
         }
 
         res.json({ success: true, data: room });
 
     } catch (err) {
-        res.status(500).json({ success: false, message: "Server error", error: err });
+        console.log(err);
+        res.status(500).json({ message: "Server error", error: err });
     }
 });
 
-/* ===============================
-    UPDATE ROOM (PUT)
-=============================== */
-router.put("/:id", async (req, res) => {
+/* =====================================================
+   📌 UPLOAD IMAGE(S)
+   FRONTEND: /api/rooms/upload
+===================================================== */
+router.post("/upload", upload.array("images", 10), (req, res) => {
     try {
-        let updateData = { ...req.body };
+        const files = req.files as Express.Multer.File[];
 
-        // 🔥 Force all fields to correct type
-        if (updateData.price) updateData.price = Number(updateData.price);
-        if (updateData.adults) updateData.adults = Number(updateData.adults);
-
-        // 🔥 Photos should ALWAYS be an array
-        if (!Array.isArray(updateData.photos)) {
-            updateData.photos = updateData.photos ? [updateData.photos] : [];
+        if (!files || files.length === 0) {
+            return res.status(400).json({ success: false, message: "No files uploaded" });
         }
 
-        const updatedRoom = await Room.findOneAndUpdate(
+        const imageUrls = files.map((file) => `/uploads/rooms/${file.filename}`);
+
+        return res.json({
+            success: true,
+            urls: imageUrls
+        });
+
+    } catch (err) {
+        console.log("UPLOAD ERROR:", err);
+        return res.status(500).json({ success: false, message: "Upload failed" });
+    }
+});
+
+
+/* =====================================================
+   📌 UPDATE ROOM (FULL UPDATE) — Titles, Price, Photos, etc.
+===================================================== */
+router.patch("/:id", async (req, res) => {
+    try {
+        const updated = await Room.findOneAndUpdate(
             { id: req.params.id },
-            updateData,
-            { new: true, runValidators: true }
+            {
+                title: req.body.title,
+                type: req.body.type,
+                price: req.body.price,
+                size: req.body.size,
+                adults: req.body.adults,
+                description: req.body.description,
+                photos: req.body.photos,  // 🔥 IMPORTANT
+            },
+            { new: true }
         );
 
-        if (!updatedRoom) {
+        if (!updated) {
             return res.status(404).json({ success: false, message: "Room not found" });
         }
 
-        res.json({ success: true, data: updatedRoom });
+        return res.json({ success: true, data: updated });
 
     } catch (err) {
-        console.log("UPDATE ERROR:", err);
+        console.log(err);
         res.status(500).json({ success: false, message: "Update failed", error: err });
+    }
+});
+
+/* =====================================================
+   📌 DELETE ONE IMAGE (optional)
+===================================================== */
+router.delete("/:id/photo", async (req, res) => {
+    try {
+        const { photoUrl } = req.body;
+
+        // Remove from DB
+        const room = await Room.findOne({ id: req.params.id });
+        if (!room) return res.status(404).json({ success: false, message: "Room not found" });
+
+        room.photos = room.photos.filter((p) => p !== photoUrl);
+
+        await room.save();
+
+        // Remove from server
+        const filePath = path.join(process.cwd(), photoUrl);
+        if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+
+        res.json({ success: true });
+
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({ success: false, message: "Delete failed" });
     }
 });
 
