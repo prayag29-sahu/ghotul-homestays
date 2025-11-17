@@ -6,7 +6,7 @@ import "swiper/css";
 import "swiper/css/pagination";
 
 import Image from "next/image";
-import rooms from "../../../public/data/Rooms.json"; // <-- import your JSON file (adjust the path as needed)
+import rooms from "../../../public/data/Room.json"; // <-- import your JSON file (adjust the path as needed)
 
 // 🔹 Custom Swiper Navigation
 const CustomNav = () => {

@@ -6,7 +6,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Taj from "../../../public/Images/s1.png";
-import RoomsData from "../../../public/data/Rooms.json";
+import RoomsData from "../../../public/data/Room.json";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 import { BookmarkIcon } from "@heroicons/react/24/solid";

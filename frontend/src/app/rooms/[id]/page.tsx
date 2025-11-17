@@ -5,7 +5,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import RoomsData from "../../../../public/data/Rooms.json";
+import RoomsData from "../../../../public/data/Room.json";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 import Link from "next/link";
