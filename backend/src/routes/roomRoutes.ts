@@ -96,4 +96,22 @@ router.get("/:id", async (req, res) => {
     }
 });
 
+// UPDATE Room
+router.patch("/:id", async (req, res) => {
+    try {
+        const updated = await Room.findOneAndUpdate(
+            { id: req.params.id },
+            req.body,
+            { new: true }
+        );
+
+        if (!updated) return res.status(404).json({ message: "Room not found" });
+
+        res.json({ success: true, data: updated });
+    } catch (err) {
+        res.status(500).json({ message: "Update failed", error: err });
+    }
+});
+
+
 export default router;
