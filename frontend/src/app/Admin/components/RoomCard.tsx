@@ -155,13 +155,11 @@
 // export default Page;
 
 
-
-
-
+/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable @next/next/no-img-element */
 "use client";
 
-import React, { useState } from "react";
-import useSWR from "swr";
+import React, { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination } from "swiper/modules";
 import { BookmarkIcon } from "@heroicons/react/24/solid";
@@ -169,99 +167,142 @@ import { BookmarkIcon } from "@heroicons/react/24/solid";
 import "swiper/css";
 import "swiper/css/pagination";
 
-
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
-const fetcher = (url: string) => fetch(url).then(res => res.json());
 
 const Page = () => {
+  const [rooms, setRooms] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
   const [activeTab, setActiveTab] = useState("All");
   const tabs = ["All", "Dorm", "Suite", "Private"];
 
-  const { data, error, isLoading } = useSWR(
-    `${baseUrl}/api/rooms`,
-    fetcher
-  );
+  // FETCH ROOMS FROM BACKEND API
+  useEffect(() => {
+    const fetchRooms = async () => {
+      try {
+        const res = await fetch(`${baseUrl}/api/rooms`);
+        const data = await res.json();
 
-  if (isLoading) return <p className="text-center mt-10">Loading...</p>;
-  if (error) return <p className="text-center text-red-500">Error loading rooms</p>;
+        if (data.success) {
+          setRooms(data.data);
+        } else {
+          setError(true);
+        }
+      } catch (err) {
+        console.error("ROOM FETCH ERROR:", err);
+        setError(true);
+      } finally {
+        setLoading(false);
+      }
+    };
 
-  const RoomsData = data?.data || [];
+    fetchRooms();
+  }, []);
 
+  // FILTER ROOMS
   const filteredRooms =
     activeTab === "All"
-      ? RoomsData
-      : RoomsData.filter((room: any) => room.type === activeTab);
+      ? rooms
+      : rooms.filter((room) => room.type === activeTab);
 
+  // CLICK HANDLER → go to single room page
   const handleRoomClick = (roomId: string) => {
     window.location.href = `/rooms/${roomId}`;
   };
 
+  // LOADING + ERROR UI
+  if (loading)
+    return <p className="text-center mt-10 text-lg">Loading rooms...</p>;
+
+  if (error)
+    return (
+      <p className="text-center text-red-600 mt-10 text-lg">
+        Failed to load rooms!
+      </p>
+    );
+
   return (
-    <div id="rooms" className="pt-5 pb-5">
-      <h2 className="text-3xl font-bold brown-text text-center mb-5">Rooms</h2>
+    <>
+      <div id="rooms" className="pt-5 pb-5">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold brown-text text-center mb-5">
+          Rooms Section
+        </h2>
 
-      {/* Tabs */}
-      <div className="flex justify-center gap-4 mb-6">
-        {tabs.map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setActiveTab(tab)}
-            className={`px-4 py-2 rounded-full text-sm font-semibold border 
-              ${activeTab === tab
-                ? "bg-[#A34717] text-white border-[#A34717]"
-                : "text-[#A34717] border-[#A34717]"
-              }`}
-          >
-            {tab}
-          </button>
-        ))}
-      </div>
-
-      {/* Rooms Grid */}
-      <div className="w-full lg:px-[10%] px-[5%]">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredRooms.map((room: any) => (
-            <div
-              key={room.id}
-              className="bg-white rounded-2xl shadow-xl overflow-hidden cursor-pointer"
+        {/* Tabs */}
+        <div className="flex justify-center gap-4 mb-6">
+          {tabs.map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`px-4 py-2 rounded-full text-sm font-semibold border 
+                ${activeTab === tab
+                  ? "bg-[#A34717] text-white border-[#A34717]"
+                  : "text-[#A34717] border-[#A34717]"
+                }`}
             >
-              {/* Image Slider */}
-              <Swiper
-                modules={[Pagination]}
-                pagination={{ clickable: true, dynamicBullets: true }}
-                className="w-full h-[200px]"
+              {tab}
+            </button>
+          ))}
+        </div>
+
+        {/* Rooms Grid */}
+        <div className="w-full lg:px-[10%] px-[5%]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {filteredRooms.map((room) => (
+              <div
+                key={room.id}
+                className="bg-white rounded-2xl shadow-xl overflow-hidden cursor-pointer hover:shadow-2xl transition-all duration-300 flex flex-col"
               >
-                {room.photos?.map((photo: string, index: number) => (
-                  <SwiperSlide key={index}>
-                    <img src={photo} className="w-full h-full object-cover" />
-                  </SwiperSlide>
-                ))}
-              </Swiper>
-
-              {/* Info */}
-              <div className="bg-[#A34717] text-white p-3 flex justify-between">
-                <span>👤 Adults: {room.adults}</span>
-                <span>📏 Size: {room.size}</span>
-              </div>
-
-              <div className="p-5 border-t">
-                <div className="flex justify-between items-center">
-                  <p className="text-2xl font-bold">₹{room.price}</p>
-
-                  <button
-                    onClick={() => handleRoomClick(room.id)}
-                    className="w-10 h-10 bg-[#A34717] rounded-full text-white flex items-center justify-center"
+                {/* Room Image Slider */}
+                <div className="relative">
+                  <Swiper
+                    modules={[Pagination]}
+                    pagination={{ clickable: true, dynamicBullets: true }}
+                    className="w-full h-[150px] sm:h-[180px] md:h-[200px] rounded-t-2xl"
                   >
-                    <BookmarkIcon className="w-5 h-5" />
-                  </button>
+                    {room.photos.map((photo: string, index: number) => (
+                      <SwiperSlide key={index}>
+                        <img
+                          src={photo}
+                          alt={`${room.title} ${index + 1}`}
+                          loading="lazy"
+                          className="w-full h-full object-cover"
+                        />
+                      </SwiperSlide>
+                    ))}
+                  </Swiper>
+                </div>
+
+                {/* Info Bar */}
+                <div className="bg-[#A34717] flex justify-between px-4 py-3 text-sm text-white font-medium">
+                  <span>👤 Adults: {room.adults}</span>
+                  <span>📏 Size: {room.size}</span>
+                </div>
+
+                {/* Card Content */}
+                <div className="px-6 flex flex-col justify-between flex-grow">
+                  {/* Price + bookmark */}
+                  <div className="border-t py-3 flex justify-between items-center">
+                    <p className="text-2xl font-bold text-[#000]">₹{room.price}</p>
+
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleRoomClick(room.id);
+                      }}
+                      className="w-11 h-11 bg-[#A34717] rounded-full shadow-md hover:scale-110 transition text-white flex items-center justify-center"
+                    >
+                      <BookmarkIcon className="w-5 h-5" />
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
-
+            ))}
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 };
 
