@@ -219,7 +219,7 @@ const Page3 = () => {
             {/* 🔸 Image */}
             <div className="w-full h-[280px] sm:h-[350px] md:h-[420px] relative">
               <Image
-                src={room.photos[0]}  // use first image from DB
+                src={`/${room.photos[0]}`}
                 alt={room.title}
                 fill
                 className="object-cover"
