@@ -402,7 +402,7 @@ export default function OwnerRoomsDashboard() {
       {/* EDIT MODAL */}
       {editingRoom && (
         <div className="fixed inset-0 bg-black/50 flex justify-center items-center p-6">
-          <div className="bg-white rounded-2xl w-full max-w-lg p-6 shadow-xl">
+          <div className="bg-white rounded-2xl w-full text-black max-w-lg p-6 shadow-xl">
 
             <h2 className="text-2xl font-bold text-[#8B3B0F] mb-4">
               Edit Room – {editingRoom.title}
