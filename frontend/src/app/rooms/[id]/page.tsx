@@ -64,7 +64,7 @@ export default function RoomDetailPage() {
         fetchRoom();
     }, [id]);
 
-    const photos = Array.isArray(room.photos) ? room.photos : [room.photos];
+   
 
     const [checkIn, setCheckIn] = useState("");
     const [checkOut, setCheckOut] = useState("");
@@ -86,7 +86,11 @@ export default function RoomDetailPage() {
                 </Link>
             </div>
         );
-
+const photos = Array.isArray(room?.photos)
+    ? room.photos
+    : room?.photos
+    ? [room.photos]
+    : [];
 
     return (
         <>
@@ -120,7 +124,7 @@ export default function RoomDetailPage() {
                             pagination={{ clickable: true }}
                             className="w-full h-[300px] sm:h-[350px] lg:h-[400px] bg-white shadow-lg rounded-xl overflow-hidden"
                         >
-                            {photos.map((photo:string, index:string) => (
+                            {photos.map((photo:string, index:number) => (
                                 <SwiperSlide key={index}>
                                     <img
                                         src={photo.startsWith("/") ? photo : `/${photo}`}
