@@ -370,9 +370,21 @@ export default function OwnerDashboard() {
 
 
     // While Firebase is checking user
-    if (loading) {
-        return <p className="text-center w-full h-full light-brown-bg text-2xl brown-text">Checking authentication...</p>;
-    }
+   if (loading) {
+    return (
+        <div className="fixed inset-0 flex flex-col justify-center items-center bg-[rgb(252,248,245)] z-50">
+
+            {/* 🔥 Animated Brown Loader */}
+            <div className="w-14 h-14 border-4 border-[#7b4b2a] border-t-transparent rounded-full animate-spin mb-5"></div>
+
+            {/* Text */}
+            <p className="text-xl font-semibold text-[#7b4b2a] tracking-wide">
+                Checking authentication...
+            </p>
+        </div>
+    );
+}
+
 
     const router = useRouter();
     // -------------------------

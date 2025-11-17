@@ -1031,43 +1031,50 @@ export default function Navbar({ user }: NavbarProps) {
                     </ul>
 
                     {/* ✅ More Dropdown */}
-                    <div ref={moreRef} className="relative hidden md:block">
-                        <button
-                            type="button"
-                            onClick={() => setMoreOpen((prev) => !prev)}
-                            className={`flex items-center gap-1 text-lg ${scrolled ? "text-[#8B3B0F]" : "text-white"
-                                } hover:text-[#8B3B0F]`}
-                        >
-                            MORE {moreOpen ? <ChevronUpIcon className="h-4 w-4" /> : <ChevronDownIcon className="h-4 w-4" />}
-                        </button>
+                    <li
+                        onMouseEnter={() => setMoreOpen(true)}
+                        className={`relative cursor-pointer hidden md:flex items-center text-lg gap-1 text-white hover:text-[#8B3B0F] ${scrolled
+                            ? "text-lg brown-text"
+                            : "text-lg text-white group-hover:text-[#A34717]"
+                            }`}
+                    >
+                        MORE {moreOpen ? <ChevronUpIcon className="h-4 w-4" /> : <ChevronDownIcon className="h-4 w-4" />}
+                    </li>
 
-                        {moreOpen && (
-                            <div className="absolute left-0 right-0 top-full bg-[#fdf9f3] shadow-md border-t border-gray-200 z-50 animate-fadeIn">
-                                <div className="flex flex-col md:flex-row p-6 gap-8">
-                                    <div className="hidden md:block w-[500px]">
-                                        <div
-                                            className="relative h-[250px] bg-cover bg-center rounded-lg overflow-hidden"
-                                            style={{ backgroundImage: `url('/Images/NavMain.png')` }}
-                                        >
-                                            <div className="absolute inset-0 bg-black/10" />
-                                        </div>
-                                    </div>
-                                    <div className="w-full md:w-1/2 grid grid-cols-2 gap-10 ml-10">
-                                        {moreLinks.map((link) => (
-                                            <Link
-                                                key={link.label}
-                                                href={link.href}
-                                                onClick={() => setMoreOpen(false)}
-                                                className="text-xl uppercase text-black hover:text-[#8B3B0F] transition-all duration-300"
-                                            >
-                                                {link.label}
-                                            </Link>
-                                        ))}
+                    {/* Hover Dropdown */}
+                    {moreOpen && (
+                        <div onMouseLeave={() => setMoreOpen(false)} className="absolute left-0 right-0 top-full bg-[#fdf9f3] shadow-md border-t border-gray-200 z-50 transition-all duration-300">
+                            <div className="flex flex-col md:flex-row p-6 gap-8">
+                                <div className="hidden md:block w-[500px]">
+                                    <div
+                                        className="relative flex items-center justify-center h-[150px] sm:h-[200px] md:h-[250px] bg-cover bg-center rounded-lg overflow-hidden"
+                                        style={{ backgroundImage: `url('/Images/NavMain.png')` }}
+                                    >
+                                        <div className="absolute inset-0 bg-black/10" />
                                     </div>
                                 </div>
+
+                                <div className="w-full md:w-1/2 grid grid-cols-2 sm:grid-cols-2 gap-10 ml-10">
+                                    {[
+                                        { href: "/Destinations", label: "Destinations" },
+                                        { href: "/Contact", label: "Contact Us" },
+                                        { href: "/Review", label: "Ratings" },
+                                        { href: "/FAQ", label: "FAQ" },
+                                    ].map((item) => (
+                                        <Link
+                                            key={item.label}
+                                            href={item.href}
+                                            onClick={() => setMoreOpen(false)}
+                                            className="relative text-xl uppercase rounded cursor-pointer block text-black transition-colors duration-300 hover:text-[#8B3B0F] after:absolute after:left-0 after:-bottom-1 after:w-0 after:h-[2px] after:bg-[#8B3B0F] after:transition-all after:duration-300 hover:after:w-full"
+                                        >
+                                            {item.label}
+                                        </Link>
+                                    ))}
+                                </div>
                             </div>
-                        )}
-                    </div>
+                        </div>
+                    )}
+
 
                     {/* ✅ Desktop Right Side */}
                     <div className={`hidden md:flex items-center gap-10 ${scrolled ? "text-[#8B3B0F]" : "text-white"}`}>
@@ -1186,7 +1193,7 @@ export default function Navbar({ user }: NavbarProps) {
                                                 setMenuOpen(false);
                                                 setShowLogin(true);
                                             }}
-                                            className="text-sm bg-[#8B3B0F] text-white rounded-full px-3 py-1 mt-1 hover:bg-[#A34717] transition"
+                                            className="text-sm bg-[#8B3B0F] text-white rounded-full px-3 py-1 mt-2 hover:bg-[#A34717] transition"
                                         >
                                             Login / Join
                                         </button>

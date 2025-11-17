@@ -1216,7 +1216,7 @@ export default function MainLanding() {
                         id="hero-heading"
                         className="text-3xl sm:text-5xl md:text-6xl font-extrabold leading-tight bg-gradient-to-r from-[#8B3B0F] via-[#C9824A] to-[#E6B326] bg-clip-text text-transparent drop-shadow-[0_2px_10px_rgba(200,130,74,0.25)] tracking-wide animate-pulse-slow"
                     >
-                        Premium Stays in Guwahati
+                        Premium Stays in <br /> Guwahati
                     </h1>
 
                     <p className="text-lg sm:text-2xl md:text-3xl mt-0 font-semibold text-[#7B3A15] flex justify-center items-center gap-2">
@@ -1265,37 +1265,75 @@ export default function MainLanding() {
 
             {/* 🏠 ROOMS SECTION */}
             <section className="px-4 bg-gradient-to-b pb-5 from-[#fefcf9] to-[#fffaf3]">
-                <div className="max-w-4xl mx-auto">
+                <div className="max-w-6xl mx-auto">
                     <h2 className="text-2xl font-semibold text-[#8B3B0F] mb-4">Our Rooms</h2>
-                    <div className="relative">
+
+                    <div className="relative w-full">
+
+                        {/* ===========================
+          UNIVERSAL SLIDER (Mobile + Desktop)
+      ============================ */}
                         <motion.div
                             whileHover={{ scale: 1.02, boxShadow: "0 0 30px rgba(200,130,74,0.3)" }}
                             transition={{ type: "spring", stiffness: 150, damping: 12 }}
-                            className="overflow-hidden relative shadow-xl rounded-tl-[60px] rounded-br-[60px] bg-gradient-to-br from-[#fffaf3] to-[#fff5ea] border border-[#8B3B0F]/10 transition-all duration-500"
+                            className="
+          overflow-hidden relative shadow-xl rounded-tl-[60px] rounded-br-[60px]
+          bg-gradient-to-br from-[#fffaf3] to-[#fff5ea] border border-[#8B3B0F]/10
+          transition-all duration-500
+        "
                         >
-                            <div className="flex transition-transform duration-700" style={{ transform: `translateX(-${roomIndex * 100}%)` }}>
+                            <div
+                                className="
+            flex transition-transform duration-700 
+            w-full
+          "
+                                style={{
+                                    transform: `translateX(-${roomIndex * 100}%)`,
+                                }}
+                            >
                                 {ROOM_DATA.map((r) => (
-                                    <div key={r.id} className="min-w-full bg-white relative overflow-hidden rounded-tl-[60px] rounded-br-[60px]">
+                                    <div
+                                        key={r.id}
+                                        className="
+                min-w-full bg-white relative overflow-hidden
+                rounded-tl-[60px] rounded-br-[60px]
+              "
+                                    >
                                         <Image
                                             src={r.image}
                                             alt={r.title}
-                                            width={800}
-                                            height={600}
+                                            width={1200}
+                                            height={800}
                                             priority={r.id === "1"}
-                                            className="w-full h-48 object-cover rounded-tl-[60px]"
+                                            className="
+                  w-full 
+                  h-48 sm:h-[320px] md:h-[380px] lg:h-[420px] 
+                  object-cover rounded-tl-[60px]
+                "
                                             loading={r.id === "1" ? "eager" : "lazy"}
                                         />
-                                        <div className="p-5 bg-gradient-to-br from-[#fffaf3] to-[#fff5e6] border-t border-[#8B3B0F]/10 shadow-inner">
+
+                                        <div className="p-6 bg-gradient-to-br from-[#fffaf3] to-[#fff5e6] border-t border-[#8B3B0F]/10 shadow-inner">
                                             <div className="flex items-center justify-between mb-2">
-                                                <h3 className="font-semibold text-[#8B3B0F] text-lg sm:text-xl">{r.title}</h3>
-                                                {/* <p className="text-[#C9824A] font-semibold">₹{r.price}</p> */}
+                                                <h3 className="font-semibold text-[#8B3B0F] text-lg sm:text-xl lg:text-2xl">
+                                                    {r.title}
+                                                </h3>
                                             </div>
-                                            <p className="text-[0.9rem] text-gray-700 italic">{r.des}</p>
+
+                                            <p className="text-[0.95rem] text-gray-700 italic lg:text-base">
+                                                {r.des}
+                                            </p>
+
                                             <motion.button
                                                 onClick={() => booking(r.id)}
                                                 whileHover={{ scale: 1.05 }}
                                                 whileTap={{ scale: 0.95 }}
-                                                className="mt-4 w-full sm:w-auto px-6 py-2 rounded-full bg-gradient-to-r from-[#8B3B0F] via-[#C9824A] to-[#E6B326] text-white font-semibold text-sm shadow-md hover:shadow-lg"
+                                                className="
+                    mt-4 w-full sm:w-auto px-6 py-2 rounded-full
+                    bg-gradient-to-r from-[#8B3B0F] via-[#C9824A] to-[#E6B326]
+                    text-white font-semibold text-sm shadow-md hover:shadow-lg
+                    lg:text-base
+                  "
                                             >
                                                 Book Now
                                             </motion.button>
@@ -1305,19 +1343,27 @@ export default function MainLanding() {
                             </div>
                         </motion.div>
 
-                        {/* ⚪ Slider Dots */}
+                        {/* ===========================
+          SLIDER DOTS (Mobile + Desktop)
+      ============================ */}
                         <div className="flex gap-2 justify-center mt-3">
                             {ROOM_DATA.map((_, i) => (
                                 <button
                                     key={i}
                                     onClick={() => setRoomIndex(i)}
-                                    className={`w-2.5 h-2.5 rounded-full ${i === roomIndex ? "bg-[#8B3B0F] scale-110" : "bg-gray-300"}`}
+                                    className={`
+              w-2.5 h-2.5 rounded-full 
+              ${i === roomIndex ? "bg-[#8B3B0F] scale-110" : "bg-gray-300"}
+            `}
                                 ></button>
                             ))}
                         </div>
+
+
                     </div>
                 </div>
             </section>
+
 
             {/* 📞 CALLBACK MODAL */}
             <AnimatePresence>
