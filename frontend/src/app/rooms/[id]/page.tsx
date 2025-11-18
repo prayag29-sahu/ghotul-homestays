@@ -64,12 +64,14 @@ export default function RoomDetailPage() {
         fetchRoom();
     }, [id]);
 
-   
+
 
     const [checkIn, setCheckIn] = useState("");
     const [checkOut, setCheckOut] = useState("");
     const [nights, setNights] = useState(1);
     const [extraMattress, setExtraMattress] = useState(false);
+    const [extraSuitePerson1, setExtraSuitePerson1] = useState(false);
+    const [extraSuitePerson2, setExtraSuitePerson2] = useState(false);
     if (loading)
         return (
             <div className="flex justify-center items-center py-20">
@@ -86,11 +88,24 @@ export default function RoomDetailPage() {
                 </Link>
             </div>
         );
-const photos = Array.isArray(room?.photos)
-    ? room.photos
-    : room?.photos
-    ? [room.photos]
-    : [];
+    const photos = Array.isArray(room?.photos)
+        ? room.photos
+        : room?.photos
+            ? [room.photos]
+            : [];
+
+    let extraCost = 0;
+
+    // For Rooms 4 & 5
+    if (extraMattress) {
+        extraCost = 300;
+    }
+
+    // For Room 6
+    if (room.id === "6") {
+        if (extraSuitePerson1) extraCost = 500;
+        if (extraSuitePerson2) extraCost = 1000;
+    }
 
     return (
         <>
@@ -124,7 +139,7 @@ const photos = Array.isArray(room?.photos)
                             pagination={{ clickable: true }}
                             className="w-full h-[300px] sm:h-[350px] lg:h-[400px] bg-white shadow-lg rounded-xl overflow-hidden"
                         >
-                            {photos.map((photo:string, index:number) => (
+                            {photos.map((photo: string, index: number) => (
                                 <SwiperSlide key={index}>
                                     <img
                                         src={photo.startsWith("/") ? photo : `/${photo}`}
@@ -172,6 +187,11 @@ const photos = Array.isArray(room?.photos)
                                 {["4", "5"].includes(room.id) && (
                                     <p>
                                         Our private room is priced at ₹1500 for 2 adults. Only one extra mattress is allowed at an additional cost of ₹300, making the total ₹1800 for 3 adults (maximum occupancy allowed).
+                                    </p>
+                                )}
+                                {["6"].includes(room.id) && (
+                                    <p>
+                                        Our suite room is priced at ₹2500 for 3 adults. Only 2 extra mattress is allowed at an additional cost of ₹500/mattress, making the total ₹3500 for 5 adults (maximum occupancy allowed).
                                     </p>
                                 )}
 
@@ -358,6 +378,46 @@ const photos = Array.isArray(room?.photos)
                                 </div>
                             )}
 
+                            {room.id === "6" && (
+                                <div className="flex flex-col gap-2 mt-3">
+
+                                    {/* Option 1 */}
+                                    <div className="flex items-center gap-2">
+                                        <input
+                                            type="checkbox"
+                                            id="extraSuitePerson1"
+                                            checked={extraSuitePerson1}
+                                            onChange={(e) => {
+                                                setExtraSuitePerson1(e.target.checked);
+                                                if (e.target.checked) setExtraSuitePerson2(false); // prevent selecting both
+                                            }}
+                                            className="cursor-pointer w-4 h-4"
+                                        />
+                                        <label htmlFor="extraSuitePerson1" className="cursor-pointer text-sm">
+                                            1 Extra Adult (₹500 extra)
+                                        </label>
+                                    </div>
+
+                                    {/* Option 2 */}
+                                    <div className="flex items-center gap-2">
+                                        <input
+                                            type="checkbox"
+                                            id="extraSuitePerson2"
+                                            checked={extraSuitePerson2}
+                                            onChange={(e) => {
+                                                setExtraSuitePerson2(e.target.checked);
+                                                if (e.target.checked) setExtraSuitePerson1(false); // prevent selecting both
+                                            }}
+                                            className="cursor-pointer w-4 h-4"
+                                        />
+                                        <label htmlFor="extraSuitePerson2" className="cursor-pointer text-sm">
+                                            2 Extra Adults (₹1000 extra)
+                                        </label>
+                                    </div>
+
+                                </div>
+                            )}
+
                         </span>
 
                         <form className="flex flex-col gap-3">
@@ -414,6 +474,7 @@ const photos = Array.isArray(room?.photos)
 
                                 return true;
                             })() ? (
+
                                 <Link
                                     href={{
                                         pathname: `/checkout/${room.id}`,
@@ -428,7 +489,7 @@ const photos = Array.isArray(room?.photos)
                                             checkIn,
                                             checkOut,
                                             nights,
-                                            totalPrice: extraMattress ? ((room.price + 300) * nights) : room.price * nights,
+                                            totalPrice: (room.price + extraCost) * nights,
                                         },
                                     }}
                                 >
