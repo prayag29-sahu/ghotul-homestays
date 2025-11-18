@@ -650,7 +650,7 @@ export default function RoomDetailPage() {
                     {room.title}
                 </h2>
 
-                <div className="flex flex-col lg:flex-row gap-10">
+                <div className="flex flex-col lg:flex-row gap-8 lg:gap-10 items-start !h-auto">
 
                     {/* LEFT SECTION */}
                     <div className="lg:w-2/3 w-full p-3 rounded-2xl">
@@ -661,7 +661,7 @@ export default function RoomDetailPage() {
                             speed={800}
                             modules={[Pagination]}
                             pagination={{ clickable: true }}
-                            className="w-full h-[350px] bg-white shadow-lg rounded-xl"
+                            className="w-full h-[400px] bg-white shadow-lg rounded-xl"
                         >
                             {photos.map((img: string, index: number) => (
                                 <SwiperSlide key={index}>
@@ -780,7 +780,8 @@ export default function RoomDetailPage() {
                     </div>
 
                     {/* RIGHT BOOKING */}
-                    <div className="lg:w-1/3 w-full bg-white p-4 sm:p-8 rounded-2xl shadow-lg flex flex-col gap-4">
+                    <div className="lg:w-1/3 w-full bg-white p-4 sm:p-8 rounded-2xl shadow-lg flex flex-col gap-4 overflow-visible lg:max-h-screen">
+
 
                         {/* PRICE */}
                         <div className="border-2 border-yellow-400 p-4 rounded-xl text-center">
@@ -842,7 +843,7 @@ export default function RoomDetailPage() {
                         )}
 
                         {/* DATE FORM */}
-                       <form className="flex flex-col gap-3">
+                        <form className="flex flex-col gap-3">
                             {/* CHECK-IN */}
                             <div>
                                 <label className="block text-xs sm:text-sm brown-text mb-1">CHECK-IN</label>
