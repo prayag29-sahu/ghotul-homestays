@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/alt-text */
 // /* eslint-disable react-hooks/rules-of-hooks */
 // /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -664,7 +665,7 @@ export default function RoomDetailPage() {
                             {photos.map((img: string, index: number) => (
                                 <SwiperSlide key={index}>
                                     <img
-                                        src={img}
+                                        src={`/${img}`}
                                         className="w-full h-full object-cover rounded-xl"
                                     />
                                 </SwiperSlide>
