@@ -707,7 +707,7 @@ export default function RoomDetailPage() {
                                         key={i}
                                         className="flex items-center gap-3 bg-white rounded-xl shadow-md p-4"
                                     >
-                                        <IconComponent className="w-10 h-10 text-brown-600" />
+                                        <IconComponent className="w-10 h-10 brown-text" />
                                         <p className="font-medium brown-text text-lg">{feature}</p>
                                     </div>
                                 );
@@ -720,7 +720,7 @@ export default function RoomDetailPage() {
 
                         <div className="bg-white p-4 rounded-xl shadow-md">
                             <h3 className="font-semibold text-lg flex items-center gap-2">
-                                <GiftIcon className="w-5 h-5 text-brown-600" /> Free
+                                <GiftIcon className="w-5 h-5 brown-text" /> Free
                             </h3>
                             <ul className="list-disc list-inside ml-5 brown-text">
                                 {room.services?.free?.map((s: string, i: number) => (
@@ -729,7 +729,7 @@ export default function RoomDetailPage() {
                             </ul>
 
                             <h3 className="font-semibold text-lg flex items-center gap-2 mt-5">
-                                <CurrencyRupeeIcon className="w-5 h-5 text-brown-600" /> Paid
+                                <CurrencyRupeeIcon className="w-5 h-5 brown-text" /> Paid
                             </h3>
                             <ul className="list-disc list-inside ml-5 brown-text">
                                 {room.services?.paid?.map((s: string, i: number) => (
@@ -850,7 +850,7 @@ export default function RoomDetailPage() {
                                 value={checkIn}
                                 min={new Date().toISOString().split("T")[0]}
                                 onChange={(e) => setCheckIn(e.target.value)}
-                                className="p-3 light-brown-bg text-white rounded-md"
+                                className="p-3 light-brown-bg text-black rounded-md"
                             />
 
                             {/* Check-out */}
@@ -859,7 +859,7 @@ export default function RoomDetailPage() {
                                 value={checkOut}
                                 min={checkIn || new Date().toISOString().split("T")[0]}
                                 onChange={(e) => setCheckOut(e.target.value)}
-                                className="p-3 light-brown-bg text-white rounded-md"
+                                className="p-3 light-brown-bg text-black rounded-md"
                             />
 
                             {/* Nights */}
@@ -868,7 +868,7 @@ export default function RoomDetailPage() {
                                 min={1}
                                 value={nights}
                                 onChange={(e) => setNights(Number(e.target.value))}
-                                className="p-3 light-brown-bg text-white rounded-md"
+                                className="p-3 light-brown-bg text-black rounded-md"
                                 placeholder="Nights"
                             />
 

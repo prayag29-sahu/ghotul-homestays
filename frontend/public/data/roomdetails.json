@@ -75,13 +75,14 @@
       "Images/RoomDetails/Drom8/2.png",
       "Images/RoomDetails/BathRoom/bt2.png"
     ],
-    "features": [
+   "features": [
       "Air-Condition",
       "Free Wi-Fi",
       "Parking",
       "Toiletries",
       "Locker Facility",
-      "Water Bottle"
+      "Water Bottle",
+      "Common Seating Area"
     ],
     "services": {
       "free": [
@@ -136,7 +137,9 @@
       "Free Wi-Fi",
       "Parking",
       "Toiletries",
-      "Water Bottle"
+      "Locker Facility",
+      "Water Bottle",
+      "Common Seating Area"
     ],
     "services": {
       "free": [
@@ -181,11 +184,13 @@
       "Images/RoomDetails/BathRoom/bt1.png"
     ],
     "features": [
-      "Fully Air-Conditioned",
-      "Private Washroom",
+      "Air-Condition",
       "Free Wi-Fi",
-      "Sofa & Table",
-      "Complimentary Bottled Water"
+      "Parking",
+      "Toiletries",
+      "Locker Facility",
+      "Water Bottle",
+      "Common Seating Area"
     ],
     "services": {
       "free": ["Wifi", "Parking", "Terrace Access"],
@@ -222,10 +227,12 @@
     ],
     "features": [
       "Air-Condition",
-      "Private Washroom",
-      "Premium Bedding",
+      "Free Wi-Fi",
+      "Parking",
+      "Toiletries",
+      "Locker Facility",
       "Water Bottle",
-      "Sofa & Table"
+      "Common Seating Area"
     ],
     "services": {
       "free": ["Wifi", "Parking", "Games"],
@@ -259,11 +266,13 @@
       "Images/RoomDetails/BathRoom/bt3.png"
     ],
     "features": [
-      "Premium AC",
-      "Private Bathroom",
-      "Sofa & Coffee Table",
-      "Complimentary Bottled Water",
-      "Spacious Interior"
+      "Air-Condition",
+      "Free Wi-Fi",
+      "Parking",
+      "Toiletries",
+      "Locker Facility",
+      "Water Bottle",
+      "Common Seating Area"
     ],
     "services": {
       "free": ["Wifi", "Parking", "Terrace", "Hangout Area"],
