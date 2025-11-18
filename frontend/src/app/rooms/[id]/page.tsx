@@ -207,17 +207,7 @@ export default function RoomDetailPage() {
                                 Description
                             </h2>
                             <p className="text-sm sm:text-base brown-text leading-relaxed">
-                                {room.description} <br />
-                                {["4", "5"].includes(room.id) && (
-                                    <p>
-                                        Our private room is priced at ₹1500 for 2 adults. Only one extra mattress is allowed at an additional cost of ₹300, making the total ₹1800 for 3 adults (maximum occupancy allowed).
-                                    </p>
-                                )}
-                                {["6"].includes(room.id) && (
-                                    <p>
-                                        Our suite room is priced at ₹2500 for 3 adults. Only 2 extra mattress is allowed at an additional cost of ₹500/mattress, making the total ₹3500 for 5 adults (maximum occupancy allowed).
-                                    </p>
-                                )}
+                                {room.description} <br />{room.Moredescription}
 
                             </p>
 
@@ -253,12 +243,15 @@ export default function RoomDetailPage() {
                                 <p><span className="font-semibold">Check-in:</span>  {room.rules?.checkIn}</p>
                                 <p><span className="font-semibold">Check-out:</span> {room.rules?.checkOut}</p>
                                 <p><span className="font-semibold">Payment:</span> At check-in</p>
-                                <p>Early check-in / late check-out subject to availability & may attract extra charges</p>
+                                {/* <p>Early check-in / late check-out subject to availability & may attract extra charges</p>
                                 <p>AC Timings: <span className="font-semibold">Common Area: 12 PM - 10 PM, Dormitories: 8 PM - 10 AM And</span> <br />
                                     Private and Suite Rooms: Can be used as per your convenience during your stay.
                                 </p>
                                 <p>No Alcohol allowed in the premises</p>
-                                <p>Smoking is allowed in designated spaces</p>
+                                <p>Smoking is allowed in designated spaces</p> */}
+                                {room.rules?.general?.map((rule: string, i: number) => (
+                                    <p key={i}>{rule}</p>
+                                ))}
 
                                 <details className="bg-gray-50 p-3 rounded-lg">
                                     <summary className="cursor-pointer font-medium">Check-in Rules</summary>
@@ -280,12 +273,17 @@ export default function RoomDetailPage() {
 
                                 <details className="bg-gray-50 p-3 rounded-lg">
                                     <summary className="cursor-pointer font-medium">Cancellation Policy</summary>
-                                    <ul className="list-disc list-inside mt-2">
+                                    {/* <ul className="list-disc list-inside mt-2">
                                         <li>Free cancellation up to 48 hrs before check-in</li>
                                         <li>Within 48 hrs: 1st night charged</li>
                                         <li>No show: Full booking charged</li>
                                         <li>Early check-out: No refund</li>
                                         <li>Groups (5+ guests): Free cancellation up to 7 days before; else 1 night/guest charged</li>
+                                    </ul> */}
+                                    <ul className="list-disc ml-5 mt-2">
+                                        {room.rules?.cancellation?.map((c: string, i: number) => (
+                                            <li key={i}>{c}</li>
+                                        ))}
                                     </ul>
                                 </details>
                             </div>
@@ -296,7 +294,7 @@ export default function RoomDetailPage() {
                             </h2>
                             <div className="bg-white rounded-xl shadow-md p-4 flex flex-col gap-4 text-sm sm:text-base brown-text">
                                 <h3 className="font-semibold text-lg flex items-center gap-2"><GiftIcon className="w-5 h-5 text-brown-600" /> Free</h3>
-                                <ul className="list-disc list-inside ml-5">
+                                {/* <ul className="list-disc list-inside ml-5">
                                     <li>Parking</li>
                                     <li>Wifi</li>
                                     <li>Common Hangout area</li>
@@ -306,14 +304,23 @@ export default function RoomDetailPage() {
                                     <li>Common Kitchen</li>
                                     <li>Common Television</li>
                                     <li>Lock & Key - 100 deposit (Returned at the time of Key deposit)</li>
+                                </ul> */}
+                                <ul className="list-disc list-inside ml-5 brown-text">
+                                    {room.services?.free?.map((s: string, i: number) => (
+                                        <li key={i}>{s}</li>
+                                    ))}
                                 </ul>
-
                                 <h3 className="font-semibold text-lg flex items-center gap-2"><CurrencyRupeeIcon className="w-5 h-5 text-brown-600" /> Paid</h3>
-                                <ul className="list-disc list-inside ml-5">
+                                {/* <ul className="list-disc list-inside ml-5">
                                     <li>In-house Cafe</li>
                                     <li>Laundry - 100/- per wash</li>
                                     <li>Towel - 50/- per day</li>
                                     <li>Storage Facility - 100/- per day</li>
+                                </ul> */}
+                                <ul className="list-disc list-inside ml-5 brown-text">
+                                    {room.services?.paid?.map((s: string, i: number) => (
+                                        <li key={i}>{s}</li>
+                                    ))}
                                 </ul>
                             </div>
 

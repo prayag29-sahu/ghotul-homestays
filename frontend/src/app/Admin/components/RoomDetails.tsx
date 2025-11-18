@@ -103,9 +103,20 @@ export default function RoomEditor({ roomId }: { roomId: string }) {
 
                 {/* Description */}
                 <div className="mt-4">
-                    <label className="font-medium">Description</label>
+                    <label className="font-medium">Description-1</label>
                     <textarea
                         value={room.description}
+                        onChange={(e) =>
+                            setRoom({ ...room, description: e.target.value })
+                        }
+                        className="mt-1 w-full border rounded-md p-2 h-32"
+                    />
+                </div>
+                {/* MoreDescription */}
+                <div className="mt-4">
+                    <label className="font-medium">Description-2</label>
+                    <textarea
+                        value={room.Moredescription}
                         onChange={(e) =>
                             setRoom({ ...room, description: e.target.value })
                         }
@@ -357,6 +368,62 @@ export default function RoomEditor({ roomId }: { roomId: string }) {
                                 rules: {
                                     ...room.rules,
                                     general: [...room.rules.general, newRule],
+                                },
+                            });
+                            setNewRule("");
+                        }}
+                        className="px-4 py-2 bg-[#8B3B0F] text-white rounded-md"
+                    >
+                        Add
+                    </button>
+                </div>
+            </div>
+
+        
+            {/* Cancellation  */}
+            <div className="bg-white p-6 rounded-xl shadow-md mb-8">
+                <h2 className="text-xl font-semibold mb-4">Cancellation  Rules</h2>
+
+                <ul className="mb-4 flex flex-col gap-2">
+                    {room.rules.cancellation.map((r: string, i: number) => (
+                        <li key={i} className="flex justify-between items-center">
+                            {r}
+                            <button
+                                className="text-red-500"
+                                onClick={() =>
+                                    setRoom({
+                                        ...room,
+                                        rules: {
+                                            ...room.rules,
+                                            general: room.rules.cancellation.filter(
+                                                (_: any, idx: number) => idx !== i
+                                            ),
+                                        },
+                                    })
+                                }
+                            >
+                                ✕
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+
+                <div className="flex gap-3">
+                    <input
+                        type="text"
+                        placeholder="Add Rule"
+                        className="border p-2 rounded-md w-full"
+                        value={newRule}
+                        onChange={(e) => setNewRule(e.target.value)}
+                    />
+                    <button
+                        onClick={() => {
+                            if (!newRule.trim()) return;
+                            setRoom({
+                                ...room,
+                                rules: {
+                                    ...room.rules,
+                                    general: [...room.rules.cancellation, newRule],
                                 },
                             });
                             setNewRule("");

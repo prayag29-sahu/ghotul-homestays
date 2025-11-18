@@ -958,227 +958,249 @@ export default function OwnerRoomsDashboard() {
   if (loading) return <p className="text-center mt-10 text-xl">Loading...</p>;
 
   return (
-    <div className="p-6">
-      <h1 className="text-3xl font-bold text-[#8B3B0F] mb-6">Manage Rooms</h1>
+    // <div className="p-6">
+    //   <h1 className="text-3xl font-bold text-[#8B3B0F] mb-6">Manage Rooms</h1>
 
-      {/* GRID OF ROOMS */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {rooms.map((room) => (
-          <div
-            key={room.id}
-            className="bg-white shadow-lg rounded-xl p-4 border border-[#8B3B0F]/20"
+    //   {/* GRID OF ROOMS */}
+    //   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    //     {rooms.map((room) => (
+    //       <div
+    //         key={room.id}
+    //         className="bg-white shadow-lg rounded-xl p-4 border border-[#8B3B0F]/20"
+    //       >
+    //         <img
+    //           src={room.photos?.[0] || "/placeholder.png"}
+    //           alt={room.title || "room"}
+    //           className="w-full h-40 object-cover rounded-lg mb-3"
+    //         />
+
+    //         <h2 className="text-xl font-semibold text-[#8B3B0F]">{room.title}</h2>
+    //         <p className="text-gray-700 mt-1">Type: {room.type}</p>
+    //         <p className="text-gray-700">Price: ₹{room.price}</p>
+
+    //         <button
+    //           onClick={() => openEditModal(room)}
+    //           className="mt-4 w-full bg-[#8B3B0F] text-white py-2 rounded-lg"
+    //         >
+    //           Edit Room
+    //         </button>
+    //       </div>
+    //     ))}
+    //   </div>
+
+    //   {/* EDIT MODAL */}
+    //   {editingRoom && (
+    //     <div className="fixed inset-0 bg-black/50 flex justify-center items-center p-4 z-50">
+    //       <div className="bg-white rounded-2xl w-full max-w-5xl p-8 shadow-2xl text-black relative">
+    //         {/* CLOSE */}
+    //         <button
+    //           onClick={() => setEditingRoom(null)}
+    //           className="absolute right-5 top-5 text-gray-600 hover:text-black text-xl"
+    //         >
+    //           ✕
+    //         </button>
+
+    //         <h2 className="text-3xl font-bold text-[#8B3B0F] mb-6">
+    //           Edit Room – {editingRoom.title}
+    //         </h2>
+
+    //         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+    //           {/* LEFT FORM */}
+    //           <div className="space-y-4">
+    //             <div>
+    //               <label className="text-sm font-semibold">Title</label>
+    //               <input
+    //                 value={editingRoom.title || ""}
+    //                 onChange={(e) => handleChange("title", e.target.value)}
+    //                 className="border p-3 w-full rounded-md"
+    //               />
+    //             </div>
+
+    //             <div className="grid grid-cols-2 gap-4">
+    //               <div>
+    //                 <label className="text-sm font-semibold">Type</label>
+    //                 <input
+    //                   value={editingRoom.type || ""}
+    //                   onChange={(e) => handleChange("type", e.target.value)}
+    //                   className="border p-3 w-full rounded-md"
+    //                 />
+    //               </div>
+    //               <div>
+    //                 <label className="text-sm font-semibold">Price</label>
+    //                 <input
+    //                   type="number"
+    //                   value={editingRoom.price ?? 0}
+    //                   onChange={(e) => handleChange("price", Number(e.target.value))}
+    //                   className="border p-3 w-full rounded-md"
+    //                 />
+    //               </div>
+    //             </div>
+
+    //             <div className="grid grid-cols-2 gap-4">
+    //               <div>
+    //                 <label className="text-sm font-semibold">Size</label>
+    //                 <input
+    //                   value={editingRoom.size || ""}
+    //                   onChange={(e) => handleChange("size", e.target.value)}
+    //                   className="border p-3 w-full rounded-md"
+    //                 />
+    //               </div>
+
+    //               <div>
+    //                 <label className="text-sm font-semibold">Adults</label>
+    //                 <input
+    //                   type="number"
+    //                   value={editingRoom.adults ?? 1}
+    //                   onChange={(e) => handleChange("adults", Number(e.target.value))}
+    //                   className="border p-3 w-full rounded-md"
+    //                 />
+    //               </div>
+    //             </div>
+
+    //             <div>
+    //               <label className="text-sm font-semibold">Description</label>
+    //               <textarea
+    //                 value={editingRoom.description || ""}
+    //                 onChange={(e) => handleChange("description", e.target.value)}
+    //                 className="border p-3 w-full rounded-md"
+    //                 rows={5}
+    //               />
+    //             </div>
+    //           </div>
+
+    //           {/* RIGHT: PHOTOS */}
+    //           <div>
+    //             <label className="text-sm font-semibold">Photos</label>
+
+    //             {/* EXISTING PHOTOS */}
+    //             <div className="grid grid-cols-3 gap-3 mt-2">
+    //               {(editingRoom.photos || []).map((photo: string, i: number) => (
+    //                 <div key={i} className="relative">
+    //                   <img
+    //                     src={photo}
+    //                     alt={`photo-${i}`}
+    //                     className="w-full h-28 object-cover rounded-md border"
+    //                   />
+    //                   <button
+    //                     onClick={() =>
+    //                       handleChange(
+    //                         "photos",
+    //                         (editingRoom.photos || []).filter((_: any, idx: number) => idx !== i)
+    //                       )
+    //                     }
+    //                     className="absolute top-1 right-1 bg-black/60 text-white text-xs px-2 py-1 rounded"
+    //                   >
+    //                     ✕
+    //                   </button>
+    //                 </div>
+    //               ))}
+    //             </div>
+
+    //             {/* IMAGE UPLOADER */}
+    //             <label className="mt-4 block font-semibold">Upload Images</label>
+    //             <input
+    //               type="file"
+    //               multiple
+    //               accept="image/*"
+    //               className="mt-2"
+    //               onChange={async (e) => {
+    //                 const files = Array.from(e.target.files || []);
+    //                 if (!files.length) return;
+    //                 const uploadedUrls: string[] = [];
+
+    //                 const formData = new FormData();
+    //                 files.forEach((file) => formData.append("images", file)); // 👈 server expects "images"
+
+    //                 try {
+    //                   const res = await fetch(`${baseUrl}/api/rooms/upload`, {
+    //                     method: "POST",
+    //                     body: formData,
+    //                   });
+    //                   const data = await res.json();
+    //                   if (data?.urls?.length) uploadedUrls.push(...data.urls);
+    //                 } catch (err) {
+    //                   console.error("Upload error:", err);
+    //                   alert("Image upload failed");
+    //                 }
+
+    //                 handleChange("photos", [...(editingRoom.photos || []), ...uploadedUrls]);
+    //               }}
+    //             />
+    //           </div>
+    //         </div>
+
+    //         {/* BUTTONS */}
+    //         <div className="flex justify-end gap-4 mt-8">
+    //           <button
+    //             onClick={() => roomDetails(editingRoom.id)}
+    //             className="px-6 py-2 border rounded-lg"
+    //           >
+    //             Edit Room Details
+    //           </button>
+
+    //           <button
+    //             onClick={() => setEditingRoom(null)}
+    //             className="px-6 py-2 border rounded-lg"
+    //           >
+    //             Cancel
+    //           </button>
+
+    //           <button onClick={saveChanges} className="px-6 py-2 bg-[#8B3B0F] text-white rounded-lg">
+    //             Save Changes
+    //           </button>
+    //         </div>
+    //       </div>
+    //     </div>
+    //   )}
+
+    //   {/* DETAILS MODAL */}
+    //   {showDetails && detailsRoomId && (
+    //     <div className="fixed inset-0 bg-black/50 flex justify-center items-center p-4 z-[60]">
+
+    //       <div className="bg-white w-full max-w-6xl rounded-xl h-[90vh] shadow-2xl relative flex flex-col overflow-hidden">
+
+    //         {/* Header */}
+    //         <div className="flex justify-between items-center p-4 bg-[#8B3B0F] text-white border-b">
+    //           <h2 className="text-xl font-semibold">Edit Room Details</h2>
+
+    //           <button
+    //             onClick={() => setShowDetails(false)}
+    //             className="text-2xl font-bold hover:text-gray-300"
+    //           >
+    //             ✕
+    //           </button>
+    //         </div>
+
+    //         {/* Scrollable content */}
+    //         <div className="overflow-y-auto p-4">
+    //           <RoomDetails roomId={detailsRoomId} />
+    //         </div>
+    //       </div>
+    //     </div>
+    //   )}
+
+    // </div>
+    <div className="fixed inset-0 bg-black/50 flex justify-center items-center p-4 z-[60]">
+
+      <div className="bg-white w-full max-w-6xl rounded-xl h-[90vh] shadow-2xl relative flex flex-col overflow-hidden">
+
+        {/* Header */}
+        <div className="flex justify-between items-center p-4 bg-[#8B3B0F] text-white border-b">
+          <h2 className="text-xl font-semibold">Edit Room Details</h2>
+
+          <button
+            onClick={() => setShowDetails(false)}
+            className="text-2xl font-bold hover:text-gray-300"
           >
-            <img
-              src={room.photos?.[0] || "/placeholder.png"}
-              alt={room.title || "room"}
-              className="w-full h-40 object-cover rounded-lg mb-3"
-            />
+            ✕
+          </button>
+        </div>
 
-            <h2 className="text-xl font-semibold text-[#8B3B0F]">{room.title}</h2>
-            <p className="text-gray-700 mt-1">Type: {room.type}</p>
-            <p className="text-gray-700">Price: ₹{room.price}</p>
-
-            <button
-              onClick={() => openEditModal(room)}
-              className="mt-4 w-full bg-[#8B3B0F] text-white py-2 rounded-lg"
-            >
-              Edit Room
-            </button>
-          </div>
-        ))}
+        {/* Scrollable content */}
+        <div className="overflow-y-auto p-4">
+          <RoomDetails roomId={editingRoom.id} />
+        </div>
       </div>
-
-      {/* EDIT MODAL */}
-      {editingRoom && (
-        <div className="fixed inset-0 bg-black/50 flex justify-center items-center p-4 z-50">
-          <div className="bg-white rounded-2xl w-full max-w-5xl p-8 shadow-2xl text-black relative">
-            {/* CLOSE */}
-            <button
-              onClick={() => setEditingRoom(null)}
-              className="absolute right-5 top-5 text-gray-600 hover:text-black text-xl"
-            >
-              ✕
-            </button>
-
-            <h2 className="text-3xl font-bold text-[#8B3B0F] mb-6">
-              Edit Room – {editingRoom.title}
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {/* LEFT FORM */}
-              <div className="space-y-4">
-                <div>
-                  <label className="text-sm font-semibold">Title</label>
-                  <input
-                    value={editingRoom.title || ""}
-                    onChange={(e) => handleChange("title", e.target.value)}
-                    className="border p-3 w-full rounded-md"
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="text-sm font-semibold">Type</label>
-                    <input
-                      value={editingRoom.type || ""}
-                      onChange={(e) => handleChange("type", e.target.value)}
-                      className="border p-3 w-full rounded-md"
-                    />
-                  </div>
-                  <div>
-                    <label className="text-sm font-semibold">Price</label>
-                    <input
-                      type="number"
-                      value={editingRoom.price ?? 0}
-                      onChange={(e) => handleChange("price", Number(e.target.value))}
-                      className="border p-3 w-full rounded-md"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="text-sm font-semibold">Size</label>
-                    <input
-                      value={editingRoom.size || ""}
-                      onChange={(e) => handleChange("size", e.target.value)}
-                      className="border p-3 w-full rounded-md"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="text-sm font-semibold">Adults</label>
-                    <input
-                      type="number"
-                      value={editingRoom.adults ?? 1}
-                      onChange={(e) => handleChange("adults", Number(e.target.value))}
-                      className="border p-3 w-full rounded-md"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="text-sm font-semibold">Description</label>
-                  <textarea
-                    value={editingRoom.description || ""}
-                    onChange={(e) => handleChange("description", e.target.value)}
-                    className="border p-3 w-full rounded-md"
-                    rows={5}
-                  />
-                </div>
-              </div>
-
-              {/* RIGHT: PHOTOS */}
-              <div>
-                <label className="text-sm font-semibold">Photos</label>
-
-                {/* EXISTING PHOTOS */}
-                <div className="grid grid-cols-3 gap-3 mt-2">
-                  {(editingRoom.photos || []).map((photo: string, i: number) => (
-                    <div key={i} className="relative">
-                      <img
-                        src={photo}
-                        alt={`photo-${i}`}
-                        className="w-full h-28 object-cover rounded-md border"
-                      />
-                      <button
-                        onClick={() =>
-                          handleChange(
-                            "photos",
-                            (editingRoom.photos || []).filter((_: any, idx: number) => idx !== i)
-                          )
-                        }
-                        className="absolute top-1 right-1 bg-black/60 text-white text-xs px-2 py-1 rounded"
-                      >
-                        ✕
-                      </button>
-                    </div>
-                  ))}
-                </div>
-
-                {/* IMAGE UPLOADER */}
-                <label className="mt-4 block font-semibold">Upload Images</label>
-                <input
-                  type="file"
-                  multiple
-                  accept="image/*"
-                  className="mt-2"
-                  onChange={async (e) => {
-                    const files = Array.from(e.target.files || []);
-                    if (!files.length) return;
-                    const uploadedUrls: string[] = [];
-
-                    const formData = new FormData();
-                    files.forEach((file) => formData.append("images", file)); // 👈 server expects "images"
-
-                    try {
-                      const res = await fetch(`${baseUrl}/api/rooms/upload`, {
-                        method: "POST",
-                        body: formData,
-                      });
-                      const data = await res.json();
-                      if (data?.urls?.length) uploadedUrls.push(...data.urls);
-                    } catch (err) {
-                      console.error("Upload error:", err);
-                      alert("Image upload failed");
-                    }
-
-                    handleChange("photos", [...(editingRoom.photos || []), ...uploadedUrls]);
-                  }}
-                />
-              </div>
-            </div>
-
-            {/* BUTTONS */}
-            <div className="flex justify-end gap-4 mt-8">
-              <button
-                onClick={() => roomDetails(editingRoom.id)}
-                className="px-6 py-2 border rounded-lg"
-              >
-                Edit Room Details
-              </button>
-
-              <button
-                onClick={() => setEditingRoom(null)}
-                className="px-6 py-2 border rounded-lg"
-              >
-                Cancel
-              </button>
-
-              <button onClick={saveChanges} className="px-6 py-2 bg-[#8B3B0F] text-white rounded-lg">
-                Save Changes
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* DETAILS MODAL */}
-      {showDetails && detailsRoomId && (
-        <div className="fixed inset-0 bg-black/50 flex justify-center items-center p-4 z-[60]">
-
-          <div className="bg-white w-full max-w-6xl rounded-xl h-[90vh] shadow-2xl relative flex flex-col overflow-hidden">
-
-            {/* Header */}
-            <div className="flex justify-between items-center p-4 bg-[#8B3B0F] text-white border-b">
-              <h2 className="text-xl font-semibold">Edit Room Details</h2>
-
-              <button
-                onClick={() => setShowDetails(false)}
-                className="text-2xl font-bold hover:text-gray-300"
-              >
-                ✕
-              </button>
-            </div>
-
-            {/* Scrollable content */}
-            <div className="overflow-y-auto p-4">
-              <RoomDetails roomId={detailsRoomId} />
-            </div>
-          </div>
-        </div>
-      )}
-
     </div>
   );
 }

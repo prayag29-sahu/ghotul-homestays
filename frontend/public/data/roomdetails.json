@@ -3,6 +3,7 @@
     "roomId": "1",
     "title": "Bunk Mixed Bed (6-bed Dorm)",
     "description": "Cozy shared dorm with 6 beds, perfect for small groups or solo travelers.",
+    "Moredescription": "",
     "price": 550,
     "size": "150 ft²",
     "adults": 6,
@@ -30,7 +31,8 @@
         "In house activities",
         "Terrace",
         "Common Kitchen",
-        "Common Television"
+        "Common Television",
+        "Lock & Key - 100 deposit (Returned at the time of Key deposit)"
       ],
       "paid": [
         "In-house Cafe",
@@ -43,18 +45,18 @@
       "checkIn": "1:00 PM",
       "checkOut": "11:00 AM",
       "general": [
-        "Early check-in subject to availability & may attract extra charges.",
-        "AC timings: 12 PM - 10 PM",
+        "Early check-in / late check-out subject to availability & may attract extra charges",
+        "AC Timings: Common Area: 12 PM - 10 PM Dormitories: 8 PM - 10 AM And Private and Suite Rooms: Can be used as per your convenience during your stay.",
         "No Alcohol allowed in the premises",
         "Smoking allowed in designated spaces",
-        "Valid Government ID mandatory",
-        "No outsiders allowed inside dorms"
+        "Valid Government ID mandatory"
       ],
       "cancellation": [
         "Free cancellation up to 48 hrs before check-in.",
         "Within 48 hrs: 1st night charged.",
         "No show: Full booking charged.",
-        "Groups (5+ guests): Free cancellation up to 7 days before."
+        "Early check-out: No refund",
+        "Groups (5+ guests): Free cancellation up to 7 days before; else 1 night/guest charged."
       ]
     },
     "extraMattressEnabled": false,
@@ -67,6 +69,7 @@
     "roomId": "2",
     "title": "Bunk Mixed Bed (8-bed Dorm)",
     "description": "Comfortable 8-bed dorm, ideal for budget-friendly stays with fellow travelers.",
+    "Moredescription": "",
     "price": 450,
     "size": "200 ft²",
     "adults": 8,
@@ -88,29 +91,37 @@
       "free": [
         "Parking",
         "Wifi",
+        "Common Hangout area",
         "Board games",
+        "In house activities",
         "Terrace",
-        "Common Kitchen"
+        "Common Kitchen",
+        "Common Television",
+        "Lock & Key - 100 deposit (Returned at the time of Key deposit)"
       ],
       "paid": [
+        "In-house Cafe",
         "Laundry - ₹100 per wash",
         "Towel - ₹50 per day",
-        "Cafe Service"
+        "Storage Facility - ₹100 per day"
       ]
     },
-    "rules": {
+     "rules": {
       "checkIn": "1:00 PM",
       "checkOut": "11:00 AM",
       "general": [
-        "Early check-in subject to availability",
-        "Smoking only in designated areas",
-        "Quiet hours: 10 PM - 8 AM",
-        "Valid Government ID required",
-        "No outsiders allowed"
+        "Early check-in / late check-out subject to availability & may attract extra charges",
+        "AC Timings: Common Area: 12 PM - 10 PM Dormitories: 8 PM - 10 AM And Private and Suite Rooms: Can be used as per your convenience during your stay.",
+        "No Alcohol allowed in the premises",
+        "Smoking allowed in designated spaces",
+        "Valid Government ID mandatory"
       ],
       "cancellation": [
-        "Free cancellation up to 48 hrs.",
-        "Late cancellations incur charges."
+        "Free cancellation up to 48 hrs before check-in.",
+        "Within 48 hrs: 1st night charged.",
+        "No show: Full booking charged.",
+        "Early check-out: No refund",
+        "Groups (5+ guests): Free cancellation up to 7 days before; else 1 night/guest charged."
       ]
     },
     "extraMattressEnabled": false,
@@ -123,6 +134,7 @@
     "roomId": "3",
     "title": "Bunk Mixed Bed (10-bed Dorm)",
     "description": "Spacious 10-bed dorm, best for backpackers seeking the most affordable option.",
+    "Moredescription": "",
     "price": 350,
     "size": "250 ft²",
     "adults": 10,
@@ -145,24 +157,38 @@
       "free": [
         "Parking",
         "Wifi",
+        "Common Hangout area",
         "Board games",
-        "Common Kitchen"
+        "In house activities",
+        "Terrace",
+        "Common Kitchen",
+        "Common Television",
+        "Lock & Key - 100 deposit (Returned at the time of Key deposit)"
       ],
       "paid": [
-        "Laundry",
-        "Towel",
-        "Cafe Service"
+        "In-house Cafe",
+        "Laundry - ₹100 per wash",
+        "Towel - ₹50 per day",
+        "Storage Facility - ₹100 per day"
       ]
     },
-    "rules": {
-      "checkIn": "1 PM",
-      "checkOut": "11 AM",
+     "rules": {
+      "checkIn": "1:00 PM",
+      "checkOut": "11:00 AM",
       "general": [
-        "No outsiders allowed",
-        "Smoking only in designated areas",
-        "Quiet hours apply"
+        "Early check-in / late check-out subject to availability & may attract extra charges",
+        "AC Timings: Common Area: 12 PM - 10 PM Dormitories: 8 PM - 10 AM And Private and Suite Rooms: Can be used as per your convenience during your stay.",
+        "No Alcohol allowed in the premises",
+        "Smoking allowed in designated spaces",
+        "Valid Government ID mandatory"
       ],
-      "cancellation": ["Standard cancellation policy applies"]
+      "cancellation": [
+        "Free cancellation up to 48 hrs before check-in.",
+        "Within 48 hrs: 1st night charged.",
+        "No show: Full booking charged.",
+        "Early check-out: No refund",
+        "Groups (5+ guests): Free cancellation up to 7 days before; else 1 night/guest charged."
+      ]
     },
     "extraMattressEnabled": false,
     "extraMattressPrice": 0,
@@ -174,6 +200,7 @@
     "roomId": "4",
     "title": "Air-Conditioned Private Room with Attached Bathroom",
     "description": "Enjoy privacy and comfort in a private room designed for a peaceful stay.",
+    "Moredescription": "Our private room is priced at ₹1500 for 2 adults. Only one extra mattress is allowed at an additional cost of ₹300, making the total ₹1800 for 3 adults (maximum occupancy allowed).",
     "price": 1500,
     "size": "180 ft²",
     "adults": 2,
@@ -193,18 +220,41 @@
       "Common Seating Area"
     ],
     "services": {
-      "free": ["Wifi", "Parking", "Terrace Access"],
-      "paid": ["Towel", "Laundry", "Cafe"]
-    },
-    "rules": {
-      "checkIn": "1 PM",
-      "checkOut": "11 AM",
-      "general": [
-        "Only 1 extra mattress allowed (₹300)",
-        "No smoking inside the room",
-        "No loud music"
+      "free": [
+        "Parking",
+        "Wifi",
+        "Common Hangout area",
+        "Board games",
+        "In house activities",
+        "Terrace",
+        "Common Kitchen",
+        "Common Television",
+        "Lock & Key - 100 deposit (Returned at the time of Key deposit)"
       ],
-      "cancellation": ["48-hour free cancellation"]
+      "paid": [
+        "In-house Cafe",
+        "Laundry - ₹100 per wash",
+        "Towel - ₹50 per day",
+        "Storage Facility - ₹100 per day"
+      ]
+    },
+     "rules": {
+      "checkIn": "1:00 PM",
+      "checkOut": "11:00 AM",
+      "general": [
+        "Early check-in / late check-out subject to availability & may attract extra charges",
+        "AC Timings: Common Area: 12 PM - 10 PM Dormitories: 8 PM - 10 AM And Private and Suite Rooms: Can be used as per your convenience during your stay.",
+        "No Alcohol allowed in the premises",
+        "Smoking allowed in designated spaces",
+        "Valid Government ID mandatory"
+      ],
+      "cancellation": [
+        "Free cancellation up to 48 hrs before check-in.",
+        "Within 48 hrs: 1st night charged.",
+        "No show: Full booking charged.",
+        "Early check-out: No refund",
+        "Groups (5+ guests): Free cancellation up to 7 days before; else 1 night/guest charged."
+      ]
     },
     "extraMattressEnabled": true,
     "extraMattressPrice": 300,
@@ -216,6 +266,7 @@
     "roomId": "5",
     "title": "Air-Conditioned Private Room with Attached Bathroom",
     "description": "Enjoy privacy and comfort in a private room designed for a peaceful stay.",
+    "Moredescription": "Our private room is priced at ₹1500 for 2 adults. Only one extra mattress is allowed at an additional cost of ₹300, making the total ₹1800 for 3 adults (maximum occupancy allowed).",
     "price": 1500,
     "size": "180 ft²",
     "adults": 2,
@@ -235,14 +286,41 @@
       "Common Seating Area"
     ],
     "services": {
-      "free": ["Wifi", "Parking", "Games"],
-      "paid": ["Laundry", "Cafe"]
+      "free": [
+        "Parking",
+        "Wifi",
+        "Common Hangout area",
+        "Board games",
+        "In house activities",
+        "Terrace",
+        "Common Kitchen",
+        "Common Television",
+        "Lock & Key - 100 deposit (Returned at the time of Key deposit)"
+      ],
+      "paid": [
+        "In-house Cafe",
+        "Laundry - ₹100 per wash",
+        "Towel - ₹50 per day",
+        "Storage Facility - ₹100 per day"
+      ]
     },
-    "rules": {
-      "checkIn": "1 PM",
-      "checkOut": "11 AM",
-      "general": ["1 Extra mattress allowed", "Quiet hours apply"],
-      "cancellation": ["Standard cancellation applies"]
+     "rules": {
+      "checkIn": "1:00 PM",
+      "checkOut": "11:00 AM",
+      "general": [
+        "Early check-in / late check-out subject to availability & may attract extra charges",
+        "AC Timings: Common Area: 12 PM - 10 PM Dormitories: 8 PM - 10 AM And Private and Suite Rooms: Can be used as per your convenience during your stay.",
+        "No Alcohol allowed in the premises",
+        "Smoking allowed in designated spaces",
+        "Valid Government ID mandatory"
+      ],
+      "cancellation": [
+        "Free cancellation up to 48 hrs before check-in.",
+        "Within 48 hrs: 1st night charged.",
+        "No show: Full booking charged.",
+        "Early check-out: No refund",
+        "Groups (5+ guests): Free cancellation up to 7 days before; else 1 night/guest charged."
+      ]
     },
     "extraMattressEnabled": true,
     "extraMattressPrice": 300,
@@ -254,6 +332,7 @@
     "roomId": "6",
     "title": "Suite Room (Family & Couple Friendly)",
     "description": "Spacious and premium suite with extra comfort and style for a relaxing experience.",
+    "Moredescription": "Our suite room is priced at ₹2500 for 3 adults. Only 2 extra mattress is allowed at an additional cost of ₹500/mattress, making the total ₹3500 for 5 adults (maximum occupancy allowed).",
     "price": 2500,
     "size": "300 ft²",
     "adults": 3,
@@ -275,18 +354,41 @@
       "Common Seating Area"
     ],
     "services": {
-      "free": ["Wifi", "Parking", "Terrace", "Hangout Area"],
-      "paid": ["Laundry", "Towel", "Cafe"]
-    },
-    "rules": {
-      "checkIn": "1 PM",
-      "checkOut": "11 AM",
-      "general": [
-        "Up to 2 extra adults allowed",
-        "Max occupancy: 5 adults",
-        "Smoking only in designated areas"
+      "free": [
+        "Parking",
+        "Wifi",
+        "Common Hangout area",
+        "Board games",
+        "In house activities",
+        "Terrace",
+        "Common Kitchen",
+        "Common Television",
+        "Lock & Key - 100 deposit (Returned at the time of Key deposit)"
       ],
-      "cancellation": ["Free cancellation before 48 hrs"]
+      "paid": [
+        "In-house Cafe",
+        "Laundry - ₹100 per wash",
+        "Towel - ₹50 per day",
+        "Storage Facility - ₹100 per day"
+      ]
+    },
+     "rules": {
+      "checkIn": "1:00 PM",
+      "checkOut": "11:00 AM",
+      "general": [
+        "Early check-in / late check-out subject to availability & may attract extra charges",
+        "AC Timings: Common Area: 12 PM - 10 PM Dormitories: 8 PM - 10 AM And Private and Suite Rooms: Can be used as per your convenience during your stay.",
+        "No Alcohol allowed in the premises",
+        "Smoking allowed in designated spaces",
+        "Valid Government ID mandatory"
+      ],
+      "cancellation": [
+        "Free cancellation up to 48 hrs before check-in.",
+        "Within 48 hrs: 1st night charged.",
+        "No show: Full booking charged.",
+        "Early check-out: No refund",
+        "Groups (5+ guests): Free cancellation up to 7 days before; else 1 night/guest charged."
+      ]
     },
     "extraMattressEnabled": false,
     "extraMattressPrice": 0,
