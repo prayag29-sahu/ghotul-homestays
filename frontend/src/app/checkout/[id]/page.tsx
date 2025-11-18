@@ -427,7 +427,12 @@ export default function CheckoutPage() {
      *  PAYMENT PROCESS
      * ----------------------------------*/
     const handlePayment = async () => {
-        const amount = Number(room.totalPrice) * 100;
+        // const amount = Number(room.totalPrice) * 100;
+        const baseAmount = Number(room.totalPrice);
+        const gst = baseAmount * 0.05;
+        const finalAmount = baseAmount + gst;
+
+        const amount = Math.round(finalAmount * 100);
 
         // 1️⃣ CREATE ORDER
         const orderRes = await fetch(`${baseUrl}/api/payment/create-order`, {
@@ -450,7 +455,7 @@ export default function CheckoutPage() {
             });
         }
 
-        console.log("Razorpay Key:", process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID);
+        // console.log("Razorpay Key:", process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID);
 
         // 2️⃣ RAZORPAY OPTIONS
         const options = {
@@ -630,8 +635,8 @@ export default function CheckoutPage() {
                                 type="submit"
                                 disabled={!agreed}
                                 className={`${agreed
-                                        ? "brown-bg hover:bg-[#a97648]"
-                                        : "bg-gray-400 cursor-not-allowed"
+                                    ? "brown-bg hover:bg-[#a97648]"
+                                    : "bg-gray-400 cursor-not-allowed"
                                     } text-white font-semibold py-3 px-6 rounded-full transition-all mt-6 w-full sm:w-auto`}
                             >
                                 Confirm Booking
