@@ -942,7 +942,7 @@ export default function OwnerRoomsDashboard() {
           prev.map((r) => (r.id === editingRoom.id ? updated.data : r))
         );
 
-        setEditingRoom(null);
+        // setEditingRoom(null);
 
         // 🔥 Show SUCCESS popup
         setPopup({ msg: "Room updated successfully!", type: "success" });

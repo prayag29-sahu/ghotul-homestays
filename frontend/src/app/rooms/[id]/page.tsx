@@ -541,7 +541,7 @@ export default function RoomDetailPage() {
                                             price: extraMattress ? room.price + 300 : room.price,
                                             size: room.size,
                                             adults: room.adults,
-                                            images: room.image.replaceAll(" ", "%20"), // only encode spaces
+                                            images: (room?.image || "").replaceAll(" ", "%20"), // only encode spaces
                                             description: room.description,
                                             checkIn,
                                             checkOut,
