@@ -692,7 +692,7 @@ export default function CheckoutPage() {
 
                         <p className="text-lg font-semibold text-[#3e2c19] flex justify-between">
                             Total Cost:
-                            <span className="brown-text">₹{room.totalPrice}</span>
+                            <span className="brown-text">₹{room.totalPrice}+GST</span>
                         </p>
                     </div>
                 </div>
