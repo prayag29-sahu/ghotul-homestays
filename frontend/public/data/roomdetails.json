@@ -1,0 +1,291 @@
+[
+  {
+    "roomId": "1",
+    "title": "Bunk Mixed Bed (6-bed Dorm)",
+    "description": "Cozy shared dorm with 6 beds, perfect for small groups or solo travelers.",
+    "price": 550,
+    "size": "150 ft²",
+    "adults": 6,
+    "photos": [
+      "Images/RoomDetails/Drom6/1.png",
+      "Images/RoomDetails/Drom6/2.png",
+      "Images/RoomDetails/Drom6/3.png",
+      "Images/RoomDetails/BathRoom/bt1.png"
+    ],
+    "features": [
+      "Air-Condition",
+      "Free Wi-Fi",
+      "Parking",
+      "Toiletries",
+      "Locker Facility",
+      "Water Bottle",
+      "Common Seating Area"
+    ],
+    "services": {
+      "free": [
+        "Parking",
+        "Wifi",
+        "Common Hangout area",
+        "Board games",
+        "In house activities",
+        "Terrace",
+        "Common Kitchen",
+        "Common Television"
+      ],
+      "paid": [
+        "In-house Cafe",
+        "Laundry - ₹100 per wash",
+        "Towel - ₹50 per day",
+        "Storage Facility - ₹100 per day"
+      ]
+    },
+    "rules": {
+      "checkIn": "1:00 PM",
+      "checkOut": "11:00 AM",
+      "general": [
+        "Early check-in subject to availability & may attract extra charges.",
+        "AC timings: 12 PM - 10 PM",
+        "No Alcohol allowed in the premises",
+        "Smoking allowed in designated spaces",
+        "Valid Government ID mandatory",
+        "No outsiders allowed inside dorms"
+      ],
+      "cancellation": [
+        "Free cancellation up to 48 hrs before check-in.",
+        "Within 48 hrs: 1st night charged.",
+        "No show: Full booking charged.",
+        "Groups (5+ guests): Free cancellation up to 7 days before."
+      ]
+    },
+    "extraMattressEnabled": false,
+    "extraMattressPrice": 0,
+    "suiteExtra": { "enable": false, "priceFor1": 0, "priceFor2": 0 },
+    "locationMapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3581.171797574707!2d91.78406647574049!3d26.158533877104773!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x375a5952f1fb0deb%3A0x482cdc9163688e91!2sGhotul%20Hostel%20%26%20Homestay!5e0!3m2!1sen!2sin!4v1759844021786!5m2!1sen!2sin"
+  },
+
+  {
+    "roomId": "2",
+    "title": "Bunk Mixed Bed (8-bed Dorm)",
+    "description": "Comfortable 8-bed dorm, ideal for budget-friendly stays with fellow travelers.",
+    "price": 450,
+    "size": "200 ft²",
+    "adults": 8,
+    "photos": [
+      "Images/RoomDetails/Drom8/1.png",
+      "Images/RoomDetails/Drom8/2.png",
+      "Images/RoomDetails/BathRoom/bt2.png"
+    ],
+    "features": [
+      "Air-Condition",
+      "Free Wi-Fi",
+      "Parking",
+      "Toiletries",
+      "Locker Facility",
+      "Water Bottle"
+    ],
+    "services": {
+      "free": [
+        "Parking",
+        "Wifi",
+        "Board games",
+        "Terrace",
+        "Common Kitchen"
+      ],
+      "paid": [
+        "Laundry - ₹100 per wash",
+        "Towel - ₹50 per day",
+        "Cafe Service"
+      ]
+    },
+    "rules": {
+      "checkIn": "1:00 PM",
+      "checkOut": "11:00 AM",
+      "general": [
+        "Early check-in subject to availability",
+        "Smoking only in designated areas",
+        "Quiet hours: 10 PM - 8 AM",
+        "Valid Government ID required",
+        "No outsiders allowed"
+      ],
+      "cancellation": [
+        "Free cancellation up to 48 hrs.",
+        "Late cancellations incur charges."
+      ]
+    },
+    "extraMattressEnabled": false,
+    "extraMattressPrice": 0,
+    "suiteExtra": { "enable": false, "priceFor1": 0, "priceFor2": 0 },
+    "locationMapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3581.171797574707!2d91.78406647574049!3d26.158533877104773!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x375a5952f1fb0deb%3A0x482cdc9163688e91!2sGhotul%20Hostel%20%26%20Homestay!5e0!3m2!1sen!2sin!4v1759844021786!5m2!1sen!2sin"
+  },
+
+  {
+    "roomId": "3",
+    "title": "Bunk Mixed Bed (10-bed Dorm)",
+    "description": "Spacious 10-bed dorm, best for backpackers seeking the most affordable option.",
+    "price": 350,
+    "size": "250 ft²",
+    "adults": 10,
+    "photos": [
+      "Images/RoomDetails/Drom10/1.png",
+      "Images/RoomDetails/Drom10/2.png",
+      "Images/RoomDetails/Drom10/3.png",
+      "Images/RoomDetails/BathRoom/bt3.png"
+    ],
+    "features": [
+      "Air-Condition",
+      "Free Wi-Fi",
+      "Parking",
+      "Toiletries",
+      "Water Bottle"
+    ],
+    "services": {
+      "free": [
+        "Parking",
+        "Wifi",
+        "Board games",
+        "Common Kitchen"
+      ],
+      "paid": [
+        "Laundry",
+        "Towel",
+        "Cafe Service"
+      ]
+    },
+    "rules": {
+      "checkIn": "1 PM",
+      "checkOut": "11 AM",
+      "general": [
+        "No outsiders allowed",
+        "Smoking only in designated areas",
+        "Quiet hours apply"
+      ],
+      "cancellation": ["Standard cancellation policy applies"]
+    },
+    "extraMattressEnabled": false,
+    "extraMattressPrice": 0,
+    "suiteExtra": { "enable": false, "priceFor1": 0, "priceFor2": 0 },
+    "locationMapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3581.171797574707!2d91.78406647574049!3d26.158533877104773!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x375a5952f1fb0deb%3A0x482cdc9163688e91!2sGhotul%20Hostel%20%26%20Homestay!5e0!3m2!1sen!2sin!4v1759844021786!5m2!1sen!2sin"
+  },
+
+  {
+    "roomId": "4",
+    "title": "Air-Conditioned Private Room with Attached Bathroom",
+    "description": "Enjoy privacy and comfort in a private room designed for a peaceful stay.",
+    "price": 1500,
+    "size": "180 ft²",
+    "adults": 2,
+    "photos": [
+      "Images/RoomDetails/PrivateRoom1/1.png",
+      "Images/RoomDetails/PrivateRoom1/2.png",
+      "Images/RoomDetails/PrivateRoom1/3.png",
+      "Images/RoomDetails/BathRoom/bt1.png"
+    ],
+    "features": [
+      "Fully Air-Conditioned",
+      "Private Washroom",
+      "Free Wi-Fi",
+      "Sofa & Table",
+      "Complimentary Bottled Water"
+    ],
+    "services": {
+      "free": ["Wifi", "Parking", "Terrace Access"],
+      "paid": ["Towel", "Laundry", "Cafe"]
+    },
+    "rules": {
+      "checkIn": "1 PM",
+      "checkOut": "11 AM",
+      "general": [
+        "Only 1 extra mattress allowed (₹300)",
+        "No smoking inside the room",
+        "No loud music"
+      ],
+      "cancellation": ["48-hour free cancellation"]
+    },
+    "extraMattressEnabled": true,
+    "extraMattressPrice": 300,
+    "suiteExtra": { "enable": false, "priceFor1": 0, "priceFor2": 0 },
+    "locationMapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3581.171797574707!2d91.78406647574049!3d26.158533877104773!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x375a5952f1fb0deb%3A0x482cdc9163688e91!2sGhotul%20Hostel%20%26%20Homestay!5e0!3m2!1sen!2sin!4v1759844021786!5m2!1sen!2sin"
+  },
+
+  {
+    "roomId": "5",
+    "title": "Air-Conditioned Private Room with Attached Bathroom",
+    "description": "Enjoy privacy and comfort in a private room designed for a peaceful stay.",
+    "price": 1500,
+    "size": "180 ft²",
+    "adults": 2,
+    "photos": [
+      "Images/RoomDetails/PrivateRoom2/1.png",
+      "Images/RoomDetails/PrivateRoom2/2.png",
+      "Images/RoomDetails/PrivateRoom2/3.png",
+      "Images/RoomDetails/BathRoom/bt1.png"
+    ],
+    "features": [
+      "Air-Condition",
+      "Private Washroom",
+      "Premium Bedding",
+      "Water Bottle",
+      "Sofa & Table"
+    ],
+    "services": {
+      "free": ["Wifi", "Parking", "Games"],
+      "paid": ["Laundry", "Cafe"]
+    },
+    "rules": {
+      "checkIn": "1 PM",
+      "checkOut": "11 AM",
+      "general": ["1 Extra mattress allowed", "Quiet hours apply"],
+      "cancellation": ["Standard cancellation applies"]
+    },
+    "extraMattressEnabled": true,
+    "extraMattressPrice": 300,
+    "suiteExtra": { "enable": false, "priceFor1": 0, "priceFor2": 0 },
+    "locationMapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3581.171797574707!2d91.78406647574049!3d26.158533877104773!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x375a5952f1fb0deb%3A0x482cdc9163688e91!2sGhotul%20Hostel%20%26%20Homestay!5e0!3m2!1sen!2sin!4v1759844021786!5m2!1sen!2sin"
+  },
+
+  {
+    "roomId": "6",
+    "title": "Suite Room (Family & Couple Friendly)",
+    "description": "Spacious and premium suite with extra comfort and style for a relaxing experience.",
+    "price": 2500,
+    "size": "300 ft²",
+    "adults": 3,
+    "photos": [
+      "Images/RoomDetails/suite/1.png",
+      "Images/RoomDetails/suite/2.png",
+      "Images/RoomDetails/suite/3.png",
+      "Images/RoomDetails/suite/4.png",
+      "Images/RoomDetails/suite/5.png",
+      "Images/RoomDetails/BathRoom/bt3.png"
+    ],
+    "features": [
+      "Premium AC",
+      "Private Bathroom",
+      "Sofa & Coffee Table",
+      "Complimentary Bottled Water",
+      "Spacious Interior"
+    ],
+    "services": {
+      "free": ["Wifi", "Parking", "Terrace", "Hangout Area"],
+      "paid": ["Laundry", "Towel", "Cafe"]
+    },
+    "rules": {
+      "checkIn": "1 PM",
+      "checkOut": "11 AM",
+      "general": [
+        "Up to 2 extra adults allowed",
+        "Max occupancy: 5 adults",
+        "Smoking only in designated areas"
+      ],
+      "cancellation": ["Free cancellation before 48 hrs"]
+    },
+    "extraMattressEnabled": false,
+    "extraMattressPrice": 0,
+    "suiteExtra": {
+      "enable": true,
+      "priceFor1": 500,
+      "priceFor2": 1000
+    },
+    "locationMapUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3581.171797574707!2d91.78406647574049!3d26.158533877104773!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x375a5952f1fb0deb%3A0x482cdc9163688e91!2sGhotul%20Hostel%20%26%20Homestay!5e0!3m2!1sen!2sin!4v1759844021786!5m2!1sen!2sin"
+  }
+]

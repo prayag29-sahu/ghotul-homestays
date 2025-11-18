@@ -320,6 +320,7 @@ import LoginData from "../Admin/components/LoginData";
 import BookingsDashboard from "../Admin/components/BookingDetails";
 import MarketingDashboard from "../marketing-dashboard/page";
 
+
 import React, { useEffect, useState } from "react";
 import { useAuth } from "../../authContext";
 import LoginPage from "@/components/Pages/Login";
@@ -459,7 +460,6 @@ export default function OwnerDashboard() {
                     <section className="mt-10">
                         <RoomCard />
                     </section>
-
                     <section className="mt-10">
                         <BookingsDashboard />
                     </section>

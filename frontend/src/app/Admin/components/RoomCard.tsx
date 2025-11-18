@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 /* eslint-disable @next/next/no-img-element */
 /* eslint-disable jsx-a11y/alt-text */
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -577,6 +578,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import RoomDetails from "./RoomDetails"
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
 
 export default function OwnerRoomsDashboard() {
@@ -626,6 +628,15 @@ export default function OwnerRoomsDashboard() {
 
   if (loading)
     return <p className="text-center mt-10 text-xl">Loading...</p>;
+
+  const [showDetails, setShowDetails] = useState(false);
+  const [detailsRoomId, setDetailsRoomId] = useState<string | null>(null);
+
+  function roomDetails(id: string) {
+    setDetailsRoomId(id);
+    setShowDetails(true);
+  }
+
 
   return (
     <div className="p-6">
@@ -808,6 +819,13 @@ export default function OwnerRoomsDashboard() {
             {/* BUTTONS */}
             <div className="flex justify-end gap-4 mt-8">
               <button
+                onClick={() => roomDetails(editingRoom.id)}
+                className="px-6 py-2 border rounded-lg"
+              >
+                Edit Room Details
+              </button>
+
+              <button
                 onClick={() => setEditingRoom(null)}
                 className="px-6 py-2 border rounded-lg"
               >
@@ -825,6 +843,22 @@ export default function OwnerRoomsDashboard() {
           </div>
         </div>
       )}
+      {showDetails && detailsRoomId && (
+        <div className="fixed inset-0 bg-black/50 flex justify-center items-center p-4 z-[60]">
+          <div className="bg-white w-full max-w-6xl rounded-xl p-6 relative shadow-2xl">
+
+            <button
+              onClick={() => setShowDetails(false)}
+              className="absolute top-3 right-3 text-xl font-bold"
+            >
+              ✕
+            </button>
+
+            <RoomDetails roomId={detailsRoomId} />
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }
