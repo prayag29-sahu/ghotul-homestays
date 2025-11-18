@@ -69,7 +69,7 @@ export default function RoomEditor({ roomId }: { roomId: string }) {
     if (loading) return <p className="text-center py-10">Loading...</p>;
 
     return (
-        <div className="max-w-5xl mx-auto px-4 py-10">
+        <div className="max-w-5xl text-black mx-auto px-4 py-10">
             
             {/* PAGE TITLE */}
             <h1 className="text-3xl font-bold text-[#8B3B0F] mb-6">
