@@ -374,8 +374,8 @@ export default function CheckoutPage() {
     const form = useRef<HTMLFormElement>(null);
     const params = useParams();
     const searchParams = useSearchParams();
+    const image = searchParams.get("images") ?? "Images/RoomDetails/Drom6/1.png";
 
-    const image = searchParams.get("images") || "Images/RoomDetails/Drom6/1.png";
 
     // ROOM DETAILS
     const room = {
@@ -647,7 +647,7 @@ export default function CheckoutPage() {
                     {/* RIGHT SIDE - SUMMARY */}
                     <div className="w-full lg:w-[400px] bg-white rounded-2xl shadow-lg p-6">
                         <img
-                            src={`/${image}`}
+                            src={`/${decodeURIComponent(image)}`}
                             alt={room.title}
                             className="rounded-xl w-full h-48 object-cover mb-4"
                         />
