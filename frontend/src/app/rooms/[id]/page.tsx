@@ -1,4 +1,4 @@
-// /* eslint-disable jsx-a11y/alt-text */
+/* eslint-disable jsx-a11y/alt-text */
 // /* eslint-disable react-hooks/rules-of-hooks */
 // /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -530,6 +530,7 @@
 
 
 
+
 /* eslint-disable react-hooks/rules-of-hooks */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @next/next/no-img-element */
@@ -545,7 +546,11 @@ import { useEffect, useState } from "react";
 import {
     WifiIcon,
     GiftIcon,
+    TvIcon,
     SunIcon,
+    UserIcon,
+    CakeIcon,
+    PuzzlePieceIcon,
     DevicePhoneMobileIcon,
     CurrencyRupeeIcon,
     BookmarkIcon,
@@ -556,7 +561,7 @@ import {
     CoffeeIcon,
     TruckIcon,
     ShowerHeadIcon,
-    CupSoda,
+    CupSoda
 } from "lucide-react";
 
 import "swiper/css";
@@ -580,13 +585,14 @@ export default function RoomDetailPage() {
     const [extraSuitePerson2, setExtraSuitePerson2] = useState(false);
 
     // ==============================
-    // FETCH ROOM DETAILS FROM DB
+    // 🟩 FETCH ROOM DETAILS
     // ==============================
     useEffect(() => {
         const fetchRoom = async () => {
             try {
                 const res = await fetch(`${baseUrl}/api/room-details/${id}`);
                 const json = await res.json();
+
                 setRoom(json.data || null);
             } catch (err) {
                 console.error("ERROR FETCHING ROOM:", err);
@@ -609,16 +615,14 @@ export default function RoomDetailPage() {
         return (
             <div className="text-center py-20">
                 <h2 className="text-3xl font-bold">Room not found</h2>
-                <Link href="/rooms" className="brown-text underline mt-4 block">
-                    Go Back
-                </Link>
+                <Link href="/rooms" className="brown-text underline mt-4 block">Go Back</Link>
             </div>
         );
 
     const photos = room.photos || [];
 
     // ==============================
-    // EXTRA COST CALCULATION
+    // 🟩 EXTRA COST CALCULATION
     // ==============================
     let extraCost = 0;
 
@@ -630,19 +634,6 @@ export default function RoomDetailPage() {
         if (extraSuitePerson1) extraCost = room.suiteExtra.priceFor1;
         if (extraSuitePerson2) extraCost = room.suiteExtra.priceFor2;
     }
-
-    // ==============================
-    // FEATURE – ICON MAP
-    // ==============================
-    const featureIcons: any = {
-        "Air-Condition": SunIcon,
-        "Free Wi-Fi": WifiIcon,
-        "Parking": TruckIcon,
-        "Toiletries": ShowerHeadIcon,
-        "Locker Facility": GiftIcon,
-        "Water Bottle": CupSoda,
-        "Common Seating Area": SofaIcon,
-    };
 
     return (
         <>
@@ -656,13 +647,18 @@ export default function RoomDetailPage() {
                 <div className="absolute inset-0 bg-black/30"></div>
             </div>
 
-            {/* DETAILS SECTION */}
+            {/* DETAILS */}
             <div className="w-full py-16 px-4 sm:px-8 lg:px-12 light-brown-bg">
-                <h2 className="text-4xl font-bold mb-6 brown-text">{room.title}</h2>
+
+                <h2 className="text-4xl font-bold mb-6 brown-text">
+                    {room.title}
+                </h2>
 
                 <div className="flex flex-col lg:flex-row gap-8 lg:gap-10 items-start !h-auto">
+
                     {/* LEFT SECTION */}
                     <div className="lg:w-2/3 w-full p-3 rounded-2xl">
+
                         {/* SWIPER */}
                         <Swiper
                             spaceBetween={20}
@@ -685,7 +681,6 @@ export default function RoomDetailPage() {
                         <h2 className="text-3xl font-bold mt-10 mb-4 brown-text">
                             Description
                         </h2>
-
                         <p className="text-base brown-text leading-relaxed">
                             {room.description}
                         </p>
@@ -694,21 +689,35 @@ export default function RoomDetailPage() {
                         <h2 className="text-3xl font-bold mt-10 mb-4 brown-text">
                             Key Features
                         </h2>
-
+                        {/* FEATURES GRID */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
                             {room.features?.map((feature: string, i: number) => {
-                                const Icon = featureIcons[feature] || SunIcon;
+
+                                // ❗ Feature → Icon map
+                                const iconMap: any = {
+                                    "Air-Condition": SunIcon,
+                                    "Free Wi-Fi": WifiIcon,
+                                    "Parking": TruckIcon,
+                                    "Toiletries": ShowerHeadIcon,
+                                    "Locker Facility": GiftIcon, // or choose another icon
+                                    "Water Bottle": CupSoda,
+                                    "Common Seating Area": SofaIcon,
+                                };
+
+                                const IconComponent = iconMap[feature] || SunIcon; // fallback
+
                                 return (
                                     <div
                                         key={i}
                                         className="flex items-center gap-3 bg-white rounded-xl shadow-md p-4"
                                     >
-                                        <Icon className="w-10 h-10 brown-text" />
+                                        <IconComponent className="w-10 h-10 brown-text" />
                                         <p className="font-medium brown-text text-lg">{feature}</p>
                                     </div>
                                 );
                             })}
                         </div>
+
 
                         {/* SERVICES */}
                         <h2 className="text-3xl font-bold mt-10 mb-4 brown-text">Services</h2>
@@ -734,20 +743,15 @@ export default function RoomDetailPage() {
                         </div>
 
                         {/* RULES */}
-                        <h2 className="text-3xl font-bold mt-10 mb-4 brown-text">
-                            House Rules
-                        </h2>
+                        <h2 className="text-3xl font-bold mt-10 mb-4 brown-text">House Rules</h2>
 
                         <div className="bg-white p-5 rounded-xl shadow-md brown-text">
-                            <p>
-                                <b>Check-in:</b> {room.rules?.checkIn}
-                            </p>
-                            <p>
-                                <b>Check-out:</b> {room.rules?.checkOut}
-                            </p>
 
-                            {room.rules?.general?.map((rule: string, i: number) => (
-                                <p key={i}>{rule}</p>
+                            <p><b>Check-in:</b> {room.rules?.checkIn}</p>
+                            <p><b>Check-out:</b> {room.rules?.checkOut}</p>
+
+                            {room.rules?.general?.map((r: string, i: number) => (
+                                <p key={i}>{r}</p>
                             ))}
 
                             <details className="mt-4 bg-gray-50 p-3 rounded-lg">
@@ -776,10 +780,12 @@ export default function RoomDetailPage() {
                                 loading="lazy"
                             />
                         </div>
+
                     </div>
 
-                    {/* RIGHT BOOKING SECTION */}
-                    <div className="lg:w-1/3 w-full bg-white p-4 sm:px-8 rounded-2xl shadow-lg flex flex-col gap-4 overflow-visible lg:max-h-screen">
+                    {/* RIGHT BOOKING */}
+                    <div className="lg:w-1/3 w-full bg-white p-4 sm:p-8 rounded-2xl shadow-lg flex flex-col gap-4 overflow-visible lg:max-h-screen">
+
 
                         {/* PRICE */}
                         <div className="border-2 border-yellow-400 p-4 rounded-xl text-center">
@@ -803,15 +809,15 @@ export default function RoomDetailPage() {
                                     checked={extraMattress}
                                     onChange={() => setExtraMattress(!extraMattress)}
                                 />
-                                <label>
-                                    1 Extra Mattress (₹{room.extraMattressPrice})
-                                </label>
+                                <label>1 Extra Mattress (₹{room.extraMattressPrice})</label>
                             </div>
                         )}
 
                         {/* SUITE EXTRAS */}
                         {room.suiteExtra?.enable && (
                             <div className="flex flex-col gap-2 mt-3">
+
+                                {/* ONE PERSON */}
                                 <div className="flex items-center gap-3">
                                     <input
                                         type="checkbox"
@@ -824,6 +830,7 @@ export default function RoomDetailPage() {
                                     <label>1 Extra Adult (₹{room.suiteExtra.priceFor1})</label>
                                 </div>
 
+                                {/* TWO PERSON */}
                                 <div className="flex items-center gap-3">
                                     <input
                                         type="checkbox"
@@ -835,34 +842,39 @@ export default function RoomDetailPage() {
                                     />
                                     <label>2 Extra Adults (₹{room.suiteExtra.priceFor2})</label>
                                 </div>
+
                             </div>
                         )}
 
                         {/* DATE FORM */}
                         <form className="flex flex-col gap-3">
-
+                            {/* CHECK-IN */}
                             <div>
                                 <label className="block text-xs sm:text-sm brown-text mb-1">CHECK-IN</label>
                                 <input
                                     type="date"
-                                    className="w-full p-3 light-brown-bg brown-text rounded-md outline-none text-white"
+                                    className="w-full p-2 sm:p-3 light-brown-bg brown-text rounded-md outline-none text-xs sm:text-sm text-white"
                                     value={checkIn}
                                     min={new Date().toISOString().split("T")[0]}
                                     onChange={(e) => setCheckIn(e.target.value)}
+                                    required
                                 />
                             </div>
 
+                            {/* CHECK-OUT */}
                             <div>
                                 <label className="block text-xs sm:text-sm brown-text mb-1">CHECK-OUT</label>
                                 <input
                                     type="date"
-                                    className="w-full p-3 light-brown-bg brown-text rounded-md outline-none text-white"
+                                    className="w-full p-2 sm:p-3 light-brown-bg brown-text rounded-md outline-none text-xs sm:text-sm text-white"
                                     value={checkOut}
                                     min={checkIn || new Date().toISOString().split("T")[0]}
                                     onChange={(e) => setCheckOut(e.target.value)}
+                                    required
                                 />
                             </div>
 
+                            {/* NUMBER OF NIGHTS */}
                             <div>
                                 <label className="block text-xs sm:text-sm brown-text mb-1">NUMBER OF NIGHTS</label>
                                 <input
@@ -870,35 +882,36 @@ export default function RoomDetailPage() {
                                     min="1"
                                     value={nights}
                                     onChange={(e) => setNights(Number(e.target.value))}
-                                    className="w-full p-3 light-brown-bg brown-text rounded-md outline-none text-white"
+                                    placeholder="Enter number of nights"
+                                    className="w-full p-2 sm:p-3 light-brown-bg brown-text rounded-md outline-none text-xs sm:text-sm text-white"
+                                    required
                                 />
                             </div>
 
-                            {/* VALIDATION */}
+                            {/* ✅ VALIDATION LOGIC */}
                             {(() => {
                                 if (!checkIn || !checkOut || nights <= 0) return false;
 
                                 const inDate = new Date(checkIn);
                                 const outDate = new Date(checkOut);
-                                const dayDiff = Math.ceil(
-                                    (outDate.getTime() - inDate.getTime()) /
-                                    (1000 * 60 * 60 * 24)
-                                );
+                                const dayDiff = Math.ceil((outDate.getTime() - inDate.getTime()) / (1000 * 60 * 60 * 24));
 
+                                // Disable if checkout <= checkin OR entered nights doesn’t match actual date diff
                                 if (outDate <= inDate || nights !== dayDiff) return false;
 
                                 return true;
                             })() ? (
+
                                 <Link
                                     href={{
-                                        pathname: `/checkout/${room.roomId}`,
+                                        pathname: `/checkout/${room.id}`,
                                         query: {
-                                            id: room.roomId,
+                                            id: room.id,
                                             title: room.title,
-                                            price: room.price + extraCost,
+                                            price: extraMattress ? room.price + 300 : room.price,
                                             size: room.size,
                                             adults: room.adults,
-                                            images: room.photos.join(","),
+                                            images: room.image.replaceAll(" ", "%20"), // only encode spaces
                                             description: room.description,
                                             checkIn,
                                             checkOut,
@@ -908,25 +921,28 @@ export default function RoomDetailPage() {
                                     }}
                                 >
                                     <button
+                                        aria-label="Book now"
                                         type="button"
-                                        className="w-full py-3 brown-bg text-white rounded-full flex items-center justify-center gap-2 mt-2"
+                                        className="w-full py-2 sm:py-3 brown-bg hover:opacity-90 text-white text-sm sm:text-lg rounded-full flex items-center justify-center gap-2 mt-2"
                                     >
-                                        <BookmarkIcon className="w-6 h-6" />
+                                        <BookmarkIcon className="w-5 h-5 sm:w-6 sm:h-6" />
                                         BOOK NOW
                                     </button>
                                 </Link>
                             ) : (
                                 <button
+                                    aria-label="Book now"
                                     type="button"
                                     disabled
-                                    className="w-full py-3 bg-gray-700 cursor-not-allowed text-white rounded-full mt-2"
+                                    className="w-full py-2 sm:py-3 bg-gray-700 cursor-not-allowed text-white text-sm sm:text-lg rounded-full flex items-center justify-center gap-2 mt-2"
                                 >
-                                    <BookmarkIcon className="w-6 h-6" />
+                                    <BookmarkIcon className="w-5 h-5 sm:w-6 sm:h-6" />
                                     BOOK NOW
                                 </button>
                             )}
                         </form>
                     </div>
+
                 </div>
             </div>
         </>
