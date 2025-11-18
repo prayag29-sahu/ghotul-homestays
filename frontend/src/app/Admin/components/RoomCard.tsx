@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // /* eslint-disable react-hooks/rules-of-hooks */
 // /* eslint-disable @next/next/no-img-element */
@@ -1155,18 +1156,29 @@ export default function OwnerRoomsDashboard() {
       {/* DETAILS MODAL */}
       {showDetails && detailsRoomId && (
         <div className="fixed inset-0 bg-black/50 flex justify-center items-center p-4 z-[60]">
-          <div className="bg-white w-full max-w-6xl rounded-xl p-6 relative shadow-2xl">
-            <button
-              onClick={() => setShowDetails(false)}
-              className="absolute top-3 right-3 text-xl font-bold"
-            >
-              ✕
-            </button>
 
-            <RoomDetails roomId={detailsRoomId} />
+          <div className="bg-white w-full max-w-6xl rounded-xl h-[90vh] shadow-2xl relative flex flex-col overflow-hidden">
+
+            {/* Header */}
+            <div className="flex justify-between items-center p-4 bg-[#8B3B0F] text-white border-b">
+              <h2 className="text-xl font-semibold">Edit Room Details</h2>
+
+              <button
+                onClick={() => setShowDetails(false)}
+                className="text-2xl font-bold hover:text-gray-300"
+              >
+                ✕
+              </button>
+            </div>
+
+            {/* Scrollable content */}
+            <div className="overflow-y-auto p-4">
+              <RoomDetails roomId={detailsRoomId} />
+            </div>
           </div>
         </div>
       )}
+
     </div>
   );
 }
