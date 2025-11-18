@@ -877,6 +877,7 @@
 
 import { useEffect, useState } from "react";
 import RoomDetails from "./RoomDetails";
+import PopupMessage from "./PopupMessage";
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
 
 export default function OwnerRoomsDashboard() {
@@ -887,6 +888,7 @@ export default function OwnerRoomsDashboard() {
   // IMPORTANT: hooks must be declared before any conditional returns
   const [showDetails, setShowDetails] = useState(false);
   const [detailsRoomId, setDetailsRoomId] = useState<string | null>(null);
+  const [popup, setPopup] = useState<{ msg: string; type: "success" | "error" } | null>(null);
 
   // LOAD ROOMS
   useEffect(() => {
@@ -925,6 +927,7 @@ export default function OwnerRoomsDashboard() {
   // SAVE CHANGES TO DB
   const saveChanges = async () => {
     if (!editingRoom) return;
+
     try {
       const res = await fetch(`${baseUrl}/api/rooms/${editingRoom.id}`, {
         method: "PATCH",
@@ -938,17 +941,20 @@ export default function OwnerRoomsDashboard() {
         setRooms((prev) =>
           prev.map((r) => (r.id === editingRoom.id ? updated.data : r))
         );
+
         setEditingRoom(null);
-        alert("Room updated successfully!");
+
+        // 🔥 Show SUCCESS popup
+        setPopup({ msg: "Room updated successfully!", type: "success" });
       } else {
-        console.error("Update failed:", updated);
-        alert("Failed to update room");
+        setPopup({ msg: "Failed to update room", type: "error" });
       }
     } catch (err) {
       console.error("Save error:", err);
-      alert("Failed to update room");
+      setPopup({ msg: "Failed to update room", type: "error" });
     }
   };
+
 
   function roomDetails(id: string) {
     setDetailsRoomId(id);
@@ -1144,10 +1150,15 @@ export default function OwnerRoomsDashboard() {
               >
                 Cancel
               </button>
-
-              <button onClick={saveChanges} className="px-6 py-2 bg-[#8B3B0F] text-white rounded-lg">
-                Save Changes
-              </button>
+              {popup && (
+                  <><PopupMessage
+                  message={popup.msg}
+                  type={popup.type}
+                  onClose={() => setPopup(null)} /><button onClick={saveChanges} className="px-6 py-2 bg-[#8B3B0F] text-white rounded-lg">
+                    Save Changes
+                  </button>
+                  </>
+              )}
             </div>
           </div>
         </div>

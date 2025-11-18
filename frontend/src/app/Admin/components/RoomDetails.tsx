@@ -5,6 +5,7 @@
 
 import { useState, useEffect } from "react";
 import axios from "axios";
+import PopupMessage from "./PopupMessage";
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
 
@@ -16,6 +17,7 @@ export default function RoomEditor({ roomId }: { roomId: string }) {
     const [newFreeService, setNewFreeService] = useState("");
     const [newPaidService, setNewPaidService] = useState("");
     const [newRule, setNewRule] = useState("");
+    const [popup, setPopup] = useState<{ msg: string; type: "success" | "error" } | null>(null);
 
     useEffect(() => {
         fetchRoom();
@@ -36,10 +38,10 @@ export default function RoomEditor({ roomId }: { roomId: string }) {
         setSaving(true);
         try {
             await axios.patch(`${baseUrl}/api/room-details/${roomId}`, room);
-            alert("Room updated successfully!");
+            setPopup({ msg: "Room updated successfully!", type: "success" });
         } catch (err) {
             console.error(err);
-            alert("Failed to update room");
+            setPopup({ msg: "Failed to update room", type: "error" });
         }
         setSaving(false);
     };
@@ -70,7 +72,7 @@ export default function RoomEditor({ roomId }: { roomId: string }) {
 
     return (
         <div className="max-w-5xl text-black mx-auto px-4 py-10">
-            
+
             {/* PAGE TITLE */}
             <h1 className="text-3xl font-bold text-[#8B3B0F] mb-6">
                 Edit Room Details
@@ -379,7 +381,7 @@ export default function RoomEditor({ roomId }: { roomId: string }) {
                 </div>
             </div>
 
-        
+
             {/* Cancellation  */}
             <div className="bg-white p-6 rounded-xl shadow-md mb-8">
                 <h2 className="text-xl font-semibold mb-4">Cancellation  Rules</h2>
@@ -534,13 +536,22 @@ export default function RoomEditor({ roomId }: { roomId: string }) {
             </div>
 
             {/* SAVE BUTTON */}
-            <button
-                onClick={updateRoom}
-                disabled={saving}
-                className="w-full py-3 bg-[#8B3B0F] text-white text-lg rounded-xl shadow-md hover:bg-[#72300c] transition"
-            >
-                {saving ? "Saving..." : "Save Changes"}
-            </button>
+
+            {popup && (
+                <><PopupMessage
+                    message={popup.msg}
+                    type={popup.type}
+                    onClose={() => setPopup(null)} />
+                    <button
+                        onClick={updateRoom}
+                        disabled={saving}
+                        className="w-full py-3 bg-[#8B3B0F] text-white text-lg rounded-xl shadow-md hover:bg-[#72300c] transition"
+                    >
+                        {saving ? "Saving..." : "Save Changes"}
+                    </button>
+                </>
+            )}
+
         </div>
     );
 }
