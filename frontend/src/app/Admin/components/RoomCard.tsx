@@ -1136,6 +1136,15 @@ export default function OwnerRoomsDashboard() {
             </div>
 
             {/* BUTTONS */}
+            {/* POPUP (Always independent) */}
+            {popup && (
+              <PopupMessage
+                message={popup.msg}
+                type={popup.type}
+                onClose={() => setPopup(null)}
+              />
+            )}
+
             <div className="flex justify-end gap-4 mt-8">
               <button
                 onClick={() => roomDetails(editingRoom.id)}
@@ -1150,16 +1159,16 @@ export default function OwnerRoomsDashboard() {
               >
                 Cancel
               </button>
-              {popup && (
-                  <><PopupMessage
-                  message={popup.msg}
-                  type={popup.type}
-                  onClose={() => setPopup(null)} /><button onClick={saveChanges} className="px-6 py-2 bg-[#8B3B0F] text-white rounded-lg">
-                    Save Changes
-                  </button>
-                  </>
-              )}
+
+              {/* 🔥 Always visible save button */}
+              <button
+                onClick={saveChanges}
+                className="px-6 py-2 bg-[#8B3B0F] text-white rounded-lg"
+              >
+                Save Changes
+              </button>
             </div>
+
           </div>
         </div>
       )}

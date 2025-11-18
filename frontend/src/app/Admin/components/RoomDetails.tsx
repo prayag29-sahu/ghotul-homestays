@@ -538,19 +538,18 @@ export default function RoomEditor({ roomId }: { roomId: string }) {
             {/* SAVE BUTTON */}
 
             {popup && (
-                <><PopupMessage
+                <PopupMessage
                     message={popup.msg}
                     type={popup.type}
                     onClose={() => setPopup(null)} />
-                    <button
-                        onClick={updateRoom}
-                        disabled={saving}
-                        className="w-full py-3 bg-[#8B3B0F] text-white text-lg rounded-xl shadow-md hover:bg-[#72300c] transition"
-                    >
-                        {saving ? "Saving..." : "Save Changes"}
-                    </button>
-                </>
             )}
+            <button
+                onClick={updateRoom}
+                disabled={saving}
+                className="w-full py-3 bg-[#8B3B0F] text-white text-lg rounded-xl shadow-md hover:bg-[#72300c] transition"
+            >
+                {saving ? "Saving..." : "Save Changes"}
+            </button>
 
         </div>
     );
