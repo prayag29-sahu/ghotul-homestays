@@ -314,7 +314,6 @@ const Page1 = () => {
 
     const suggestions = [
         { name: "Rooms", path: "/Rooms" },
-        { name: "Events", path: "/Eventss" },
         { name: "Traditions", path: "/Traditions" },
         { name: "Destinations", path: "/Blogs" },
         { name: "Blogs", path: "/Blogs" },

@@ -57,3 +57,12 @@
 //         </div>
 //     );
 // }
+import React from 'react'
+
+const StatsHeader = () => {
+  return (
+    <div>StatsHeader</div>
+  )
+}
+
+export default StatsHeader
