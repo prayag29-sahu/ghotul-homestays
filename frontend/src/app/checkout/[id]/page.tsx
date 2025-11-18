@@ -375,7 +375,7 @@ export default function CheckoutPage() {
     const params = useParams();
     const searchParams = useSearchParams();
 
-    const image = searchParams.get("images") || "/Images/RoomDetails/Drom6/1.png";
+    const image = searchParams.get("images") || "Images/RoomDetails/Drom6/1.png";
 
     // ROOM DETAILS
     const room = {

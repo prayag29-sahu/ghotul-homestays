@@ -208,9 +208,8 @@ export default function BottomNav() {
 
   const suggestions = [
     { name: "Rooms", path: "/Rooms" },
-    { name: "Events", path: "/Eventss" },
     { name: "Traditions", path: "/Traditions" },
-    { name: "Destinations", path: "/Blogs" },
+    { name: "Destinations", path: "/Destinations" },
     { name: "Blogs", path: "/Blogs" },
     { name: "Contact", path: "/Contact" },
   ];
