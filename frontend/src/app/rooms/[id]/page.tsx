@@ -346,7 +346,7 @@ export default function RoomDetailPage() {
                         <div className="border-2 border-yellow-400 rounded-2xl px-4 sm:px-6 py-3 sm:py-4 text-center flex justify-center items-end">
                             <h2 className="text-3xl sm:text-4xl font-bold flex items-baseline gap-1 brown-text">
                                 <span className="text-3xl sm:text-4xl">₹</span>
-                                {extraMattress ? room.price + 300 : room.price}
+                                {room.price + extraCost}
                                 <span className="text-sm sm:text-base font-semibold text-[#A34717] ml-1">
                                     +GST/night
                                 </span>
