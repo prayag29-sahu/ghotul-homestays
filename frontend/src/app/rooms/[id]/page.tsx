@@ -555,6 +555,7 @@ import {
 import {
     SofaIcon,
     CoffeeIcon,
+    TruckIcon,
     ShowerHeadIcon,
     CupSoda
 } from "lucide-react";
@@ -684,19 +685,35 @@ export default function RoomDetailPage() {
                         <h2 className="text-3xl font-bold mt-10 mb-4 brown-text">
                             Key Features
                         </h2>
+                        {/* FEATURES GRID */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
-                            {room.features?.map((feature: string, i: number) => (
-                                <div
-                                    key={i}
-                                    className="flex items-center gap-3 bg-white rounded-xl shadow-md p-4"
-                                >
-                                    <SunIcon className="w-10 h-10 text-brown-600" />
-                                    <p className="font-medium brown-text text-lg">
-                                        {feature}
-                                    </p>
-                                </div>
-                            ))}
+                            {room.features?.map((feature: string, i: number) => {
+
+                                // ❗ Feature → Icon map
+                                const iconMap: any = {
+                                    "Air-Condition": SunIcon,
+                                    "Free Wi-Fi": WifiIcon,
+                                    "Parking": TruckIcon,
+                                    "Toiletries": ShowerHeadIcon,
+                                    "Locker Facility": GiftIcon, // or choose another icon
+                                    "Water Bottle": CupSoda,
+                                    "Common Seating Area": SofaIcon,
+                                };
+
+                                const IconComponent = iconMap[feature] || SunIcon; // fallback
+
+                                return (
+                                    <div
+                                        key={i}
+                                        className="flex items-center gap-3 bg-white rounded-xl shadow-md p-4"
+                                    >
+                                        <IconComponent className="w-10 h-10 text-brown-600" />
+                                        <p className="font-medium brown-text text-lg">{feature}</p>
+                                    </div>
+                                );
+                            })}
                         </div>
+
 
                         {/* SERVICES */}
                         <h2 className="text-3xl font-bold mt-10 mb-4 brown-text">Services</h2>
