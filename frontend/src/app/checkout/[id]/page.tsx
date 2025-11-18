@@ -374,7 +374,9 @@ export default function CheckoutPage() {
     const form = useRef<HTMLFormElement>(null);
     const params = useParams();
     const searchParams = useSearchParams();
-    const image = searchParams.get("images") ?? "Images/RoomDetails/Drom6/1.png";
+    // const image = searchParams.get("images") ?? "Images/RoomDetails/Drom6/1.png";
+const rawImage = searchParams.get("images");
+const image = rawImage ? decodeURIComponent(rawImage) : "Images/RoomDetails/Drom6/1.png";
 
 
     // ROOM DETAILS

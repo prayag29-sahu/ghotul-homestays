@@ -124,6 +124,8 @@ export default function RoomDetailPage() {
         if (extraSuitePerson1) extraCost = room.suiteExtra.priceFor1;
         if (extraSuitePerson2) extraCost = room.suiteExtra.priceFor2;
     }
+    console.log("Sending image:", room.photos[0]);
+
 
     return (
         <>
@@ -549,6 +551,7 @@ export default function RoomDetailPage() {
                                             totalPrice: (room.price + extraCost) * nights,
                                         },
                                     }}
+                                    
                                 >
                                     <button
                                         aria-label="Book now"
