@@ -1,3 +1,5 @@
+/* eslint-disable @next/next/no-img-element */
+/* eslint-disable jsx-a11y/alt-text */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
@@ -21,7 +23,7 @@ export default function RoomEditor({ roomId }: { roomId: string }) {
 
     const fetchRoom = async () => {
         try {
-            const res = await axios.get(`${baseUrl}/api/roomdetails/${roomId}`);
+            const res = await axios.get(`${baseUrl}/api/room-details/${roomId}`);
             setRoom(res.data.data);
         } catch (err) {
             console.error("FETCH ROOM FAILED:", err);
@@ -33,7 +35,7 @@ export default function RoomEditor({ roomId }: { roomId: string }) {
     const updateRoom = async () => {
         setSaving(true);
         try {
-            await axios.patch(`${baseUrl}/api/roomdetails/${roomId}`, room);
+            await axios.patch(`${baseUrl}/api/room-details/${roomId}`, room);
             alert("Room updated successfully!");
         } catch (err) {
             console.error(err);
