@@ -207,10 +207,10 @@ export default function BottomNav() {
   const [showDatepicker, setShowDatepicker] = useState(false); // ✅ for modal
 
   const suggestions = [
-    { name: "Rooms", path: "/Rooms" },
+    { name: "Rooms", path: "/rooms" },
     { name: "Traditions", path: "/Traditions" },
     { name: "Destinations", path: "/Destinations" },
-    { name: "Blogs", path: "/Blogs" },
+    { name: "Blogs", path: "/blogs" },
     { name: "Contact", path: "/Contact" },
   ];
 

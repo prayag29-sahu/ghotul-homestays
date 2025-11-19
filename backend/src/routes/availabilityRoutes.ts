@@ -93,9 +93,10 @@
 
 
 import express from "express";
-import { getAvailability } from "../controllers/availabilityController.js";
+import { getAvailability,updateAvailability } from "../controllers/availabilityController.js";
 
 const router = express.Router();
 router.get("/", getAvailability);
+router.post("/update", updateAvailability);
 
 export default router;

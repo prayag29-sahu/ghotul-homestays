@@ -98,6 +98,12 @@ import reviewRoutes from "./routes/reviewRoutes.js";
 import verifyRoutes from "./routes/verifyRoutes.js";
 import landingQueryRoutes from "./routes/landingQueryRoutes.js";
 import roomDetailsRoutes from "./routes/roomDetailsRoutes.js";
+import dashboardRoutes from "./routes/dashboardRoutes.js";
+import dashboardAnalyticsRoutes from "./routes/dashboardAnalyticsRoutes.js";
+import revenueRoutes from "./routes/revenueRoutes.js";
+import ownerRoutes from "./routes/ownerRoutes.js";
+import guestRoutes from "./routes/guestRoutes.js";
+
 
 dotenv.config();
 
@@ -213,6 +219,13 @@ app.use("/api/reviews", reviewRoutes);
 app.use("/api/verify", verifyRoutes);
 app.use("/api/landingQuery", landingQueryRoutes);
 app.use("/api/room-details", roomDetailsRoutes);
+app.use("/api", dashboardRoutes);
+app.use("/api", dashboardAnalyticsRoutes);
+app.use("/api", revenueRoutes);
+app.use("/api", ownerRoutes);
+app.use("/api", guestRoutes);
+
+
 
 // ===============================
 // ❤️ HEALTH CHECK

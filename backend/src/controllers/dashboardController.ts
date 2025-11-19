@@ -2,7 +2,7 @@ import Booking from "../models/booking.js";
 import Room from "../models/Room.js";
 import RequestSignup from "../models/EmailVerification.js"; // pending/verified users
 
-export const getDashboardSummary = async (req: any, res: { json: (arg0: { success: boolean; data: { bookings: number; rooms: number; users: number; revenue: any; }; }) => any; status: (arg0: number) => { (): any; new(): any; json: { (arg0: { success: boolean; message: string; }): any; new(): any; }; }; }) => {
+export const getDashboardSummary = async (req:any, res:any) => {
     try {
         // ⭐ TOTAL BOOKINGS
         const totalBookings = await Booking.countDocuments({});

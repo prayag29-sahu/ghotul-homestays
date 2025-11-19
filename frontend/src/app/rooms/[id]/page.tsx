@@ -124,7 +124,7 @@ export default function RoomDetailPage() {
         if (extraSuitePerson1) extraCost = room.suiteExtra.priceFor1;
         if (extraSuitePerson2) extraCost = room.suiteExtra.priceFor2;
     }
-    console.log("Sending image:", room.photos[0]);
+    // console.log("Sending image:", room.photos[0]);
 
 
     return (

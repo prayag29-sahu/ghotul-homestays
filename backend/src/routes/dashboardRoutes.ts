@@ -1,9 +1,9 @@
-// import express from "express";
-// import { getDashboardSummary } from "../controllers/";
+import express from "express";
+import { getDashboardSummary } from "../controllers/dashboardController.js";
 
-// const router = express.Router();
+const router = express.Router();
 
-// // ⭐ NEW ADMIN DASHBOARD SUMMARY ENDPOINT
-// router.get("/dashboard/summary", getDashboardSummary);
+// ⭐ Correct way
+router.get("/dashboard/summary", getDashboardSummary);
 
-// export default router;
+export default router;      // <-- this is IMPORTANT

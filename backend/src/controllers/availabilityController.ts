@@ -19,4 +19,21 @@ export const getAvailability = async (req: Request, res: Response) => {
     }
 };
 
+export const updateAvailability = async (req: Request, res: Response) => {
+    try {
+        const { roomId, date, status } = req.body;
+
+        const updated = await Availability.findOneAndUpdate(
+            { roomId, date },
+            { status },
+            { upsert: true, new: true }
+        );
+
+        return res.json({ success: true, data: updated });
+    } catch (err) {
+        console.error("Availability update error:", err);
+        res.status(500).json({ success: false });
+    }
+};
+
 
