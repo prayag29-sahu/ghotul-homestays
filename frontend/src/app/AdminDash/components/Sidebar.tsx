@@ -18,7 +18,7 @@ export default function Sidebar() {
         { id: "rooms", label: "Rooms", icon: <FaBed /> },
         { id: "bookings", label: "Bookings", icon: <FaBed /> },
         { id: "logins", label: "Users", icon: <FaUsers /> },
-        { id: "marketing", label: "Landing Page Visitors", icon: <FaUsers /> },
+        { id: "inquiry", label: "Landing Page Visitors", icon: <FaUsers /> },
         { id: "settings", label: "Settings", icon: <FaCog /> },
     ];
 

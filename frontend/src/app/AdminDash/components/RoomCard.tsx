@@ -964,7 +964,7 @@ export default function OwnerRoomsDashboard() {
     if (loading) return <p className="text-center mt-10 text-xl">Loading...</p>;
 
     return (
-        <div className="p-6">
+        <div id="rooms" className="p-6">
             <h1 className="text-3xl font-bold text-[#8B3B0F] mb-6">Manage Rooms</h1>
 
             {/* GRID OF ROOMS */}
