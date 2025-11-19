@@ -3,9 +3,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import axios from "axios";
-const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
 
+const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
 
 type Room = {
     id: string;
@@ -44,53 +43,65 @@ export default function AvailabilityCalendar() {
         setDates(getWeekDates(startDate));
     }, [startDate]);
 
-    // FETCH ROOMS + AVAILABILITY
+    // LOAD ROOMS + AVAILABILITY
     useEffect(() => {
-        const fetchData = async () => {
+        async function fetchData() {
             try {
-                // const roomsRes = await axios.get("/api/rooms");
+                // ------------------------
+                // FETCH ROOMS (FIXED)
+                // ------------------------
                 const roomsRes = await fetch(`${baseUrl}/api/room-details`);
-                setRooms(roomsRes.data.data);
+                const roomsJson = await roomsRes.json();
+                setRooms(roomsJson.data || []);
 
+                // ------------------------
+                // FETCH AVAILABILITY (FIXED)
+                // ------------------------
                 const start = dates[0];
                 const end = dates[6];
 
-                const availRes =await axios.get(`${baseUrl}/api/availability`, {
-                    params: { startDate: start, endDate: end },
-                });
+                if (!start || !end) return;
+
+                const availRes = await fetch(
+                    `${baseUrl}/api/availability?startDate=${start}&endDate=${end}`
+                );
+                const availJson = await availRes.json();
 
                 const map: any = {};
-                availRes.data.data.forEach((item: any) => {
+                (availJson.data || []).forEach((item: any) => {
                     if (!map[item.date]) map[item.date] = {};
                     map[item.date][item.roomId] = item.status;
                 });
 
                 setAvailability(map);
-            } catch (err) {
-                console.error("Error fetching:", err);
-            }
-        };
 
-        if (dates.length) fetchData();
+            } catch (err) {
+                console.error("Error fetching availability:", err);
+            }
+        }
+
+        if (dates.length > 0) fetchData();
     }, [dates]);
 
-    // STATUS TOGGLE ON CLICK
+    // ------------------------
+    // TOGGLE STATUS (BOOKED / AVAILABLE)
+    // ------------------------
     const toggleStatus = async (date: string, roomId: string) => {
-        let current = availability[date]?.[roomId];
-
+        const current = availability[date]?.[roomId];
         let newStatus;
 
-        if (current === true) newStatus = false;      // Available → Booked
-        else if (current === false) newStatus = true; // Booked → Available
-        else newStatus = true; // fallback for partial/sub-rooms
+        if (current === true) newStatus = false;         // Available → Booked
+        else if (current === false) newStatus = true;    // Booked → Available
+        else newStatus = true;                           // Fallback
 
         try {
-            await axios.post(`${baseUrl}/api/availability/update`, {
-                date,
-                roomId,
-                status: newStatus,
+            await fetch(`${baseUrl}/api/availability/update`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ date, roomId, status: newStatus }),
             });
 
+            // Update UI instantly
             setAvailability((prev) => ({
                 ...prev,
                 [date]: {
@@ -104,13 +115,13 @@ export default function AvailabilityCalendar() {
     };
 
     const prevWeek = () => {
-        const d = new Date(startDate);
+        let d = new Date(startDate);
         d.setDate(startDate.getDate() - 7);
         setStartDate(d);
     };
 
     const nextWeek = () => {
-        const d = new Date(startDate);
+        let d = new Date(startDate);
         d.setDate(startDate.getDate() + 7);
         setStartDate(d);
     };
@@ -118,7 +129,7 @@ export default function AvailabilityCalendar() {
     const getColor = (status: boolean | object | undefined) => {
         if (status === true) return "bg-green-200";
         if (status === false) return "bg-red-200";
-        if (typeof status === "object") return "bg-yellow-200";
+        if (typeof status === "object") return "bg-yellow-200"; // partial
         return "bg-gray-100";
     };
 
