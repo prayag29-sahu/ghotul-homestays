@@ -142,7 +142,7 @@ export default function AdminDashboard() {
                     {/* ============================
                     ROOMS MANAGEMENT + BOOKINGS
                 ============================ */}
-                    <section className="grid grid-cols-3 2xl:grid-cols-5 gap-10 mt-12">
+                    <section className="mt-12">
 
                         {/* Rooms */}
                         <div id="rooms">
