@@ -94,7 +94,7 @@ import OwnerProfileSettings from "./components/OwnerProfileSettings";
 
 export default function AdminDashboard() {
     return (
-        <div className="min-h-screen bg-gray-100 flex">
+        <div className="min-h-screen bg-gray-100 mt-20 flex">
 
             {/* 🌟 LEFT SIDEBAR */}
             <Sidebar />
