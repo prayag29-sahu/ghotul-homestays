@@ -1,7 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer } from "recharts";
+import {
+    LineChart,
+    Line,
+    XAxis,
+    YAxis,
+    Tooltip,
+    CartesianGrid,
+    ResponsiveContainer
+} from "recharts";
+
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
 
 export default function RevenueChart() {
@@ -10,10 +19,11 @@ export default function RevenueChart() {
 
     const fetchRevenue = async () => {
         try {
-            // const res = await axios.get("/api/dashboard/revenue");
-             const res = await fetch(`${baseUrl}/api/dashboard/revenue`);
-            if (res.data.success) {
-                setData(res.data.data);
+            const res = await fetch(`${baseUrl}/api/dashboard/revenue`);
+            const json = await res.json();  // ✔ FIXED
+
+            if (json.success) {
+                setData(json.data || []);   // ✔ FIXED
             }
         } catch (error) {
             console.error("Revenue fetch failed:", error);
@@ -47,7 +57,12 @@ export default function RevenueChart() {
                         <XAxis dataKey="month" />
                         <YAxis />
                         <Tooltip />
-                        <Line type="monotone" dataKey="revenue" stroke="#8B3B0F" strokeWidth={3} />
+                        <Line
+                            type="monotone"
+                            dataKey="revenue"
+                            stroke="#8B3B0F"
+                            strokeWidth={3}
+                        />
                     </LineChart>
                 </ResponsiveContainer>
             </div>
