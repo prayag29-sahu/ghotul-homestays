@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { FaCalendarCheck, FaTimesCircle, FaUserCheck } from "react-icons/fa";
+
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
 
 export default function AnalyticsCards() {
@@ -16,21 +17,24 @@ export default function AnalyticsCards() {
 
         async function loadStats() {
             try {
-                // const res = await api.get("/api/dashboard/analytics");
                 const res = await fetch(`${baseUrl}/api/dashboard/analytics`);
+                const json = await res.json(); // ✔ fetch json
+
                 if (!mounted) return;
 
                 setStats({
-                    checkins: res.data?.checkins || 0,
-                    extended: res.data?.extended || 0,
-                    cancelled: res.data?.cancelled || 0,
+                    checkins: json.data?.checkins || 0,
+                    extended: json.data?.extended || 0,
+                    cancelled: json.data?.cancelled || 0,
                 });
+
             } catch (err) {
                 console.error("Analytics load error:", err);
             }
         }
 
         loadStats();
+
         return () => {
             mounted = false;
         };
