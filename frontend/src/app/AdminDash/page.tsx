@@ -81,12 +81,11 @@ import RevenueChart from "./components/RevenueChart";
 
 // MID SECTION
 import AvailabilityCalendar from "./components/Availability";
-import RoomsDashboard from "./components/RoomsDashboard";
+import RoomsDashboard from "./components/RoomCard";
 // import BookingsDashboard from "./components/BookingsDashboard";
 
 // USER & MARKETING
-import AdminUsersTable from "./components/AdminUsersTable";
-import MarketingEnquiryDashboard from "./components/MarketingEnquiryDashboard";
+import MarketingEnquiryDashboard from "../marketing-dashboard/page";
 import GuestManagement from "./components/GuestManagement";
 import UsersLoginData from "./components/UsersLoginData";
 import OwnerProfileSettings from "./components/OwnerProfileSettings";
@@ -150,19 +149,16 @@ export default function AdminDashboard() {
                             <RoomsDashboard />
                         </div>
 
-                        {/* Bookings */}
-                        <div id="bookings">
-                            {/* <BookingsDashboard /> */}
-                        </div>
-
                     </section>
 
-                    {/* ============================
-                    MARKETING / ENQUIRY MANAGEMENT
+ {/* ============================
+                    GUEST MANAGEMENT PANEL
                 ============================ */}
-                    <section id="inquiry" className="mt-12">
-                        <MarketingEnquiryDashboard />
+                    <section id="bookings" className="mt-12">
+                        <GuestManagement />
                     </section>
+
+
 
                     {/* ============================
                     ALL USERS LOGIN DATA (Admin Only)
@@ -172,18 +168,20 @@ export default function AdminDashboard() {
                     </section>
 
                     {/* ============================
+                    MARKETING / ENQUIRY MANAGEMENT
+                ============================ */}
+                    <section id="marketing" className="mt-12">
+                        <MarketingEnquiryDashboard />
+                    </section>
+
+
+                    {/* ============================
                     USER VERIFICATION (Pending / Verified)
                 ============================ */}
                     {/* <section id="logins" className="mt-12">
                         <AdminUsersTable />
                     </section> */}
 
-                    {/* ============================
-                    GUEST MANAGEMENT PANEL
-                ============================ */}
-                    <section id="guests" className="mt-12">
-                        <GuestManagement />
-                    </section>
 
                     {/* ============================
                     OWNER SETTINGS (Profile + Password)
