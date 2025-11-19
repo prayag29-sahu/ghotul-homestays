@@ -327,6 +327,8 @@ export default function AdminDashboard() {
     // MAIN ADMIN DASHBOARD
     // ==========================
     return (
+        <>
+        <div className="pt-20 bg-ghotul-gradient text-white"></div>
         <div className="min-h-screen bg-gray-100 flex">
             <Sidebar />
 
@@ -371,5 +373,6 @@ export default function AdminDashboard() {
 
             </main>
         </div>
+        </>
     );
 }
