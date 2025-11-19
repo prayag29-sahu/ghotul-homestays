@@ -62,20 +62,44 @@ export default function AnalyticsCards() {
     ];
 
     return (
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {cards.map((c, i) => (
                 <div
                     key={i}
-                    className={`flex items-center justify-between ${c.color} rounded-xl p-6 shadow-md border border-gray-100`}
+                    className={`
+                group relative flex items-center justify-between 
+                rounded-xl p-6 shadow-md border border-gray-100 
+                bg-white overflow-hidden cursor-pointer transition-all
+                hover:shadow-xl hover:-translate-y-1
+            `}
                 >
-                    <div>
-                        <h3 className="text-3xl font-bold text-[#8B3B0F]">{c.value}</h3>
-                        <p className="text-gray-600 text-sm font-medium">{c.label}</p>
+                    {/* Gradient Accent on Hover */}
+                    <div className={`
+                absolute inset-0 opacity-0 group-hover:opacity-10 transition 
+                ${c.color.replace("bg-", "bg-gradient-to-br from-").replace("-100", "-300")}
+            `}></div>
+
+                    {/* LEFT CONTENT */}
+                    <div className="relative">
+                        <h3 className="text-4xl font-extrabold text-[#8B3B0F] group-hover:text-[#6a2a06] transition">
+                            {c.value}
+                        </h3>
+
+                        <p className="text-gray-500 text-sm font-medium mt-1 tracking-wide group-hover:text-gray-700 transition">
+                            {c.label}
+                        </p>
                     </div>
 
-                    <div className="text-3xl text-[#8B3B0F]">{c.icon}</div>
+                    {/* ICON */}
+                    <div className="
+                text-4xl text-[#8B3B0F] transition-transform 
+                group-hover:scale-110 group-hover:text-[#6a2a06]
+            ">
+                        {c.icon}
+                    </div>
                 </div>
             ))}
         </div>
+
     );
 }

@@ -265,4 +265,23 @@ router.delete("/:id/photo", async (req, res) => {
     }
 });
 
+
+router.patch("/:id/status", async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { status } = req.body;
+
+        const updated = await Room.findOneAndUpdate(
+            { id },
+            { status },
+            { new: true }
+        );
+
+        res.json({ success: true, data: updated });
+    } catch (err) {
+        res.status(500).json({ success: false, message: err });
+    }
+});
+
+
 export default router;

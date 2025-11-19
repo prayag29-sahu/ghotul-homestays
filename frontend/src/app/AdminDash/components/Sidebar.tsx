@@ -23,10 +23,27 @@ export default function Sidebar() {
 
     return (
         <aside className="hidden md:flex flex-col w-64 bg-white shadow-lg p-6 gap-6 h-screen sticky top-0">
-            <div>
-                <h1 className="text-2xl font-bold text-[#8B3B0F]">Ghotul Admin</h1>
-                <p className="text-xs text-gray-500 mt-1">Owner Dashboard</p>
+            <div className="flex flex-col items-start mb-6 px-2">
+                <div className="flex items-center gap-3">
+                    <div className="h-10 w-10 rounded-xl bg-[#8B3B0F]/10 flex items-center justify-center shadow-inner">
+                        <span className="text-[#8B3B0F] font-bold text-lg">G</span>
+                    </div>
+
+                    <div>
+                        <h1 className="text-xl font-extrabold tracking-wide text-[#8B3B0F]">
+                            Ghotul Admin
+                        </h1>
+
+                        <p className="text-[14px] text-gray-500 mt-0.5 tracking-wide">
+                            Owner Dashboard
+                        </p>
+                    </div>
+                </div>
+
+                {/* Divider line (subtle) */}
+                <div className="mt-4 w-full h-px bg-gradient-to-r from-[#8B3B0F]/30 to-transparent"></div>
             </div>
+
 
             <nav className="flex-1">
                 <ul className="space-y-2">

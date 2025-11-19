@@ -21,7 +21,7 @@ export default function UsersLoginData() {
     const [verified, setVerified] = useState<UserData[]>([]);
     const [activeTab, setActiveTab] = useState<"pending" | "verified">("pending");
     const [loading, setLoading] = useState(true);
-
+    const [search, setSearch] = useState("");
     const [openCardId, setOpenCardId] = useState<string | null>(null);
 
     const rows = activeTab === "pending" ? pending : verified;
@@ -48,6 +48,12 @@ export default function UsersLoginData() {
         return () => clearInterval(interval);
     }, []);
 
+    const filteredRows = rows.filter((u) =>
+        `${u.username} ${u.email} ${u.uid}`
+            .toLowerCase()
+            .includes(search.toLowerCase())
+    );
+
     return (
         <div id="logins" className="bg-white shadow rounded-xl p-6 mt-10">
 
@@ -60,26 +66,34 @@ export default function UsersLoginData() {
                 <div className="flex gap-3">
                     <button
                         onClick={() => setActiveTab("pending")}
-                        className={`px-4 py-2 rounded-lg border ${
-                            activeTab === "pending"
-                                ? "bg-[#8B3B0F] text-white"
-                                : "border-[#8B3B0F] text-[#8B3B0F]"
-                        }`}
+                        className={`px-4 py-2 rounded-lg border ${activeTab === "pending"
+                            ? "bg-[#8B3B0F] text-white"
+                            : "border-[#8B3B0F] text-[#8B3B0F]"
+                            }`}
                     >
                         Pending
                     </button>
 
                     <button
                         onClick={() => setActiveTab("verified")}
-                        className={`px-4 py-2 rounded-lg border ${
-                            activeTab === "verified"
-                                ? "bg-[#8B3B0F] text-white"
-                                : "border-[#8B3B0F] text-[#8B3B0F]"
-                        }`}
+                        className={`px-4 py-2 rounded-lg border ${activeTab === "verified"
+                            ? "bg-[#8B3B0F] text-white"
+                            : "border-[#8B3B0F] text-[#8B3B0F]"
+                            }`}
                     >
                         Verified
                     </button>
                 </div>
+            </div>
+            {/* Search Input */}
+            <div className="my-5 border px-3 py-2 rounded-lg w-full md:w-1/2 flex gap-2">
+                <FaUser className="text-gray-500" />
+                <input
+                    placeholder="Search by name, email, UID..."
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    className="w-full outline-none"
+                />
             </div>
 
             {/* ============================

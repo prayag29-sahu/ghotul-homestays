@@ -118,12 +118,19 @@ export default function GuestManagement() {
                                     <td className="p-3">{g.totalBookings}</td>
                                     <td className="p-3">{new Date(g.lastVisit).toLocaleString()}</td>
                                     <td className="p-3 text-center">
-                                        <button
-                                            onClick={() => loadGuestDetails(g.id)}
-                                            className="px-4 py-1 bg-[#8B3B0F] text-white rounded-md flex items-center gap-2"
-                                        >
-                                            <FaEye /> View
-                                        </button>
+                                        <td className="p-3 text-center">
+                                            <button
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    console.log("VIEW CLICKED:", g.id);
+                                                    loadGuestDetails(g.id);
+                                                }}
+                                                className="relative z-50 px-4 py-1 bg-[#8B3B0F] text-white rounded-md flex items-center gap-2"
+                                            >
+                                                <FaEye /> View
+                                            </button>
+                                        </td>
+
                                     </td>
                                 </tr>
                             ))

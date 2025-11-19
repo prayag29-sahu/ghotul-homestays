@@ -143,9 +143,29 @@ export default function AvailabilityCalendar() {
                     Previous
                 </button>
 
-                <h2 className="text-xl font-bold text-[#8B3B0F]">
-                    Availability Calendar
-                </h2>
+                <div className="text-center">
+                    <h2 className="text-xl font-bold text-[#8B3B0F]">
+                        Availability Calendar
+                    </h2>
+                    <span>
+                        {/* Full Week Range Example: 18–24 Nov 2025 */}
+                        {dates.length > 0 && (
+                            <p className="text-xl text-gray-500 mt-1">
+                                {new Date(dates[0]).toLocaleDateString("en-US", {
+                                    day: "numeric",
+                                    month: "short",
+                                })}{" "}
+                                –{" "}
+                                {new Date(dates[6]).toLocaleDateString("en-US", {
+                                    day: "numeric",
+                                    month: "short",
+                                    year: "numeric",
+                                })}
+                            </p>
+                        )}
+                    </span>
+                </div>
+
 
                 <button
                     onClick={nextWeek}
