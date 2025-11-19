@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-// import api from "@/lib/api";
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://ghotulstays.com";
 
 export default function StatsHeader() {
@@ -17,15 +16,16 @@ export default function StatsHeader() {
 
         async function loadStats() {
             try {
-                // const res = await api.get("/api/dashboard/summary");
                 const res = await fetch(`${baseUrl}/api/dashboard/summary`);
+                const json = await res.json();   // ✔ fetch fix
+
                 if (!mounted) return;
 
                 setStats({
-                    bookings: res.data?.bookings || 0,
-                    revenue: res.data?.revenue || 0,
-                    rooms: res.data?.rooms || 0,
-                    users: res.data?.users || 0,
+                    bookings: json.data?.bookings || 0,
+                    revenue: json.data?.revenue || 0,
+                    rooms: json.data?.rooms || 0,
+                    users: json.data?.users || 0,
                 });
             } catch (err) {
                 console.error("Failed to load dashboard summary:", err);
@@ -46,14 +46,19 @@ export default function StatsHeader() {
     ];
 
     return (
-        <div id="dashboard" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div
+            id="dashboard"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+        >
             {cards.map((c, i) => (
                 <div
                     key={i}
                     className="bg-white p-5 rounded-xl shadow-md border border-gray-100 hover:shadow-lg transition-all"
                 >
                     <p className="text-sm text-gray-500">{c.label}</p>
-                    <h3 className="text-3xl font-bold text-[#8B3B0F] mt-1">{c.value}</h3>
+                    <h3 className="text-3xl font-bold text-[#8B3B0F] mt-1">
+                        {c.value}
+                    </h3>
                 </div>
             ))}
         </div>
