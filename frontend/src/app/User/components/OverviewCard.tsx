@@ -51,6 +51,7 @@ interface Props {
     color?: "blue" | "green" | "purple" | "yellow" | "red";
 }
 
+
 const colorMap: Record<string, string> = {
     blue: "bg-blue-500",
     green: "bg-green-500",
