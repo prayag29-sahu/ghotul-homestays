@@ -1063,10 +1063,11 @@ export default function LoginPageGhotul({ onLoginSuccess }: LoginPageProps) {
                         verifiedAt: new Date().toISOString(),
                         createdAt: new Date().toISOString(),
                     });
- //    This is MOST IMPORTANT for your Dashboard APIs
-        localStorage.setItem("userId", res.data.user.uid);
-        localStorage.setItem("email", res.data.user.email);
-        localStorage.setItem("username", res.data.user.username);
+      // After createUserWithEmailAndPassword success
+localStorage.setItem("userId", createdUid);
+localStorage.setItem("email", tempSignupData.email);
+localStorage.setItem("username", tempSignupData.username);
+localStorage.setItem("verified", "true");
 
                     
                     showPopup("Email verified & account created!", "success");

@@ -8,10 +8,15 @@ export default function SettingsPage() {
     const [userId, setUserId] = useState<string | null>(null);
 
     // Load userId from localStorage
-    useEffect(() => {
+const [loadingUser, setLoadingUser] = useState(true);
+
+useEffect(() => {
+    if (typeof window !== "undefined") {
         const id = localStorage.getItem("userId");
         setUserId(id);
-    }, []);
+        setLoadingUser(false);
+    }
+}, []);
 
     // Load existing 2FA details
     useEffect(() => {
@@ -94,7 +99,7 @@ export default function SettingsPage() {
         alert("Account deleted");
     }
 
-    if (!userId) {
+    if (loadingUser) {
         return <p className="text-center pt-5">Loading user…</p>;
     }
 

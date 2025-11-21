@@ -22,10 +22,13 @@ export default function ProfilePage() {
     const [userId, setUserId] = useState<string | null>(null);
 
     // ⭐ Load actual userId from localStorage
-    useEffect(() => {
+useEffect(() => {
+    if (typeof window !== "undefined") {
         const id = localStorage.getItem("userId");
         setUserId(id);
-    }, []);
+        setLoading(false);
+    }
+}, []);
 
     // ⭐ Fetch user profile when userId is available
     useEffect(() => {
@@ -69,7 +72,7 @@ export default function ProfilePage() {
         }
     }
 
-    if (!userId) return <p className="text-center py-5">Loading user...</p>;
+    // if (!userId) return <p className="text-center py-5">Loading user...</p>;
     if (loading || !user) return <p className="text-center py-5">Loading...</p>;
 
     return (

@@ -17,11 +17,13 @@ export default function PaymentsPage() {
     const [loading, setLoading] = useState(true);
     const [userId, setUserId] = useState<string | null>(null);
 
-    // ⭐ Load from localStorage
-    useEffect(() => {
+useEffect(() => {
+    if (typeof window !== "undefined") {
         const id = localStorage.getItem("userId");
         setUserId(id);
-    }, []);
+        setLoading(false);
+    }
+}, []);
 
     // ⭐ Call API only after userId is available
     useEffect(() => {
@@ -44,10 +46,6 @@ export default function PaymentsPage() {
 
         fetchPayments();
     }, [userId]);
-
-    if (!userId) {
-        return <p className="text-center text-gray-500">Loading user...</p>;
-    }
 
     if (loading) return <p className="text-center">Loading...</p>;
 

@@ -68,10 +68,13 @@ export default function Cancelled() {
     const [userId, setUserId] = useState<string | null>(null);
 
     // ⭐ Load userId from localStorage (ONLY Client Component)
-    useEffect(() => {
+useEffect(() => {
+    if (typeof window !== "undefined") {
         const id = localStorage.getItem("userId");
         setUserId(id);
-    }, []);
+        setLoading(false);
+    }
+}, []);
 
     useEffect(() => {
         if (!userId) return; // wait until userId loads
@@ -92,7 +95,6 @@ export default function Cancelled() {
         })();
     }, [userId]); // <-- runs when real userId is available
 
-    if (!userId) return <p>Loading user...</p>;
     if (loading) return <p>Loading...</p>;
 
     return (

@@ -67,10 +67,13 @@ export default function Completed() {
     const [userId, setUserId] = useState<string | null>(null);
 
     // ⭐ 1. Load real userId from localStorage
-    useEffect(() => {
+useEffect(() => {
+    if (typeof window !== "undefined") {
         const id = localStorage.getItem("userId");
         setUserId(id);
-    }, []);
+        setLoading(false);
+    }
+}, []);
 
     // ⭐ 2. Fetch completed bookings when userId is available
     useEffect(() => {
@@ -92,8 +95,6 @@ export default function Completed() {
         })();
     }, [userId]);
 
-    // 🕒 User ID not loaded yet
-    if (!userId) return <p>Loading user...</p>;
 
     // 🕒 Bookings still loading
     if (loading) return <p>Loading...</p>;

@@ -72,8 +72,11 @@ export default function Upcoming() {
 
     // ⭐ 1. Load real userId from browser localStorage
     useEffect(() => {
-        const id = localStorage.getItem("userId");
-        setUserId(id);
+        if (typeof window !== "undefined") {
+            const id = localStorage.getItem("userId");
+            setUserId(id);
+            setLoading(false);
+        }
     }, []);
 
     // ⭐ 2. Fetch upcoming bookings when userId is available
@@ -95,9 +98,6 @@ export default function Upcoming() {
             setLoading(false);
         })();
     }, [userId]);
-
-    // Loading user
-    if (!userId) return <p>Loading user...</p>;
 
     // Loading bookings
     if (loading) return <p>Loading...</p>;

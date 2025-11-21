@@ -18,10 +18,13 @@ export default function ReviewsPage() {
     const [userId, setUserId] = useState<string | null>(null);
 
     // ⭐ Load userId from localStorage
-    useEffect(() => {
+useEffect(() => {
+    if (typeof window !== "undefined") {
         const id = localStorage.getItem("userId");
         setUserId(id);
-    }, []);
+        setLoading(false);
+    }
+}, []);
 
     // ⭐ Fetch reviews once userId arrives
     useEffect(() => {
@@ -45,7 +48,7 @@ export default function ReviewsPage() {
         fetchReviews();
     }, [userId]);
 
-    if (!userId) return <p className="text-center pt-5">Loading user...</p>;
+    // if (!userId) return <p className="text-center pt-5">Loading user...</p>;
     if (loading) return <p className="text-center">Loading...</p>;
 
     return (

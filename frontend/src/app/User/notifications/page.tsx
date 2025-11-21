@@ -18,10 +18,13 @@ export default function NotificationsPage() {
     const [userId, setUserId] = useState<string | null>(null);
 
     // ⭐ Load actual userId from localStorage
-    useEffect(() => {
+useEffect(() => {
+    if (typeof window !== "undefined") {
         const id = localStorage.getItem("userId");
         setUserId(id);
-    }, []);
+        setLoading(false);
+    }
+}, []);
 
     // ⭐ Fetch Notifications when userId available
     useEffect(() => {
@@ -62,9 +65,7 @@ export default function NotificationsPage() {
         }
     }
 
-    // USER LOADING
-    if (!userId) return <p className="text-center">Loading user...</p>;
-
+   
     // DATA LOADING
     if (loading) return <p className="text-center">Loading...</p>;
 

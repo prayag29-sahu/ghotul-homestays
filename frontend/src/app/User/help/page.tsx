@@ -208,21 +208,21 @@ const faq = [
 export default function HelpPage() {
     const [open, setOpen] = useState<number | null>(null);
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 text-white">
             <h2 className="text-2xl font-semibold">Help & Support</h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="bg-white dark:bg-gray-800 p-4 rounded shadow-sm">
                     <h3 className="font-semibold">Call Support</h3>
-                    <p className="text-sm">+91 98765 43210 (9am - 8pm)</p>
+                    <p className="text-sm">+91 93657 37060 (9am - 8pm)</p>
                 </div>
                 <div className="bg-white dark:bg-gray-800 p-4 rounded shadow-sm">
                     <h3 className="font-semibold">Email</h3>
-                    <p className="text-sm">support@ghotulstays.com</p>
+                    <p className="text-sm">ghotuind@gmail.com</p>
                 </div>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-2 ">
                 {faq.map((f, i) => (
                     <div key={i} className="bg-white dark:bg-gray-800 p-4 rounded shadow-sm">
                         <div className="flex justify-between items-center cursor-pointer" onClick={() => setOpen(open === i ? null : i)}>

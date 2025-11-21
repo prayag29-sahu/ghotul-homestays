@@ -17,10 +17,13 @@ export default function OverviewPage() {
     const [userId, setUserId] = useState<string | null>(null);
 
     // ⭐ Load actual userId from localStorage
-    useEffect(() => {
+  useEffect(() => {
+    if (typeof window !== "undefined") {
         const id = localStorage.getItem("userId");
         setUserId(id);
-    }, []);
+        setLoading(false);
+    }
+}, []);
 
     // ⭐ Fetch Overview once userId exists
     useEffect(() => {
@@ -45,7 +48,7 @@ export default function OverviewPage() {
     }, [userId]);
 
     // USER ID STILL LOADING
-    if (!userId) {
+    if (loading) {
         return (
             <div className="text-center text-gray-500">
                 Loading user...
