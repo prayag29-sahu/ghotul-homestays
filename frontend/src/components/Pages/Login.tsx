@@ -1063,13 +1063,7 @@ export default function LoginPageGhotul({ onLoginSuccess }: LoginPageProps) {
                         verifiedAt: new Date().toISOString(),
                         createdAt: new Date().toISOString(),
                     });
-      // After createUserWithEmailAndPassword success
-localStorage.setItem("userId", createdUid);
-localStorage.setItem("email", tempSignupData.email);
-localStorage.setItem("username", tempSignupData.username);
-localStorage.setItem("verified", "true");
 
-                    
                     showPopup("Email verified & account created!", "success");
                     setShowOtpPopup(false);
                     setIsSignupPending(false);
