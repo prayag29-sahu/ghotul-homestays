@@ -103,7 +103,6 @@ useEffect(() => {
         return <p className="text-center pt-5">Loading user…</p>;
     }
 
-
     return (
         <div className="max-w-3xl mx-auto bg-white dark:bg-gray-900 p-6 rounded-xl border shadow-sm">
 
