@@ -704,7 +704,15 @@ export const verifyOtp = async (req: Request, res: Response): Promise<void> => {
       }
     );
 
-    res.status(200).json({ success: true, message: "OTP verified successfully!" });
+    res.status(200).json({
+      success: true,
+      message: "OTP verified successfully!",
+      user: {
+        uid,
+        email: data.email,
+        username: data.username
+      }
+    });
   } catch (err: any) {
     console.error("❌ verifyOtp error:", err?.response?.data || err.message);
     res.status(500).json({ success: false, error: "Internal Server Error" });
@@ -791,3 +799,5 @@ export const getAllEmailVerifications = async (_req: Request, res: Response) => 
     });
   }
 };
+
+

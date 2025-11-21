@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-// import "./user.css"
+
 interface UserProfile {
     name: string;
     email: string;
@@ -19,16 +19,26 @@ interface UserProfile {
 export default function ProfilePage() {
     const [user, setUser] = useState<UserProfile | null>(null);
     const [loading, setLoading] = useState(true);
-    const userId = "123"; // Replace this with real logged-in user ID
+    const [userId, setUserId] = useState<string | null>(null);
 
+    // ⭐ Load actual userId from localStorage
     useEffect(() => {
+        const id = localStorage.getItem("userId");
+        setUserId(id);
+    }, []);
+
+    // ⭐ Fetch user profile when userId is available
+    useEffect(() => {
+        if (!userId) return;
+
         async function fetchUser() {
             try {
                 const res = await fetch(
                     `${process.env.NEXT_PUBLIC_API_URL}/api/user/profile?userId=${userId}`
                 );
+
                 const json = await res.json();
-                setUser(json.data);
+                setUser(json.data || null);
             } catch (error) {
                 console.error("Profile fetch error:", error);
             } finally {
@@ -37,10 +47,11 @@ export default function ProfilePage() {
         }
 
         fetchUser();
-    }, []);
+    }, [userId]);
 
+    // ⭐ Save Profile
     async function handleSave() {
-        if (!user) return;
+        if (!user || !userId) return;
 
         try {
             await fetch(
@@ -58,12 +69,11 @@ export default function ProfilePage() {
         }
     }
 
+    if (!userId) return <p className="text-center py-5">Loading user...</p>;
     if (loading || !user) return <p className="text-center py-5">Loading...</p>;
 
     return (
         <div className="max-w-3xl mx-auto bg-white dark:bg-gray-900 shadow-sm border rounded-xl p-6">
-
-            {/* Heading */}
             <h2 className="text-2xl font-semibold text-gray-800 dark:text-gray-100 mb-6">
                 Edit Profile
             </h2>
@@ -85,10 +95,12 @@ export default function ProfilePage() {
 
             {/* FORM */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-
+                
                 {/* Name */}
                 <div>
-                    <label className="text-sm text-gray-600 dark:text-gray-300">Full Name</label>
+                    <label className="text-sm text-gray-600 dark:text-gray-300">
+                        Full Name
+                    </label>
                     <input
                         type="text"
                         value={user.name}
@@ -99,7 +111,9 @@ export default function ProfilePage() {
 
                 {/* Phone */}
                 <div>
-                    <label className="text-sm text-gray-600 dark:text-gray-300">Phone Number</label>
+                    <label className="text-sm text-gray-600 dark:text-gray-300">
+                        Phone Number
+                    </label>
                     <input
                         type="text"
                         value={user.phone}
@@ -110,7 +124,9 @@ export default function ProfilePage() {
 
                 {/* Email */}
                 <div>
-                    <label className="text-sm text-gray-600 dark:text-gray-300">Email (readonly)</label>
+                    <label className="text-sm text-gray-600 dark:text-gray-300">
+                        Email (readonly)
+                    </label>
                     <input
                         type="text"
                         value={user.email}
@@ -121,7 +137,9 @@ export default function ProfilePage() {
 
                 {/* Gender */}
                 <div>
-                    <label className="text-sm text-gray-600 dark:text-gray-300">Gender</label>
+                    <label className="text-sm text-gray-600 dark:text-gray-300">
+                        Gender
+                    </label>
                     <select
                         value={user.gender}
                         onChange={(e) => setUser({ ...user, gender: e.target.value })}
@@ -136,7 +154,9 @@ export default function ProfilePage() {
 
                 {/* DOB */}
                 <div>
-                    <label className="text-sm text-gray-600 dark:text-gray-300">Date of Birth</label>
+                    <label className="text-sm text-gray-600 dark:text-gray-300">
+                        Date of Birth
+                    </label>
                     <input
                         type="date"
                         value={user.dob}
@@ -147,7 +167,9 @@ export default function ProfilePage() {
 
                 {/* Address */}
                 <div className="md:col-span-2">
-                    <label className="text-sm text-gray-600 dark:text-gray-300">Address</label>
+                    <label className="text-sm text-gray-600 dark:text-gray-300">
+                        Address
+                    </label>
                     <input
                         type="text"
                         value={user.address}

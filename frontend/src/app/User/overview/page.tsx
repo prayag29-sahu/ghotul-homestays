@@ -14,10 +14,18 @@ interface OverviewData {
 export default function OverviewPage() {
     const [data, setData] = useState<OverviewData | null>(null);
     const [loading, setLoading] = useState(true);
+    const [userId, setUserId] = useState<string | null>(null);
 
-    const userId = "123"; // later replace with actual logged-in user ID
-
+    // ⭐ Load actual userId from localStorage
     useEffect(() => {
+        const id = localStorage.getItem("userId");
+        setUserId(id);
+    }, []);
+
+    // ⭐ Fetch Overview once userId exists
+    useEffect(() => {
+        if (!userId) return; // Wait until userId is loaded
+
         async function fetchOverview() {
             try {
                 const res = await fetch(
@@ -34,12 +42,21 @@ export default function OverviewPage() {
         }
 
         fetchOverview();
-    }, []);
+    }, [userId]);
 
+    // USER ID STILL LOADING
+    if (!userId) {
+        return (
+            <div className="text-center text-gray-500">
+                Loading user...
+            </div>
+        );
+    }
+
+    // DATA LOADING
     if (loading || !data) {
         return (
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
-                {/* SIMPLE LOADING SKELETON */}
                 {[1, 2, 3, 4].map((i) => (
                     <div
                         key={i}
@@ -52,6 +69,7 @@ export default function OverviewPage() {
 
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+
             <OverviewCard
                 title="Upcoming Bookings"
                 value={data.upcomingBookings}

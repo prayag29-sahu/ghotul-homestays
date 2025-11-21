@@ -15,22 +15,37 @@ interface ReviewData {
 export default function ReviewsPage() {
     const [reviews, setReviews] = useState<ReviewData[]>([]);
     const [loading, setLoading] = useState(true);
+    const [userId, setUserId] = useState<string | null>(null);
 
-    const userId = "123";
-
+    // ⭐ Load userId from localStorage
     useEffect(() => {
+        const id = localStorage.getItem("userId");
+        setUserId(id);
+    }, []);
+
+    // ⭐ Fetch reviews once userId arrives
+    useEffect(() => {
+        if (!userId) return;
+
         async function fetchReviews() {
-            const res = await fetch(
-                `${process.env.NEXT_PUBLIC_API_URL}/api/user/reviews?userId=${userId}`
-            );
-            const json = await res.json();
-            setReviews(json.data);
-            setLoading(false);
+            try {
+                const res = await fetch(
+                    `${process.env.NEXT_PUBLIC_API_URL}/api/user/reviews?userId=${userId}`
+                );
+
+                const json = await res.json();
+                setReviews(json.data || []);
+            } catch (err) {
+                console.error("Review fetch error:", err);
+            } finally {
+                setLoading(false);
+            }
         }
 
         fetchReviews();
-    }, []);
+    }, [userId]);
 
+    if (!userId) return <p className="text-center pt-5">Loading user...</p>;
     if (loading) return <p className="text-center">Loading...</p>;
 
     return (

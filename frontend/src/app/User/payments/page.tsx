@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -16,21 +15,39 @@ interface PaymentData {
 export default function PaymentsPage() {
     const [payments, setPayments] = useState<PaymentData[]>([]);
     const [loading, setLoading] = useState(true);
+    const [userId, setUserId] = useState<string | null>(null);
 
-    const userId = "123"; // replace with real user id later
-
+    // ⭐ Load from localStorage
     useEffect(() => {
+        const id = localStorage.getItem("userId");
+        setUserId(id);
+    }, []);
+
+    // ⭐ Call API only after userId is available
+    useEffect(() => {
+        if (!userId) return;
+
         async function fetchPayments() {
-            const res = await fetch(
-                `${process.env.NEXT_PUBLIC_API_URL}/api/user/payments?userId=${userId}`
-            );
-            const json = await res.json();
-            setPayments(json.data);
-            setLoading(false);
+            try {
+                const res = await fetch(
+                    `${process.env.NEXT_PUBLIC_API_URL}/api/user/payments?userId=${userId}`
+                );
+
+                const json = await res.json();
+                setPayments(json.data || []);
+            } catch (e) {
+                console.error("Payment fetch error:", e);
+            } finally {
+                setLoading(false);
+            }
         }
 
         fetchPayments();
-    }, []);
+    }, [userId]);
+
+    if (!userId) {
+        return <p className="text-center text-gray-500">Loading user...</p>;
+    }
 
     if (loading) return <p className="text-center">Loading...</p>;
 

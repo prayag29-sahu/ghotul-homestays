@@ -183,8 +183,26 @@
 import { useState } from "react";
 
 const faq = [
-    { q: "How to cancel booking?", a: "Go to My Bookings and choose the booking, then Cancel if allowed." },
-    { q: "Refund timing", a: "Refunds process in 5-7 business days." }
+    {
+        question: "How can I cancel my booking?",
+        answer:
+            "You can cancel your booking under the ‘My Bookings’ section. Cancellation policy depends on the property rules.",
+    },
+    {
+        question: "How do I get a refund?",
+        answer:
+            "Refunds are processed automatically within 5–7 working days after successful cancellation.",
+    },
+    {
+        question: "How to change my account details?",
+        answer:
+            "Go to your Profile section and edit your name, phone number or personal details.",
+    },
+    {
+        question: "My payment failed but money was deducted?",
+        answer:
+            "In most cases, the amount is auto-refunded within 2–3 working days. If not refunded, raise a support ticket.",
+    },
 ];
 
 export default function HelpPage() {
@@ -208,10 +226,10 @@ export default function HelpPage() {
                 {faq.map((f, i) => (
                     <div key={i} className="bg-white dark:bg-gray-800 p-4 rounded shadow-sm">
                         <div className="flex justify-between items-center cursor-pointer" onClick={() => setOpen(open === i ? null : i)}>
-                            <div className="font-medium">{f.q}</div>
+                            <div className="font-medium">{f.question}</div>
                             <div>{open === i ? "-" : "+"}</div>
                         </div>
-                        {open === i && <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">{f.a}</p>}
+                        {open === i && <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">{f.answer}</p>}
                     </div>
                 ))}
             </div>

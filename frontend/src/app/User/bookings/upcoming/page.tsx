@@ -59,7 +59,6 @@
 //     );
 // }
 
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -68,25 +67,61 @@ import BookingCard from "../../components/BookingCard";
 export default function Upcoming() {
     const [list, setList] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
-    const userId = "123";
 
+    const [userId, setUserId] = useState<string | null>(null);
+
+    // ⭐ 1. Load real userId from browser localStorage
     useEffect(() => {
-        (async () => {
-            try {
-                const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/user/bookings/upcoming?userId=${userId}`);
-                const json = await res.json();
-                setList(json.data || []);
-            } catch (e) { console.error(e); }
-            setLoading(false);
-        })();
+        const id = localStorage.getItem("userId");
+        setUserId(id);
     }, []);
 
+    // ⭐ 2. Fetch upcoming bookings when userId is available
+    useEffect(() => {
+        if (!userId) return; // wait until userId loads
+
+        (async () => {
+            try {
+                const res = await fetch(
+                    `${process.env.NEXT_PUBLIC_API_URL}/api/user/bookings/upcoming?userId=${userId}`
+                );
+
+                const json = await res.json();
+                setList(json.data || []);
+            } catch (e) {
+                console.error("Error fetching upcoming bookings:", e);
+            }
+
+            setLoading(false);
+        })();
+    }, [userId]);
+
+    // Loading user
+    if (!userId) return <p>Loading user...</p>;
+
+    // Loading bookings
     if (loading) return <p>Loading...</p>;
 
     return (
         <div className="space-y-4">
-            {list.length === 0 && <p className="text-center text-gray-500">No upcoming bookings</p>}
-            {list.map(b => <BookingCard key={b._id} id={b._id} roomTitle={b.room?.title || "Room"} roomImg={b.thumbnail} checkIn={b.checkIn} checkOut={b.checkOut} price={b.room?.price || 0} status={b.status} />)}
+            {list.length === 0 && (
+                <p className="text-center text-gray-500">
+                    No upcoming bookings
+                </p>
+            )}
+
+            {list.map((b) => (
+                <BookingCard
+                    key={b._id}
+                    id={b._id}
+                    roomTitle={b.room?.title || "Room"}
+                    roomImg={b.thumbnail}
+                    checkIn={b.checkIn}
+                    checkOut={b.checkOut}
+                    price={b.room?.price || 0}
+                    status={b.status}
+                />
+            ))}
         </div>
     );
 }

@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -17,32 +15,57 @@ interface NotificationData {
 export default function NotificationsPage() {
     const [notifications, setNotifications] = useState<NotificationData[]>([]);
     const [loading, setLoading] = useState(true);
+    const [userId, setUserId] = useState<string | null>(null);
 
-    const userId = "123"; // Replace with real logged in user ID
-
-    async function markAsRead(id: string) {
-        await fetch(
-            `${process.env.NEXT_PUBLIC_API_URL}/api/user/notifications/read/${id}`,
-            { method: "PUT" }
-        );
-
-        setNotifications((prev) =>
-            prev.map((n) => (n._id === id ? { ...n, read: true } : n))
-        );
-    }
-
+    // ⭐ Load actual userId from localStorage
     useEffect(() => {
-        async function fetchNotifications() {
-            const res = await fetch(
-                `${process.env.NEXT_PUBLIC_API_URL}/api/user/notifications?userId=${userId}`
-            );
-            const json = await res.json();
-            setNotifications(json.data);
-            setLoading(false);
-        }
-        fetchNotifications();
+        const id = localStorage.getItem("userId");
+        setUserId(id);
     }, []);
 
+    // ⭐ Fetch Notifications when userId available
+    useEffect(() => {
+        if (!userId) return; // Wait for userId
+
+        async function fetchNotifications() {
+            try {
+                const res = await fetch(
+                    `${process.env.NEXT_PUBLIC_API_URL}/api/user/notifications?userId=${userId}`
+                );
+
+                const json = await res.json();
+                setNotifications(json.data || []);
+            } catch (error) {
+                console.error("Failed to fetch notifications:", error);
+            }
+
+            setLoading(false);
+        }
+
+        fetchNotifications();
+    }, [userId]);
+
+    // ⭐ Mark notification as read
+    async function markAsRead(id: string) {
+        try {
+            await fetch(
+                `${process.env.NEXT_PUBLIC_API_URL}/api/user/notifications/read/${id}`,
+                { method: "PUT" }
+            );
+
+            // Update UI
+            setNotifications((prev) =>
+                prev.map((n) => (n._id === id ? { ...n, read: true } : n))
+            );
+        } catch (err) {
+            console.error("Mark as read failed:", err);
+        }
+    }
+
+    // USER LOADING
+    if (!userId) return <p className="text-center">Loading user...</p>;
+
+    // DATA LOADING
     if (loading) return <p className="text-center">Loading...</p>;
 
     return (
@@ -61,8 +84,8 @@ export default function NotificationsPage() {
                     <div
                         key={noti._id}
                         className={`flex items-start gap-4 p-4 rounded-xl border shadow-sm transition 
-            bg-white dark:bg-gray-900 
-            ${!noti.read ? "border-blue-400" : "border-gray-200 dark:border-gray-700"}`}
+                            bg-white dark:bg-gray-900 
+                            ${!noti.read ? "border-blue-400" : "border-gray-200 dark:border-gray-700"}`}
                     >
                         {/* ICON */}
                         <div>
@@ -104,6 +127,7 @@ export default function NotificationsPage() {
         </div>
     );
 }
+
 
 
 

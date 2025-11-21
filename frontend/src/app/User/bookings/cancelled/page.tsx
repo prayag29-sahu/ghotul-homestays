@@ -56,7 +56,6 @@
 // }
 
 
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -65,25 +64,55 @@ import BookingCard from "../../components/BookingCard";
 export default function Cancelled() {
     const [list, setList] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
-    const userId = "123";
 
+    const [userId, setUserId] = useState<string | null>(null);
+
+    // ⭐ Load userId from localStorage (ONLY Client Component)
     useEffect(() => {
-        (async () => {
-            try {
-                const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/user/bookings/cancelled?userId=${userId}`);
-                const json = await res.json();
-                setList(json.data || []);
-            } catch (e) { console.error(e); }
-            setLoading(false);
-        })();
+        const id = localStorage.getItem("userId");
+        setUserId(id);
     }, []);
 
+    useEffect(() => {
+        if (!userId) return; // wait until userId loads
+
+        (async () => {
+            try {
+                const res = await fetch(
+                    `${process.env.NEXT_PUBLIC_API_URL}/api/user/bookings/cancelled?userId=${userId}`
+                );
+
+                const json = await res.json();
+                setList(json.data || []);
+            } catch (err) {
+                console.error("Error fetching cancelled bookings:", err);
+            }
+
+            setLoading(false);
+        })();
+    }, [userId]); // <-- runs when real userId is available
+
+    if (!userId) return <p>Loading user...</p>;
     if (loading) return <p>Loading...</p>;
 
     return (
         <div className="space-y-4">
-            {list.length === 0 && <p className="text-center text-gray-500">No cancelled bookings</p>}
-            {list.map(b => <BookingCard key={b._id} id={b._id} roomTitle={b.room?.title || "Room"} roomImg={b.thumbnail} checkIn={b.checkIn} checkOut={b.checkOut} price={b.room?.price || 0} status={b.status} />)}
+            {list.length === 0 && (
+                <p className="text-center text-gray-500">No cancelled bookings</p>
+            )}
+
+            {list.map((b) => (
+                <BookingCard
+                    key={b._id}
+                    id={b._id}
+                    roomTitle={b.room?.title || "Room"}
+                    roomImg={b.thumbnail}
+                    checkIn={b.checkIn}
+                    checkOut={b.checkOut}
+                    price={b.room?.price || 0}
+                    status={b.status}
+                />
+            ))}
         </div>
     );
 }

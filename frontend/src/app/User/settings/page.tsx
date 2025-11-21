@@ -1,26 +1,40 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Lock, Smartphone, Monitor, Trash2, LogOut } from "lucide-react";
-// import "../user.css"
+import { Lock, Smartphone, Monitor, Trash2 } from "lucide-react";
+
 export default function SettingsPage() {
     const [twoFactor, setTwoFactor] = useState(false);
-    const userId = "123"; // Replace with actual user auth id
+    const [userId, setUserId] = useState<string | null>(null);
 
-    // Load existing security settings
+    // Load userId from localStorage
     useEffect(() => {
-        async function fetchSettings() {
-            const res = await fetch(
-                `${process.env.NEXT_PUBLIC_API_URL}/api/user/security?userId=${userId}`
-            );
-            const json = await res.json();
-            setTwoFactor(json.data.twoFactor || false);
-        }
-        fetchSettings();
+        const id = localStorage.getItem("userId");
+        setUserId(id);
     }, []);
 
-    // Toggle 2FA handler
+    // Load existing 2FA details
+    useEffect(() => {
+        if (!userId) return;
+
+        async function fetchSettings() {
+            try {
+                const res = await fetch(
+                    `${process.env.NEXT_PUBLIC_API_URL}/api/user/security?userId=${userId}`
+                );
+                const json = await res.json();
+                setTwoFactor(json.data?.twoFactor || false);
+            } catch (err) {
+                console.error("Security fetch error:", err);
+            }
+        }
+        fetchSettings();
+    }, [userId]);
+
+    // Toggle 2FA
     async function handleTwoFactorToggle() {
+        if (!userId) return;
+
         const newValue = !twoFactor;
 
         await fetch(
@@ -37,6 +51,8 @@ export default function SettingsPage() {
 
     // Change password
     async function handleChangePassword() {
+        if (!userId) return;
+
         const oldPass = (document.getElementById("oldPass") as HTMLInputElement).value;
         const newPass = (document.getElementById("newPass") as HTMLInputElement).value;
 
@@ -55,15 +71,19 @@ export default function SettingsPage() {
 
     // Logout all devices
     async function handleLogoutAll() {
+        if (!userId) return;
+
         await fetch(
             `${process.env.NEXT_PUBLIC_API_URL}/api/user/security/logoutAll?userId=${userId}`,
             { method: "POST" }
         );
+
         alert("Logged out from all devices");
     }
 
     // Delete account
     async function handleDeleteAccount() {
+        if (!userId) return;
         if (!confirm("Are you sure you want to delete your account?")) return;
 
         await fetch(
@@ -72,6 +92,10 @@ export default function SettingsPage() {
         );
 
         alert("Account deleted");
+    }
+
+    if (!userId) {
+        return <p className="text-center pt-5">Loading user…</p>;
     }
 
     return (
@@ -126,7 +150,9 @@ export default function SettingsPage() {
                         onChange={handleTwoFactorToggle}
                         className="w-5 h-5"
                     />
-                    <span className="text-gray-700 dark:text-gray-300">Enable Two-Factor OTP</span>
+                    <span className="text-gray-700 dark:text-gray-300">
+                        Enable Two-Factor OTP
+                    </span>
                 </label>
             </div>
 
@@ -152,7 +178,7 @@ export default function SettingsPage() {
             </div>
 
             {/* Delete Account */}
-            <div className="">
+            <div>
                 <h3 className="text-lg font-semibold flex items-center gap-2 text-red-600">
                     <Trash2 /> Delete Account
                 </h3>
