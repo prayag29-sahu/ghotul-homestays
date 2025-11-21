@@ -1,0 +1,130 @@
+// "use client";
+
+// import { useEffect, useState } from "react";
+// import OverviewCard from "../components/OverviewCard";
+// import { CalendarCheck, Home, Wallet, Star } from "lucide-react";
+
+// interface OverviewData {
+//     upcomingBookings: number;
+//     completedBookings: number;
+//     totalAmountSpent: number;
+//     totalReviews: number;
+// }
+
+// export default function OverviewPage() {
+//     const [data, setData] = useState<OverviewData | null>(null);
+//     const [loading, setLoading] = useState(true);
+
+//     const userId = "123"; // later replace with actual logged-in user ID
+
+//     useEffect(() => {
+//         async function fetchOverview() {
+//             try {
+//                 const res = await fetch(
+//                     `${process.env.NEXT_PUBLIC_API_URL}/api/user/dashboard/overview?userId=${userId}`
+//                 );
+
+//                 const json = await res.json();
+//                 setData(json.data);
+//             } catch (error) {
+//                 console.log("Overview fetch error:", error);
+//             } finally {
+//                 setLoading(false);
+//             }
+//         }
+
+//         fetchOverview();
+//     }, []);
+
+//     if (loading || !data) {
+//         return (
+//             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+//                 {/* SIMPLE LOADING SKELETON */}
+//                 {[1, 2, 3, 4].map((i) => (
+//                     <div
+//                         key={i}
+//                         className="bg-gray-200 dark:bg-gray-700 animate-pulse h-28 rounded-xl"
+//                     ></div>
+//                 ))}
+//             </div>
+//         );
+//     }
+
+//     return (
+//         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+//             <OverviewCard
+//                 title="Upcoming Bookings"
+//                 value={data.upcomingBookings}
+//                 icon={CalendarCheck}
+//                 color="blue"
+//             />
+
+//             <OverviewCard
+//                 title="Completed Stays"
+//                 value={data.completedBookings}
+//                 icon={Home}
+//                 color="green"
+//             />
+
+//             <OverviewCard
+//                 title="Total Amount Spent"
+//                 value={`₹ ${data.totalAmountSpent}`}
+//                 icon={Wallet}
+//                 color="purple"
+//             />
+
+//             <OverviewCard
+//                 title="Reviews Submitted"
+//                 value={data.totalReviews}
+//                 icon={Star}
+//                 color="yellow"
+//             />
+//         </div>
+//     );
+// }
+
+
+
+
+
+
+
+
+
+
+"use client";
+
+import { useEffect, useState } from "react";
+import OverviewCard from "../components/OverviewCard";
+import { Calendar, Home, Wallet, Star } from "lucide-react";
+
+interface Data { upcomingBookings: number; completedBookings: number; totalAmountSpent: number; totalReviews: number; }
+
+export default function OverviewPage() {
+    const [data, setData] = useState<Data | null>(null);
+    const [loading, setLoading] = useState(true);
+    const userId = "123";
+
+    useEffect(() => {
+        async function load() {
+            try {
+                const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/user/dashboard/overview?userId=${userId}`);
+                const json = await res.json();
+                setData(json.data);
+            } catch (e) { console.error(e); }
+            setLoading(false);
+        }
+        load();
+    }, []);
+
+    if (loading) return <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">{Array.from({ length: 4 }).map((_, i) => <div key={i} className="h-28 bg-gray-200 dark:bg-gray-700 animate-pulse rounded-xl" />)}</div>;
+
+    return (
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+            <OverviewCard title="Upcoming Bookings" value={data?.upcomingBookings ?? 0} icon={Calendar} color="blue" />
+            <OverviewCard title="Completed Stays" value={data?.completedBookings ?? 0} icon={Home} color="green" />
+            <OverviewCard title="Total Amount Spent" value={`₹ ${data?.totalAmountSpent ?? 0}`} icon={Wallet} color="purple" />
+            <OverviewCard title="Reviews Submitted" value={data?.totalReviews ?? 0} icon={Star} color="yellow" />
+        </div>
+    );
+}

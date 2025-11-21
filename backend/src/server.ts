@@ -103,6 +103,18 @@ import dashboardAnalyticsRoutes from "./routes/dashboardAnalyticsRoutes.js";
 import revenueRoutes from "./routes/revenueRoutes.js";
 import ownerRoutes from "./routes/ownerRoutes.js";
 import guestRoutes from "./routes/guestRoutes.js";
+import dashboardOverviewRoutes from "./routes/dashboardOverviewRoutes.js";
+import userBookingRoutes from "./routes/userBookingRoutes.js";
+import userPaymentRoutes from "./routes/userPaymentRoutes.js";
+import userReviewRoutes from "./routes/userReviewRoutes.js";
+import userProfileRoutes from "./routes/userProfileRoutes.js";
+import userNotificationRoutes from "./routes/userNotificationRoutes.js";
+import helpRoutes from "./routes/helpRoutes.js";
+
+
+
+
+
 
 
 dotenv.config();
@@ -224,6 +236,13 @@ app.use("/api", dashboardAnalyticsRoutes);
 app.use("/api", revenueRoutes);
 app.use("/api", ownerRoutes);
 app.use("/api", guestRoutes);
+app.use("/api", dashboardOverviewRoutes);
+app.use("/api", userBookingRoutes);
+app.use("/api", userPaymentRoutes);
+app.use("/api", userReviewRoutes);
+app.use("/api", userProfileRoutes);
+app.use("/api", userNotificationRoutes);
+app.use("/api", helpRoutes);
 
 
 

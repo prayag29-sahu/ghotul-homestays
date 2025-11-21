@@ -1,0 +1,11 @@
+{
+  "_id": "67a0517f0d35a92a38ddc2d1",
+  "userId": "67a0509b6c0e3b8c49f1a201",
+  "name": "Rahul Verma",
+  "email": "rahul@example.com",
+  "bookingId": "BK_902345",
+  "message": "My booking dates need to be changed. Please assist.",
+  "createdAt": "2025-01-20T14:45:30.000Z",
+  "updatedAt": "2025-01-20T14:45:30.000Z",
+  "__v": 0
+}

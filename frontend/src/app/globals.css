@@ -4,6 +4,11 @@
 @tailwind components;
 @tailwind utilities;
 
+.input {
+  @apply w-full px-3 py-2 rounded border bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 focus:ring-2 focus:ring-blue-500 outline-none;
+}
+
+
 
 #__next-build-watcher,
 nextjs-portal {
@@ -236,6 +241,8 @@ nextjs-portal {
     margin: 0 4px 8px 0;
   }
 }
+
+
 
 
 

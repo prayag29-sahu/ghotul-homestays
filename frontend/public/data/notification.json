@@ -1,0 +1,11 @@
+{
+  "_id": "67a053fa93be9a2bbcd0d120",
+  "userId": "67a0509b6c0e3b8c49f1a201",
+  "title": "Booking Confirmed",
+  "message": "Your booking for Heritage Premium Room has been confirmed.",
+  "type": "booking",
+  "read": false,
+  "createdAt": "2025-01-20T17:05:45.000Z",
+  "updatedAt": "2025-01-20T17:05:45.000Z",
+  "__v": 0
+}
