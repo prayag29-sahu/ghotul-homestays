@@ -1,8 +1,263 @@
+// // src/routes/userRoutes.js
+// import express from "express";
+// import mongoose from "mongoose";
+
+// // Import your models - adjust paths if needed
+// import Booking from "../models/booking.js";
+// import User from "../models/User.js";
+// import Room from "../models/Room.js";
+// import EmailVerification from "../models/EmailVerification.js";
+// import Review from "../models/review.js";
+// import Notification from "../models/notification.js";
+
+// const router = express.Router();
+
+// function parseIdentifier(req: any) {
+//     const email = (req.query.email || req.body.email || "").toString().trim() || null;
+//     const userId = (req.query.userId || req.query.uid || req.body.userId || req.body.uid || "").toString().trim() || null;
+//     return { email, userId };
+// }
+
+// // get user by email (used by /User page)
+// router.get("/byEmail", async (req, res) => {
+//     try {
+//         const email = (req.query.email || "").toString().trim().toLowerCase();
+//         if (!email)
+//             return res.status(400).json({ success: false, error: "email required" });
+
+//         // Step 1: Search in main User collection
+//         let user = await User.findOne({ email }).lean();
+
+//         // Step 2: If user not found → fallback to EmailVerification
+//         if (!user) {
+//             const ev = await EmailVerification.findOne({ email }).lean();
+
+//             if (ev && ev.verified) {
+//                 // Auto-create & sync user into main User collection  
+//                 user = await User.findOneAndUpdate(
+//                     { email },
+//                     {
+//                         email,
+//                         username: ev.username,
+//                         uid: ev.uid,
+//                         verified: true,
+//                         createdAt: ev.createdAt,
+//                     },
+//                     { upsert: true, new: true }
+//                 ).lean();
+//             }
+//         }
+
+//         // Final response
+//         if (!user)
+//             return res.status(200).json({ success: true, data: null });
+
+//         res.json({ success: true, data: user });
+
+//     } catch (err) {
+//         console.error("byEmail error", err);
+//         res.status(500).json({ success: false, error: "Server error" });
+//     }
+// });
+
+
+// // Overview
+// router.get("/dashboard/overview", async (req, res) => {
+//     try {
+//         const { email, userId } = parseIdentifier(req);
+//         if (!email && !userId) return res.status(400).json({ success: false, error: "email or userId required" });
+
+//         const emailQuery = email ? { email } : {};
+//         const upcomingCount = await Booking.countDocuments({ ...emailQuery, status: "upcoming" });
+//         const completedCount = await Booking.countDocuments({ ...emailQuery, status: "completed" });
+//         const paymentsAgg = await Booking.aggregate([
+//             { $match: { ...emailQuery, "payment.status": "paid" } },
+//             { $group: { _id: null, total: { $sum: "$room.totalPrice" } } }
+//         ]);
+//         const totalAmount = (paymentsAgg[0] && paymentsAgg[0].total) || 0;
+
+//         let reviewsCount = 0;
+//         if (userId) {
+//             const u = await User.findOne({ uid: userId });
+//             if (u) reviewsCount = await Review.countDocuments({ userId: u._id });
+//         } else if (email) {
+//             const u = await User.findOne({ email });
+//             if (u) reviewsCount = await Review.countDocuments({ userId: u._id });
+//         }
+
+//         res.json({
+//             success: true,
+//             data: {
+//                 upcomingBookings: upcomingCount,
+//                 completedBookings: completedCount,
+//                 totalAmountSpent: totalAmount,
+//                 totalReviews: reviewsCount,
+//             },
+//         });
+//     } catch (err) {
+//         console.error("overview error", err);
+//         res.status(500).json({ success: false });
+//     }
+// });
+
+// // bookings by status
+// router.get("/bookings/upcoming", async (req, res) => {
+//     const { email } = parseIdentifier(req);
+//     if (!email) return res.status(400).json({ success: false, error: "email required" });
+//     try {
+//         const rows = await Booking.find({ email, status: "upcoming" }).sort({ createdAt: -1 }).lean();
+//         res.json({ success: true, data: rows });
+//     } catch (err) { console.error(err); res.status(500).json({ success: false }); }
+// });
+// router.get("/bookings/completed", async (req, res) => {
+//     const { email } = parseIdentifier(req);
+//     if (!email) return res.status(400).json({ success: false, error: "email required" });
+//     try {
+//         const rows = await Booking.find({ email, status: "completed" }).sort({ createdAt: -1 }).lean();
+//         res.json({ success: true, data: rows });
+//     } catch (err) { console.error(err); res.status(500).json({ success: false }); }
+// });
+// router.get("/bookings/cancelled", async (req, res) => {
+//     const { email } = parseIdentifier(req);
+//     if (!email) return res.status(400).json({ success: false, error: "email required" });
+//     try {
+//         const rows = await Booking.find({ email, status: "cancelled" }).sort({ createdAt: -1 }).lean();
+//         res.json({ success: true, data: rows });
+//     } catch (err) { console.error(err); res.status(500).json({ success: false }); }
+// });
+
+// // booking details
+// router.get("/bookings/:id", async (req, res) => {
+//     try {
+//         const id = req.params.id;
+//         const b = await Booking.findById(id).lean();
+//         if (!b) return res.status(404).json({ success: false, error: "not found" });
+//         res.json({ success: true, data: b });
+//     } catch (err) { console.error(err); res.status(500).json({ success: false }); }
+// });
+
+// // reviews
+// router.get("/reviews", async (req, res) => {
+//     try {
+//         const { email, userId } = parseIdentifier(req);
+//         let user = null;
+//         if (userId) user = await User.findOne({ uid: userId });
+//         else if (email) user = await User.findOne({ email });
+
+//         if (!user) return res.json({ success: true, data: [] });
+//         const rows = await Review.find({ userId: user._id }).sort({ createdAt: -1 }).lean();
+//         res.json({ success: true, data: rows });
+//     } catch (err) { console.error(err); res.status(500).json({ success: false }); }
+// });
+
+// // payments (from booking payment blocks)
+// router.get("/payments", async (req, res) => {
+//     try {
+//         const { email } = parseIdentifier(req);
+//         if (!email) return res.status(400).json({ success: false, error: "email required" });
+
+//         const rows = await Booking.find({ email, "payment.status": { $exists: true } }, { payment: 1, room: 1, createdAt: 1 }).sort({ createdAt: -1 }).lean();
+//         const data = rows.map((b) => ({
+//             orderId: b.payment?.orderId || b._id,
+//             paymentId: b.payment?.paymentId,
+//             amount: b.room?.totalPrice || 0,
+//             status: b.payment?.status || "pending",
+//             date: b.createdAt,
+//             // method: b.payment?.method || "unknown",
+//         }));
+//         res.json({ success: true, data });
+//     } catch (err) { console.error(err); res.status(500).json({ success: false }); }
+// });
+
+// // notifications
+// router.get("/notifications", async (req, res) => {
+//     try {
+//         const { email, userId } = parseIdentifier(req);
+//         let user = null;
+//         if (userId) user = await User.findOne({ uid: userId });
+//         else if (email) user = await User.findOne({ email });
+//         if (!user) return res.json({ success: true, data: [] });
+
+//         const rows = await Notification.find({ userId: user._id }).sort({ createdAt: -1 }).lean();
+//         res.json({ success: true, data: rows });
+//     } catch (err) { console.error(err); res.status(500).json({ success: false }); }
+// });
+
+// // mark notification read
+// router.put("/notifications/read/:id", async (req, res) => {
+//     try {
+//         const id = req.params.id;
+//         await Notification.findByIdAndUpdate(id, { read: true });
+//         res.json({ success: true });
+//     } catch (err) { console.error(err); res.status(500).json({ success: false }); }
+// });
+
+// // profile get / update
+// router.get("/profile", async (req, res) => {
+//     try {
+//         const { email, userId } = parseIdentifier(req);
+//         let user = null;
+//         if (userId) user = await User.findOne({ uid: userId }).lean();
+//         else if (email) user = await User.findOne({ email }).lean();
+
+//         if (!user) return res.status(404).json({ success: false, data: null });
+//         res.json({
+//             success: true,
+//             data: {
+//                 username: user.username,
+//                 email: user.email,
+//                 phone: user.phone || "",
+//                 gender: user.gender || "",
+//                 dob: user.dob || "",
+//                 address: user.address || "",
+//                 city: user.city || "",
+//                 state: user.state || "",
+//                 country: user.country || "",
+//                 avatarUrl: user.avatarUrl || "",
+//                 twoFactor: user.twoFactor || false,
+//             }
+//         });
+//     } catch (err) { console.error(err); res.status(500).json({ success: false }); }
+// });
+
+// router.put("/profile/update", async (req, res) => {
+//     try {
+//         const { email, userId } = parseIdentifier(req);
+//         const payload = req.body || {};
+//         if (!email && !userId) return res.status(400).json({ success: false, error: "email or userId required" });
+
+//         let u;
+//         if (userId) u = await User.findOneAndUpdate({ uid: userId }, { $set: payload }, { new: true });
+//         else u = await User.findOneAndUpdate({ email }, { $set: payload }, { new: true });
+
+//         res.json({ success: true, data: u });
+//     } catch (err) { console.error(err); res.status(500).json({ success: false }); }
+// });
+
+// // security twofactor endpoint
+// router.put("/security/twofactor", async (req, res) => {
+//     try {
+//         const { email } = parseIdentifier(req);
+//         const { twoFactor } = req.body;
+//         if (!email) return res.status(400).json({ success: false, error: "email required" });
+
+//         await User.findOneAndUpdate({ email }, { $set: { twoFactor: !!twoFactor } });
+//         res.json({ success: true });
+//     } catch (err) { console.error(err); res.status(500).json({ success: false }); }
+// });
+
+// export default router;
+
+
+
+
+
+
+
+
 // src/routes/userRoutes.js
 import express from "express";
 import mongoose from "mongoose";
-
-// Import your models - adjust paths if needed
 import Booking from "../models/booking.js";
 import User from "../models/User.js";
 import Room from "../models/Room.js";
@@ -12,76 +267,106 @@ import Notification from "../models/notification.js";
 
 const router = express.Router();
 
-function parseIdentifier(req: any) {
-    const email = (req.query.email || req.body.email || "").toString().trim() || null;
+function parseIdentifier(req) {
+    const emailRaw = req.query.email || req.body.email || req.query.email?.toString() || "";
+    const email = emailRaw ? decodeURIComponent(emailRaw.toString()).trim().toLowerCase() : null;
     const userId = (req.query.userId || req.query.uid || req.body.userId || req.body.uid || "").toString().trim() || null;
     return { email, userId };
 }
 
-// get user by email (used by /User page)
-router.get("/byEmail", async (req, res) => {
+/**
+ * Helper: find or create User from EmailVerification if needed.
+ * If email exists in User -> return that.
+ * If not, check EmailVerification; if verified === true, create User and return it.
+ * Otherwise return null.
+ */
+async function ensureUserFromEmail(email: string | null): Promise<any> {
+
+    if (!email) return null;
+
+    const user = await User.findOne({ email }).lean();
+    if (user) return user;
+
+    // not in User: check EmailVerification
+    const ev = await EmailVerification.findOne({ email }).lean();
+    if (!ev) return null;
+
+    // if verified, create or upsert into User
+    if (ev.verified) {
+        // prefer uid from ev
+        const newUser = await User.findOneAndUpdate(
+            { email },
+            {
+                $set: {
+                    email,
+                    username: ev.username || email.split("@")[0],
+                    uid: ev.uid || (`uid_${Date.now()}`),
+                    verified: true,
+                }
+            },
+            { upsert: true, new: true, setDefaultsOnInsert: true }
+        ).lean();
+
+        return newUser;
+    }
+
+    return null;
+}
+
+/* -------------------------
+   Get user by email (byEmail)
+   If user not in User but exists & verified in EmailVerification -> auto-create User
+   ------------------------- */
+router.get("/byEmail", async (req: any, res: any) => {
     try {
-        const email = (req.query.email || "").toString().trim().toLowerCase();
-        if (!email)
-            return res.status(400).json({ success: false, error: "email required" });
+        const { email } = parseIdentifier(req);
+        if (!email) return res.status(400).json({ success: false, error: "email required" });
 
-        // Step 1: Search in main User collection
-        let user = await User.findOne({ email }).lean();
-
-        // Step 2: If user not found → fallback to EmailVerification
-        if (!user) {
-            const ev = await EmailVerification.findOne({ email }).lean();
-
-            if (ev && ev.verified) {
-                // Auto-create & sync user into main User collection  
-                user = await User.findOneAndUpdate(
-                    { email },
-                    {
-                        email,
-                        username: ev.username,
-                        uid: ev.uid,
-                        verified: true,
-                        createdAt: ev.createdAt,
-                    },
-                    { upsert: true, new: true }
-                ).lean();
-            }
+        // ensure user exists (pull from EmailVerification if needed)
+        const u = await ensureUserFromEmail(email);
+        if (!u) {
+            // still not found
+            return res.json({ success: true, data: null });
         }
 
-        // Final response
-        if (!user)
-            return res.status(200).json({ success: true, data: null });
-
-        res.json({ success: true, data: user });
-
+        res.json({ success: true, data: u });
     } catch (err) {
-        console.error("byEmail error", err);
+        console.error("byEmail error:", err);
         res.status(500).json({ success: false, error: "Server error" });
     }
 });
 
-
-// Overview
+/* -------------------------
+   Overview endpoint
+   Accepts ?email= or ?userId=
+   ------------------------- */
 router.get("/dashboard/overview", async (req, res) => {
     try {
         const { email, userId } = parseIdentifier(req);
         if (!email && !userId) return res.status(400).json({ success: false, error: "email or userId required" });
 
+        // if email provided, ensure we have User (migration)
+        if (email) await ensureUserFromEmail(email);
+
         const emailQuery = email ? { email } : {};
         const upcomingCount = await Booking.countDocuments({ ...emailQuery, status: "upcoming" });
         const completedCount = await Booking.countDocuments({ ...emailQuery, status: "completed" });
+
+        // payments: sum room.totalPrice for paid payments
         const paymentsAgg = await Booking.aggregate([
-            { $match: { ...emailQuery, "payment.status": "paid" } },
-            { $group: { _id: null, total: { $sum: "$room.totalPrice" } } }
+            { $match: { ...(email ? { email } : {}), "payment.status": "paid" } },
+            { $group: { _id: null, total: { $sum: { $ifNull: ["$room.totalPrice", 0] } } } }
         ]);
+
         const totalAmount = (paymentsAgg[0] && paymentsAgg[0].total) || 0;
 
+        // count reviews by linking to User._id
         let reviewsCount = 0;
         if (userId) {
-            const u = await User.findOne({ uid: userId });
+            const u: any = await User.findOne({ email }).lean();
             if (u) reviewsCount = await Review.countDocuments({ userId: u._id });
         } else if (email) {
-            const u = await User.findOne({ email });
+            const u: any = await User.findOne({ email }).lean();
             if (u) reviewsCount = await Review.countDocuments({ userId: u._id });
         }
 
@@ -91,134 +376,228 @@ router.get("/dashboard/overview", async (req, res) => {
                 upcomingBookings: upcomingCount,
                 completedBookings: completedCount,
                 totalAmountSpent: totalAmount,
-                totalReviews: reviewsCount,
-            },
+                totalReviews: reviewsCount
+            }
         });
     } catch (err) {
-        console.error("overview error", err);
-        res.status(500).json({ success: false });
+        console.error("overview error:", err);
+        res.status(500).json({ success: false, error: "Server error" });
     }
 });
 
-// bookings by status
+/* -------------------------
+   Bookings by status
+   /bookings/upcoming?email=...
+   /bookings/completed
+   /bookings/cancelled
+   ------------------------- */
 router.get("/bookings/upcoming", async (req, res) => {
-    const { email } = parseIdentifier(req);
-    if (!email) return res.status(400).json({ success: false, error: "email required" });
     try {
+        const { email } = parseIdentifier(req);
+        if (!email) return res.status(400).json({ success: false, error: "email required" });
+        await ensureUserFromEmail(email);
+
         const rows = await Booking.find({ email, status: "upcoming" }).sort({ createdAt: -1 }).lean();
         res.json({ success: true, data: rows });
-    } catch (err) { console.error(err); res.status(500).json({ success: false }); }
+    } catch (err) {
+        console.error("bookings/upcoming error:", err);
+        res.status(500).json({ success: false, error: "Server error" });
+    }
 });
 router.get("/bookings/completed", async (req, res) => {
-    const { email } = parseIdentifier(req);
-    if (!email) return res.status(400).json({ success: false, error: "email required" });
     try {
+        const { email } = parseIdentifier(req);
+        if (!email) return res.status(400).json({ success: false, error: "email required" });
+        await ensureUserFromEmail(email);
+
         const rows = await Booking.find({ email, status: "completed" }).sort({ createdAt: -1 }).lean();
         res.json({ success: true, data: rows });
-    } catch (err) { console.error(err); res.status(500).json({ success: false }); }
+    } catch (err) {
+        console.error("bookings/completed error:", err);
+        res.status(500).json({ success: false, error: "Server error" });
+    }
 });
 router.get("/bookings/cancelled", async (req, res) => {
-    const { email } = parseIdentifier(req);
-    if (!email) return res.status(400).json({ success: false, error: "email required" });
     try {
+        const { email } = parseIdentifier(req);
+        if (!email) return res.status(400).json({ success: false, error: "email required" });
+        await ensureUserFromEmail(email);
+
         const rows = await Booking.find({ email, status: "cancelled" }).sort({ createdAt: -1 }).lean();
         res.json({ success: true, data: rows });
-    } catch (err) { console.error(err); res.status(500).json({ success: false }); }
+    } catch (err) {
+        console.error("bookings/cancelled error:", err);
+        res.status(500).json({ success: false, error: "Server error" });
+    }
 });
 
-// booking details
+/* -------------------------
+   Booking by id
+   ------------------------- */
 router.get("/bookings/:id", async (req, res) => {
     try {
         const id = req.params.id;
+        if (!id) return res.status(400).json({ success: false, error: "id required" });
+
         const b = await Booking.findById(id).lean();
         if (!b) return res.status(404).json({ success: false, error: "not found" });
+
         res.json({ success: true, data: b });
-    } catch (err) { console.error(err); res.status(500).json({ success: false }); }
+    } catch (err) {
+        console.error("bookings/:id error:", err);
+        res.status(500).json({ success: false, error: "Server error" });
+    }
 });
 
-// reviews
-router.get("/reviews", async (req, res) => {
+/* -------------------------
+   Reviews for user
+   Accepts ?email= or ?userId=
+   ------------------------- */
+router.get("/reviews", async (req: any, res: any) => {
     try {
         const { email, userId } = parseIdentifier(req);
-        let user = null;
-        if (userId) user = await User.findOne({ uid: userId });
-        else if (email) user = await User.findOne({ email });
 
-        if (!user) return res.json({ success: true, data: [] });
-        const rows = await Review.find({ userId: user._id }).sort({ createdAt: -1 }).lean();
-        res.json({ success: true, data: rows });
-    } catch (err) { console.error(err); res.status(500).json({ success: false }); }
+        let user: any = null;
+
+        if (userId) {
+            user = await User.findOne({ uid: userId }).lean();
+        } else if (email) {
+            await ensureUserFromEmail(email);
+            user = await User.findOne({ email }).lean();
+        }
+
+        if (!user || !user._id) {
+            return res.json({ success: true, data: [] });
+        }
+
+
+        const rows = await Review.find({ userId: (user as any)._id })
+            .sort({ createdAt: -1 })
+            .lean();
+
+        return res.json({ success: true, data: rows });
+
+    } catch (err) {
+        console.error("reviews error:", err);
+        return res.status(500).json({ success: false, error: "Server error" });
+    }
 });
 
-// payments (from booking payment blocks)
+
+/* -------------------------
+   Payments (from Booking)
+   ------------------------- */
 router.get("/payments", async (req, res) => {
     try {
         const { email } = parseIdentifier(req);
         if (!email) return res.status(400).json({ success: false, error: "email required" });
+        await ensureUserFromEmail(email);
 
         const rows = await Booking.find({ email, "payment.status": { $exists: true } }, { payment: 1, room: 1, createdAt: 1 }).sort({ createdAt: -1 }).lean();
-        const data = rows.map((b) => ({
+        const data = rows.map(b => ({
             orderId: b.payment?.orderId || b._id,
             paymentId: b.payment?.paymentId,
             amount: b.room?.totalPrice || 0,
             status: b.payment?.status || "pending",
             date: b.createdAt,
-            // method: b.payment?.method || "unknown",
         }));
         res.json({ success: true, data });
-    } catch (err) { console.error(err); res.status(500).json({ success: false }); }
+    } catch (err) {
+        console.error("payments error:", err);
+        res.status(500).json({ success: false, error: "Server error" });
+    }
 });
 
-// notifications
-router.get("/notifications", async (req, res) => {
+/* -------------------------
+   Notifications
+   ------------------------- */
+router.get("/notifications", async (req: any, res: any) => {
     try {
         const { email, userId } = parseIdentifier(req);
-        let user = null;
-        if (userId) user = await User.findOne({ uid: userId });
-        else if (email) user = await User.findOne({ email });
-        if (!user) return res.json({ success: true, data: [] });
+        let user: any = null;
 
-        const rows = await Notification.find({ userId: user._id }).sort({ createdAt: -1 }).lean();
+        if (userId) {
+            user = await User.findOne({ uid: userId }).lean();
+        } else if (email) {
+            await ensureUserFromEmail(email);
+            user = await User.findOne({ email }).lean();
+        }
+
+        // FIXED
+        if (!user || !user._id) {
+            return res.json({ success: true, data: [] });
+        }
+
+        const rows = await Notification.find({ userId: user._id })
+            .sort({ createdAt: -1 })
+            .lean();
+
         res.json({ success: true, data: rows });
-    } catch (err) { console.error(err); res.status(500).json({ success: false }); }
+    } catch (err) {
+        console.error("notifications error:", err);
+        res.status(500).json({ success: false, error: "Server error" });
+    }
 });
 
-// mark notification read
+
 router.put("/notifications/read/:id", async (req, res) => {
     try {
         const id = req.params.id;
+        if (!id) return res.status(400).json({ success: false, error: "id required" });
+
         await Notification.findByIdAndUpdate(id, { read: true });
         res.json({ success: true });
-    } catch (err) { console.error(err); res.status(500).json({ success: false }); }
+    } catch (err) {
+        console.error("notifications/read error:", err);
+        res.status(500).json({ success: false, error: "Server error" });
+    }
 });
 
-// profile get / update
-router.get("/profile", async (req, res) => {
+/* -------------------------
+   Profile get / update
+   ------------------------- */
+router.get("/profile", async (req: any, res: any) => {
     try {
         const { email, userId } = parseIdentifier(req);
-        let user = null;
-        if (userId) user = await User.findOne({ uid: userId }).lean();
-        else if (email) user = await User.findOne({ email }).lean();
 
-        if (!user) return res.status(404).json({ success: false, data: null });
+        // Force type for safety
+        let user: any = null;
+
+        if (userId) {
+            user = await User.findOne({ uid: userId }).lean();
+        } else if (email) {
+            await ensureUserFromEmail(email);
+            user = await User.findOne({ email }).lean();
+        }
+
+        // FIX: TypeScript-safe user check
+        if (!user || !user._id) {
+            return res.status(404).json({ success: false, data: null });
+        }
+
         res.json({
             success: true,
             data: {
-                username: user.username,
-                email: user.email,
-                phone: user.phone || "",
-                gender: user.gender || "",
-                dob: user.dob || "",
-                address: user.address || "",
-                city: user.city || "",
-                state: user.state || "",
-                country: user.country || "",
-                avatarUrl: user.avatarUrl || "",
-                twoFactor: user.twoFactor || false,
+                username: user.username ?? "",
+                email: user.email ?? "",
+                phone: user.phone ?? "",
+                gender: user.gender ?? "",
+                dob: user.dob ?? "",
+                address: user.address ?? "",
+                city: user.city ?? "",
+                state: user.state ?? "",
+                country: user.country ?? "",
+                avatarUrl: user.avatarUrl ?? "",
+                twoFactor: user.twoFactor ?? false,
             }
         });
-    } catch (err) { console.error(err); res.status(500).json({ success: false }); }
+
+    } catch (err) {
+        console.error("profile get error:", err);
+        res.status(500).json({ success: false, error: "Server error" });
+    }
 });
+
 
 router.put("/profile/update", async (req, res) => {
     try {
@@ -227,14 +606,19 @@ router.put("/profile/update", async (req, res) => {
         if (!email && !userId) return res.status(400).json({ success: false, error: "email or userId required" });
 
         let u;
-        if (userId) u = await User.findOneAndUpdate({ uid: userId }, { $set: payload }, { new: true });
-        else u = await User.findOneAndUpdate({ email }, { $set: payload }, { new: true });
+        if (userId) u = await User.findOneAndUpdate({ uid: userId }, { $set: payload }, { new: true, upsert: true });
+        else u = await User.findOneAndUpdate({ email }, { $set: payload }, { new: true, upsert: true });
 
         res.json({ success: true, data: u });
-    } catch (err) { console.error(err); res.status(500).json({ success: false }); }
+    } catch (err) {
+        console.error("profile update error:", err);
+        res.status(500).json({ success: false, error: "Server error" });
+    }
 });
 
-// security twofactor endpoint
+/* -------------------------
+   Security twofactor toggle
+   ------------------------- */
 router.put("/security/twofactor", async (req, res) => {
     try {
         const { email } = parseIdentifier(req);
@@ -243,7 +627,10 @@ router.put("/security/twofactor", async (req, res) => {
 
         await User.findOneAndUpdate({ email }, { $set: { twoFactor: !!twoFactor } });
         res.json({ success: true });
-    } catch (err) { console.error(err); res.status(500).json({ success: false }); }
+    } catch (err) {
+        console.error("security/twofactor error:", err);
+        res.status(500).json({ success: false, error: "Server error" });
+    }
 });
 
 export default router;
