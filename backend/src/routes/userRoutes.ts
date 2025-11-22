@@ -263,7 +263,7 @@ import User from "../models/User.js";
 import Room from "../models/UserRoom.js";
 import EmailVerification from "../models/UserVerify.js";
 import Review from "../models/review.js";
-import Notification from "../models/Notification.js";
+import Notification from "../models/notification.js";
 import { Request, Response } from "express";
 
 
