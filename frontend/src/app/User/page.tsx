@@ -148,7 +148,7 @@ export default function UserPage({ searchParams }: any) {
     }, [email]);
 
     if (loadingUser) return <div className="p-10">Loading user…</div>;
-    if (!user) return <div className="p-10 text-red-500">User not found</div>;
+    // if (!user) return <div className="p-10 text-red-500">User not found</div>;
 
     return (
         <div className="flex min-h-screen">
