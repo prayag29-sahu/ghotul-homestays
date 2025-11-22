@@ -582,11 +582,92 @@ router.get("/byEmail", async (req, res) => {
 // });
 
 
+// router.get("/dashboard/overview", async (req, res) => {
+//     try {
+//         const { email, userId } = parseIdentifier(req);
+
+//         // Validate
+//         if (!email && !userId) {
+//             return res.status(400).json({
+//                 success: false,
+//                 error: "email or userId required"
+//             });
+//         }
+
+//         if (email) await ensureUserFromEmail(email);
+
+//         // Booking count
+//         const emailQuery = email ? { email } : {};
+
+//         const upcomingCount = await Booking.countDocuments({
+//             ...emailQuery,
+//             status: "upcoming"
+//         });
+
+//         const completedCount = await Booking.countDocuments({
+//             ...emailQuery,
+//             status: "completed"
+//         });
+
+//         // Payments sum
+//         const paymentsAgg = await Booking.aggregate([
+//             {
+//                 $match: {
+//                     ...(email ? { email } : {}),
+//                     "payment.status": "paid"
+//                 }
+//             },
+//             {
+//                 $group: {
+//                     _id: null,
+//                     total: { $sum: { $ifNull: ["$room.totalPrice", 0] } }
+//                 }
+//             }
+//         ]);
+
+//         const totalAmount = paymentsAgg?.[0]?.total || 0;
+
+//         // Reviews count
+//         let userDoc: any = null;
+
+//         if (userId) {
+//             userDoc = (await User.findOne({ uid: userId }).lean()) as any;
+//         } else if (email) {
+//             userDoc = (await User.findOne({ email }).lean()) as any;
+//         }
+
+//         let reviewsCount = 0;
+
+//         if (userDoc && userDoc._id) {
+//             reviewsCount = await Review.countDocuments({
+//                 userId: userDoc._id
+//             });
+//         }
+
+//         return res.json({
+//             success: true,
+//             data: {
+//                 upcomingBookings: upcomingCount,
+//                 completedBookings: completedCount,
+//                 totalAmountSpent: totalAmount,
+//                 totalReviews: reviewsCount
+//             }
+//         });
+
+//     } catch (err) {
+//         console.error("overview error:", err);
+//         return res.status(500).json({
+//             success: false,
+//             error: "Server error"
+//         });
+//     }
+// });
+
 router.get("/dashboard/overview", async (req, res) => {
     try {
         const { email, userId } = parseIdentifier(req);
 
-        // Validate
+        // ⛔ Validation only when BOTH missing
         if (!email && !userId) {
             return res.status(400).json({
                 success: false,
@@ -594,26 +675,55 @@ router.get("/dashboard/overview", async (req, res) => {
             });
         }
 
-        if (email) await ensureUserFromEmail(email);
+        // If email comes → ensure user exists (sync migration)
+        if (email) {
+            await ensureUserFromEmail(email.toLowerCase());
+        }
 
-        // Booking count
-        const emailQuery = email ? { email } : {};
+        /* ---------------------------------------------------
+           1️⃣ Identify User via email or uid
+        --------------------------------------------------- */
+        let userDoc: any = null;
 
+        if (userId) {
+            userDoc = await User.findOne({ uid: userId }).lean();
+        } else if (email) {
+            userDoc = await User.findOne({ email }).lean();
+        }
+
+        // If still missing, return empty overview
+        if (!userDoc) {
+            return res.json({
+                success: true,
+                data: {
+                    upcomingBookings: 0,
+                    completedBookings: 0,
+                    totalAmountSpent: 0,
+                    totalReviews: 0
+                }
+            });
+        }
+
+        /* ---------------------------------------------------
+           2️⃣ Count upcoming + completed bookings
+        --------------------------------------------------- */
         const upcomingCount = await Booking.countDocuments({
-            ...emailQuery,
+            email: userDoc.email,
             status: "upcoming"
         });
 
         const completedCount = await Booking.countDocuments({
-            ...emailQuery,
+            email: userDoc.email,
             status: "completed"
         });
 
-        // Payments sum
+        /* ---------------------------------------------------
+           3️⃣ Total payments (sum of room.totalPrice)
+        --------------------------------------------------- */
         const paymentsAgg = await Booking.aggregate([
             {
                 $match: {
-                    ...(email ? { email } : {}),
+                    email: userDoc.email,
                     "payment.status": "paid"
                 }
             },
@@ -627,23 +737,20 @@ router.get("/dashboard/overview", async (req, res) => {
 
         const totalAmount = paymentsAgg?.[0]?.total || 0;
 
-        // Reviews count
-        let userDoc: any = null;
-
-        if (userId) {
-            userDoc = (await User.findOne({ uid: userId }).lean()) as any;
-        } else if (email) {
-            userDoc = (await User.findOne({ email }).lean()) as any;
-        }
-
+        /* ---------------------------------------------------
+           4️⃣ Reviews count linked with user._id
+        --------------------------------------------------- */
         let reviewsCount = 0;
 
-        if (userDoc && userDoc._id) {
+        if (userDoc._id) {
             reviewsCount = await Review.countDocuments({
                 userId: userDoc._id
             });
         }
 
+        /* ---------------------------------------------------
+           5️⃣ Final response
+        --------------------------------------------------- */
         return res.json({
             success: true,
             data: {
@@ -662,7 +769,6 @@ router.get("/dashboard/overview", async (req, res) => {
         });
     }
 });
-
 
 
 /* -------------------------
