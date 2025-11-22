@@ -73,7 +73,7 @@
 
 
 import { Request, Response } from "express";
-import Booking from "../models/booking.js";
+import Booking from "../models/UserBooking.js";
 import User from "../models/User.js";
 import Review from "../models/review.js";
 
