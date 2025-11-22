@@ -663,7 +663,9 @@ router.get("/byEmail", async (req, res) => {
 //     }
 // });
 
-router.get("/dashboard/overview", async (req, res) => {
+router.get("/dashboard/overview", async (req, res, next) => {
+    console.log(">>> OVERVIEW ROUTE HIT");
+    next();
     try {
         const { email, userId } = parseIdentifier(req);
 
