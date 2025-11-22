@@ -128,6 +128,7 @@ import ProfileSection from "./Sections/Profile";
 import ReviewsSection from "./Sections/Reviews";
 import NotificationsSection from "./Sections/Notifications";
 import SettingsSection from "./Sections/Settings";
+import "../../app/book-hostels-in-guwahati/Components/landing.css";
 
 export default function UserPage({ searchParams }: any) {
     const email = searchParams?.email ?? null;
@@ -151,6 +152,8 @@ export default function UserPage({ searchParams }: any) {
     // if (!user) return <div className="p-10 text-red-500">User not found</div>;
 
     return (
+        <>
+        <div className="pt-20 bg-ghotul-gradient text-white"></div>
         <div className="flex min-h-screen">
             <aside className="hidden md:block w-72 border-r">
                 <Sidebar user={user} currentTab={currentTab} setCurrentTab={setCurrentTab} />
@@ -170,5 +173,6 @@ export default function UserPage({ searchParams }: any) {
                 </div>
             </main>
         </div>
+        </>
     );
 }
