@@ -269,8 +269,7 @@ import { Request, Response } from "express";
 
 const router = express.Router();
 
-function parseIdentifier(req: Request) 
- {
+function parseIdentifier(req: Request) {
     const emailRaw = req.query.email || req.body.email || req.query.email?.toString() || "";
     const email = emailRaw ? decodeURIComponent(emailRaw.toString()).trim().toLowerCase() : null;
     const userId = (req.query.userId || req.query.uid || req.body.userId || req.body.uid || "").toString().trim() || null;
@@ -283,61 +282,79 @@ function parseIdentifier(req: Request)
  * If not, check EmailVerification; if verified === true, create User and return it.
  * Otherwise return null.
  */
-async function ensureUserFromEmail(email: string | null): Promise<any> {
+async function ensureUserFromEmail(email: string) {
+    email = email.toLowerCase();
 
-    if (!email) return null;
+    const existingUser = await User.findOne({ email });
+    if (existingUser) return existingUser;
 
-    const user = await User.findOne({ email }).lean();
-    if (user) return user;
-
-    // not in User: check EmailVerification
-    const ev = await EmailVerification.findOne({ email }).lean();
+    const ev = await EmailVerification.findOne({ email });
     if (!ev) return null;
 
-    // if verified, create or upsert into User
-    if (ev.verified) {
-        // prefer uid from ev
-        const newUser = await User.findOneAndUpdate(
-            { email },
-            {
-                $set: {
-                    email,
-                    username: ev.username || email.split("@")[0],
-                    uid: ev.uid || (`uid_${Date.now()}`),
-                    verified: true,
-                }
-            },
-            { upsert: true, new: true, setDefaultsOnInsert: true }
-        ).lean();
+    try {
+        const created = await User.create({
+            email,
+            username: ev.username || email.split("@")[0],
+            uid: ev.uid || "",
+            verified: true,
+        });
 
-        return newUser;
+        return created;
+    } catch (err: any) {
+        if (err.code === 11000) {
+            // duplicate key means race condition
+            return await User.findOne({ email });
+        }
+        throw err;
     }
-
-    return null;
 }
+
 
 /* -------------------------
    Get user by email (byEmail)
    If user not in User but exists & verified in EmailVerification -> auto-create User
    ------------------------- */
-router.get("/byEmail", async (req: any, res: any) => {
+router.get("/byEmail", async (req, res) => {
     try {
-        const { email } = parseIdentifier(req);
-        if (!email) return res.status(400).json({ success: false, error: "email required" });
+        const email = (req.query.email || "").toString().trim().toLowerCase();
+        if (!email)
+            return res.status(400).json({ success: false, error: "email required" });
 
-        // ensure user exists (pull from EmailVerification if needed)
-        const u = await ensureUserFromEmail(email);
-        if (!u) {
-            // still not found
-            return res.json({ success: true, data: null });
+        // Step 1: Search in main User collection
+        let user = await User.findOne({ email }).lean();
+
+        // Step 2: If user not found → fallback to EmailVerification
+        if (!user) {
+            const ev = await EmailVerification.findOne({ email }).lean();
+
+            if (ev && ev.verified) {
+                // Auto-create & sync user into main User collection  
+                user = await User.findOneAndUpdate(
+                    { email },
+                    {
+                        email,
+                        username: ev.username,
+                        uid: ev.uid,
+                        verified: true,
+                        createdAt: ev.createdAt,
+                    },
+                    { upsert: true, new: true }
+                ).lean();
+            }
         }
 
-        res.json({ success: true, data: u });
+        // Final response
+        if (!user)
+            return res.status(200).json({ success: true, data: null });
+
+        res.json({ success: true, data: user });
+
     } catch (err) {
-        console.error("byEmail error:", err);
+        console.error("byEmail error", err);
         res.status(500).json({ success: false, error: "Server error" });
     }
 });
+
 
 /* -------------------------
    Overview endpoint
