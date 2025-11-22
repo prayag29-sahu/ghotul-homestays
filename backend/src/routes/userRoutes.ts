@@ -779,72 +779,204 @@ router.get("/dashboard/overview", async (req, res, next) => {
    /bookings/completed
    /bookings/cancelled
    ------------------------- */
-router.get("/bookings/upcoming", async (req, res) => {
+// router.get("/bookings/upcoming", async (req, res) => {
+//     try {
+//         const { email } = parseIdentifier(req);
+//         if (!email) return res.status(400).json({ success: false, error: "email required" });
+//         await ensureUserFromEmail(email);
+
+//         const rows = await Booking.find({ email, status: "upcoming" }).sort({ createdAt: -1 }).lean();
+//         res.json({ success: true, data: rows });
+//     } catch (err) {
+//         console.error("bookings/upcoming error:", err);
+//         res.status(500).json({ success: false, error: "Server error" });
+//     }
+// });
+// router.get("/bookings/completed", async (req, res) => {
+//     try {
+//         const { email } = parseIdentifier(req);
+//         if (!email) return res.status(400).json({ success: false, error: "email required" });
+//         await ensureUserFromEmail(email);
+
+//         const rows = await Booking.find({ email, status: "completed" }).sort({ createdAt: -1 }).lean();
+//         res.json({ success: true, data: rows });
+//     } catch (err) {
+//         console.error("bookings/completed error:", err);
+//         res.status(500).json({ success: false, error: "Server error" });
+//     }
+// });
+// router.get("/bookings/cancelled", async (req, res) => {
+//     try {
+//         const { email } = parseIdentifier(req);
+//         if (!email) return res.status(400).json({ success: false, error: "email required" });
+//         await ensureUserFromEmail(email);
+
+//         const rows = await Booking.find({ email, status: "cancelled" }).sort({ createdAt: -1 }).lean();
+//         res.json({ success: true, data: rows });
+//     } catch (err) {
+//         console.error("bookings/cancelled error:", err);
+//         res.status(500).json({ success: false, error: "Server error" });
+//     }
+// });
+
+// /* -------------------------
+//    Booking by id
+//    ------------------------- */
+// router.get("/bookings/:id", async (req, res) => {
+//     try {
+//         const id = req.params.id;
+//         if (!id) return res.status(400).json({ success: false, error: "id required" });
+
+//         const b = await Booking.findById(id).lean();
+//         if (!b) return res.status(404).json({ success: false, error: "not found" });
+
+//         res.json({ success: true, data: b });
+//     } catch (err) {
+//         console.error("bookings/:id error:", err);
+//         res.status(500).json({ success: false, error: "Server error" });
+//     }
+// });
+
+// /* -------------------------
+//    Reviews for user
+//    Accepts ?email= or ?userId=
+//    ------------------------- */
+// router.get("/reviews", async (req: any, res: any) => {
+//     try {
+//         const { email, userId } = parseIdentifier(req);
+
+//         let user: any = null;
+
+//         if (userId) {
+//             user = await User.findOne({ uid: userId }).lean();
+//         } else if (email) {
+//             await ensureUserFromEmail(email);
+//             user = await User.findOne({ email }).lean();
+//         }
+
+//         if (!user || !user._id) {
+//             return res.json({ success: true, data: [] });
+//         }
+
+
+//         const rows = await Review.find({ userId: (user as any)._id })
+//             .sort({ createdAt: -1 })
+//             .lean();
+
+//         return res.json({ success: true, data: rows });
+
+//     } catch (err) {
+//         console.error("reviews error:", err);
+//         return res.status(500).json({ success: false, error: "Server error" });
+//     }
+// });
+
+
+router.get("/bookings/upcoming", async (req: Request, res: Response) => {
     try {
         const { email } = parseIdentifier(req);
-        if (!email) return res.status(400).json({ success: false, error: "email required" });
+        if (!email) {
+            return res.status(400).json({ success: false, error: "email required" });
+        }
+
         await ensureUserFromEmail(email);
 
-        const rows = await Booking.find({ email, status: "upcoming" }).sort({ createdAt: -1 }).lean();
-        res.json({ success: true, data: rows });
+        const bookings = await Booking.find({
+            email,
+            status: "upcoming",
+        })
+            .sort({ createdAt: -1 })
+            .lean();
+
+        return res.json({ success: true, data: bookings });
     } catch (err) {
         console.error("bookings/upcoming error:", err);
-        res.status(500).json({ success: false, error: "Server error" });
+        return res.status(500).json({ success: false, error: "Server error" });
     }
 });
-router.get("/bookings/completed", async (req, res) => {
+
+/* ----------------------------------------------------
+   GET COMPLETED BOOKINGS (status = "completed")
+-----------------------------------------------------*/
+router.get("/bookings/completed", async (req: Request, res: Response) => {
     try {
         const { email } = parseIdentifier(req);
-        if (!email) return res.status(400).json({ success: false, error: "email required" });
+        if (!email) {
+            return res.status(400).json({ success: false, error: "email required" });
+        }
+
         await ensureUserFromEmail(email);
 
-        const rows = await Booking.find({ email, status: "completed" }).sort({ createdAt: -1 }).lean();
-        res.json({ success: true, data: rows });
+        const bookings = await Booking.find({
+            email,
+            status: "completed",
+        })
+            .sort({ createdAt: -1 })
+            .lean();
+
+        return res.json({ success: true, data: bookings });
     } catch (err) {
         console.error("bookings/completed error:", err);
-        res.status(500).json({ success: false, error: "Server error" });
+        return res.status(500).json({ success: false, error: "Server error" });
     }
 });
-router.get("/bookings/cancelled", async (req, res) => {
+
+/* ----------------------------------------------------
+   GET CANCELLED BOOKINGS (status = "cancelled")
+-----------------------------------------------------*/
+router.get("/bookings/cancelled", async (req: Request, res: Response) => {
     try {
         const { email } = parseIdentifier(req);
-        if (!email) return res.status(400).json({ success: false, error: "email required" });
+        if (!email) {
+            return res.status(400).json({ success: false, error: "email required" });
+        }
+
         await ensureUserFromEmail(email);
 
-        const rows = await Booking.find({ email, status: "cancelled" }).sort({ createdAt: -1 }).lean();
-        res.json({ success: true, data: rows });
+        const bookings = await Booking.find({
+            email,
+            status: "cancelled",
+        })
+            .sort({ createdAt: -1 })
+            .lean();
+
+        return res.json({ success: true, data: bookings });
     } catch (err) {
         console.error("bookings/cancelled error:", err);
-        res.status(500).json({ success: false, error: "Server error" });
+        return res.status(500).json({ success: false, error: "Server error" });
     }
 });
 
-/* -------------------------
-   Booking by id
-   ------------------------- */
-router.get("/bookings/:id", async (req, res) => {
+/* ----------------------------------------------------
+   GET BOOKING DETAILS BY ID
+-----------------------------------------------------*/
+router.get("/bookings/:id", async (req: Request, res: Response) => {
     try {
         const id = req.params.id;
-        if (!id) return res.status(400).json({ success: false, error: "id required" });
 
-        const b = await Booking.findById(id).lean();
-        if (!b) return res.status(404).json({ success: false, error: "not found" });
+        if (!id) {
+            return res.status(400).json({ success: false, error: "id required" });
+        }
 
-        res.json({ success: true, data: b });
+        const booking = await Booking.findById(id).lean();
+        if (!booking) {
+            return res.status(404).json({ success: false, error: "not found" });
+        }
+
+        return res.json({ success: true, data: booking });
     } catch (err) {
         console.error("bookings/:id error:", err);
-        res.status(500).json({ success: false, error: "Server error" });
+        return res.status(500).json({ success: false, error: "Server error" });
     }
 });
 
-/* -------------------------
-   Reviews for user
-   Accepts ?email= or ?userId=
-   ------------------------- */
-router.get("/reviews", async (req: any, res: any) => {
+/* ----------------------------------------------------
+   GET REVIEWS BY USER  
+   Accepts: ?email= OR ?userId=
+-----------------------------------------------------*/
+router.get("/reviews", async (req: Request, res: Response) => {
     try {
         const { email, userId } = parseIdentifier(req);
-
         let user: any = null;
 
         if (userId) {
@@ -858,19 +990,16 @@ router.get("/reviews", async (req: any, res: any) => {
             return res.json({ success: true, data: [] });
         }
 
-
-        const rows = await Review.find({ userId: (user as any)._id })
+        const reviews = await Review.find({ userId: user._id })
             .sort({ createdAt: -1 })
             .lean();
 
-        return res.json({ success: true, data: rows });
-
+        return res.json({ success: true, data: reviews });
     } catch (err) {
         console.error("reviews error:", err);
         return res.status(500).json({ success: false, error: "Server error" });
     }
 });
-
 
 /* -------------------------
    Payments (from Booking)
