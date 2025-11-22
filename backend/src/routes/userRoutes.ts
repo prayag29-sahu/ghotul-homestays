@@ -258,12 +258,12 @@
 // src/routes/userRoutes.js
 import express from "express";
 import mongoose from "mongoose";
-import Booking from "../models/booking.js";
+import Booking from "../models/UserBooking.js";
 import User from "../models/User.js";
-import Room from "../models/Room.js";
-import EmailVerification from "../models/EmailVerification.js";
+import Room from "../models/UserRoom.js";
+import EmailVerification from "../models/UserVerify.js";
 import Review from "../models/review.js";
-import Notification from "../models/notification.js";
+import Notification from "../models/Notification.js";
 import { Request, Response } from "express";
 
 
@@ -314,44 +314,59 @@ async function ensureUserFromEmail(email: string) {
    Get user by email (byEmail)
    If user not in User but exists & verified in EmailVerification -> auto-create User
    ------------------------- */
+// router.get("/byEmail", async (req, res) => {
+//     try {
+//         const email = (req.query.email || "").toString().trim().toLowerCase();
+//         if (!email)
+//             return res.status(400).json({ success: false, error: "email required" });
+
+//         // Step 1: Search in main User collection
+//         let user = await User.findOne({ email }).lean();
+
+//         // Step 2: If user not found → fallback to EmailVerification
+//         if (!user) {
+//             const ev = await EmailVerification.findOne({ email }).lean();
+
+//             if (ev && ev.verified) {
+//                 // Auto-create & sync user into main User collection  
+//                 user = await User.findOneAndUpdate(
+//                     { email },
+//                     {
+//                         email,
+//                         username: ev.username,
+//                         uid: ev.uid,
+//                         verified: true,
+//                         createdAt: ev.createdAt,
+//                     },
+//                     { upsert: true, new: true }
+//                 ).lean();
+//             }
+//         }
+
+//         // Final response
+//         if (!user)
+//             return res.status(200).json({ success: true, data: null });
+
+//         res.json({ success: true, data: user });
+
+//     } catch (err) {
+//         console.error("byEmail error", err);
+//         res.status(500).json({ success: false, error: "Server error" });
+//     }
+// });
 router.get("/byEmail", async (req, res) => {
     try {
         const email = (req.query.email || "").toString().trim().toLowerCase();
-        if (!email)
-            return res.status(400).json({ success: false, error: "email required" });
+        if (!email) return res.status(400).json({ success: false, error: "email required" });
 
-        // Step 1: Search in main User collection
-        let user = await User.findOne({ email }).lean();
+        // Make sure user exists
+        try { await ensureUserFromEmail(email); } catch (e) { console.log("sync user error:", e); }
 
-        // Step 2: If user not found → fallback to EmailVerification
-        if (!user) {
-            const ev = await EmailVerification.findOne({ email }).lean();
-
-            if (ev && ev.verified) {
-                // Auto-create & sync user into main User collection  
-                user = await User.findOneAndUpdate(
-                    { email },
-                    {
-                        email,
-                        username: ev.username,
-                        uid: ev.uid,
-                        verified: true,
-                        createdAt: ev.createdAt,
-                    },
-                    { upsert: true, new: true }
-                ).lean();
-            }
-        }
-
-        // Final response
-        if (!user)
-            return res.status(200).json({ success: true, data: null });
-
-        res.json({ success: true, data: user });
-
+        const user = await User.findOne({ email }).lean();
+        return res.json({ success: true, data: user });
     } catch (err) {
-        console.error("byEmail error", err);
-        res.status(500).json({ success: false, error: "Server error" });
+        console.error("byEmail error:", err);
+        return res.status(500).json({ success: false, error: "Server error" });
     }
 });
 
