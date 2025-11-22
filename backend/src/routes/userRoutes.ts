@@ -546,6 +546,45 @@ router.get("/byEmail", async (req, res) => {
 router.get("/dashboard/overview", async (req, res) => {
     try {
         const { email, userId } = parseIdentifier(req);
+        if (!email && !userId) return res.status(400).json({ success: false, error: "email or userId required" });
+
+        const emailQuery = email ? { email } : {};
+        const upcomingCount = await Booking.countDocuments({ ...emailQuery, status: "upcoming" });
+        const completedCount = await Booking.countDocuments({ ...emailQuery, status: "completed" });
+        const paymentsAgg = await Booking.aggregate([
+            { $match: { ...emailQuery, "payment.status": "paid" } },
+            { $group: { _id: null, total: { $sum: "$room.totalPrice" } } }
+        ]);
+        const totalAmount = (paymentsAgg[0] && paymentsAgg[0].total) || 0;
+
+        let reviewsCount = 0;
+        if (userId) {
+            const u = await User.findOne({ uid: userId });
+            if (u) reviewsCount = await Review.countDocuments({ userId: u._id });
+        } else if (email) {
+            const u = await User.findOne({ email });
+            if (u) reviewsCount = await Review.countDocuments({ userId: u._id });
+        }
+
+        res.json({
+            success: true,
+            data: {
+                upcomingBookings: upcomingCount,
+                completedBookings: completedCount,
+                totalAmountSpent: totalAmount,
+                totalReviews: reviewsCount,
+            },
+        });
+    } catch (err) {
+        console.error("overview error", err);
+        res.status(500).json({ success: false });
+    }
+});
+
+
+router.get("/dashboard/overview", async (req, res) => {
+    try {
+        const { email, userId } = parseIdentifier(req);
 
         // Validate
         if (!email && !userId) {
