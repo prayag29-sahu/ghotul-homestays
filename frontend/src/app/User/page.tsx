@@ -212,6 +212,8 @@ export default function UserPage({ searchParams }: { searchParams: any }) {
     const [user, setUser] = useState<any | null>(null);
     const [loadingUser, setLoadingUser] = useState(true);
     const [currentTab, setCurrentTab] = useState("overview");
+    console.log("EMAIL RECEIVED:", email);
+
 
     // ----------------------------
     // LOAD USER DATA FROM BACKEND
@@ -251,10 +253,19 @@ export default function UserPage({ searchParams }: { searchParams: any }) {
             <div className="p-10 text-red-600 text-lg font-semibold">
                 ❌ User not found
                 <br />
-                (Email: {email})
+                (Email: {email ? email : "No email received"})
+                <br /><br />
+
+                <div className="text-gray-700 text-sm">
+                    Debug:
+                    <br />1️⃣ URL me email mila? → <b>{String(email)}</b>
+                    <br />2️⃣ API hit ki → <b>/api/user/byEmail?email={email}</b>
+                    <br />3️⃣ DB me email exist karta?
+                </div>
             </div>
         );
     }
+
 
     // ----------------------------
     // MAIN DASHBOARD UI
