@@ -1,3 +1,6 @@
+
+
+//working
 // import mongoose from "mongoose";
 
 // const bookingSchema = new mongoose.Schema(
@@ -17,7 +20,15 @@
 //     checkOut: String,
 //     subId: String,
 
-//     bookingDate: String,   // ex: "12 Jan 2025, 10:30 AM"
+//     bookingDate: String, // ex: "12 Jan 2025, 10:30 AM"
+
+//     // ⭐ NEW PAYMENT BLOCK
+//     payment: {
+//       orderId: { type: String },
+//       paymentId: { type: String },
+//       signature: { type: String },
+//       status: { type: String },  // paid / failed
+//     },
 //   },
 //   { timestamps: true }
 // );
@@ -27,36 +38,49 @@
 
 
 
+
+// try 
+// src/models/Booking.js
 import mongoose from "mongoose";
 
 const bookingSchema = new mongoose.Schema(
   {
     firstName: { type: String, required: true },
     lastName: { type: String, required: true },
-    email: { type: String, required: true },
+    email: { type: String, required: true, lowercase: true, trim: true },
     phone: { type: String, required: true },
 
     room: {
+      id: String,
       title: String,
       price: Number,
       totalPrice: Number,
+      thumbnail: String,
     },
 
     checkIn: String,
     checkOut: String,
     subId: String,
-
     bookingDate: String, // ex: "12 Jan 2025, 10:30 AM"
 
-    // ⭐ NEW PAYMENT BLOCK
+    status: {
+      type: String,
+      enum: ["upcoming", "completed", "cancelled"],
+      default: "upcoming",
+    },
+
     payment: {
       orderId: { type: String },
       paymentId: { type: String },
       signature: { type: String },
-      status: { type: String },  // paid / failed
-    },
+      status: { type: String }, // paid / failed
+    }
   },
   { timestamps: true }
 );
 
-export default mongoose.model("Booking", bookingSchema);
+const Booking = mongoose.models.Booking || mongoose.model("Booking", bookingSchema);
+export default Booking;
+
+
+

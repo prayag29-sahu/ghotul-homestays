@@ -1,0 +1,33 @@
+{
+  "_id": "6918999f3e87e4ef43c8269b",
+  "firstName": "Prayag",
+  "lastName": "Sahu",
+  "email": "sahuprayag145@gmail.com",
+  "phone": "+91 79999 26855",
+
+  "room": {
+    "id": "R001",
+    "title": "Deluxe Room",
+    "price": 1200,
+    "totalPrice": 1450,
+    "thumbnail": "https://i.imgur.com/room-thumb.jpg"
+  },
+
+  "checkIn": "2025-11-16",
+  "checkOut": "2025-11-18",
+  "subId": "1",
+  "bookingDate": "15/11/2025, 8:47:48 pm",
+
+  "status": "completed",
+
+  "payment": {
+    "orderId": "order_ABC123",
+    "paymentId": "pay_987654",
+    "signature": "sig_xyz123",
+    "status": "paid"
+  },
+
+  "createdAt": "2025-11-15T15:17:51.395Z",
+  "updatedAt": "2025-11-15T15:17:51.395Z",
+  "__v": 0
+}
