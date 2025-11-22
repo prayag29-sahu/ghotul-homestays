@@ -115,11 +115,9 @@
 
 
 
-
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Sidebar from "./components/Sidebar";
 import Topbar from "./components/Topbar";
 
@@ -131,9 +129,8 @@ import ReviewsSection from "./Sections/Reviews";
 import NotificationsSection from "./Sections/Notifications";
 import SettingsSection from "./Sections/Settings";
 
-export default function UserPage() {
-    const params = useSearchParams();
-    const email = params?.get("email") ?? null;
+export default function UserPage({ searchParams }: any) {
+    const email = searchParams?.email ?? null;
 
     const [user, setUser] = useState<any | null>(null);
     const [loadingUser, setLoadingUser] = useState(true);
@@ -150,17 +147,18 @@ export default function UserPage() {
             .finally(() => setLoadingUser(false));
     }, [email]);
 
-    if (loadingUser) return <div>Loading user...</div>;
-    if (!user) return <div>User not found</div>;
+    if (loadingUser) return <div className="p-10">Loading user…</div>;
+    if (!user) return <div className="p-10 text-red-500">User not found</div>;
 
     return (
-        <div className="min-h-screen flex">
-            <aside className="w-72 hidden md:block">
-                <Sidebar currentTab={currentTab} setCurrentTab={setCurrentTab} user={user} />
+        <div className="flex min-h-screen">
+            <aside className="hidden md:block w-72 border-r">
+                <Sidebar user={user} currentTab={currentTab} setCurrentTab={setCurrentTab} />
             </aside>
 
-            <div className="flex-1">
+            <main className="flex-1">
                 <Topbar user={user} />
+
                 <div className="p-6">
                     {currentTab === "overview" && <OverviewSection user={user} />}
                     {currentTab === "bookings" && <BookingsSection user={user} />}
@@ -170,7 +168,7 @@ export default function UserPage() {
                     {currentTab === "notifications" && <NotificationsSection user={user} />}
                     {currentTab === "settings" && <SettingsSection user={user} />}
                 </div>
-            </div>
+            </main>
         </div>
     );
 }
