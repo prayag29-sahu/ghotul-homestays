@@ -1,8 +1,8 @@
 import express from "express";
-import { getUserDashboardOverview } from "../controllers/dashboardOverviewController.js";
+import { dashboardOverview } from "../controllers/dashboardOverviewController.js";
 
 const router = express.Router();
 
-router.get("/user/dashboard/overview", getUserDashboardOverview);
+router.get("/user/dashboard/overview", dashboardOverview);
 
 export default router;
