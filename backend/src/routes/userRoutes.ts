@@ -264,10 +264,13 @@ import Room from "../models/Room.js";
 import EmailVerification from "../models/EmailVerification.js";
 import Review from "../models/review.js";
 import Notification from "../models/notification.js";
+import { Request, Response } from "express";
+
 
 const router = express.Router();
 
-function parseIdentifier(req) {
+function parseIdentifier(req: Request) 
+ {
     const emailRaw = req.query.email || req.body.email || req.query.email?.toString() || "";
     const email = emailRaw ? decodeURIComponent(emailRaw.toString()).trim().toLowerCase() : null;
     const userId = (req.query.userId || req.query.uid || req.body.userId || req.body.uid || "").toString().trim() || null;
