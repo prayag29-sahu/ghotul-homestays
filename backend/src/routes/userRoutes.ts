@@ -12,7 +12,7 @@ import Notification from "../models/notification.js";
 
 const router = express.Router();
 
-function parseIdentifier(req:any) {
+function parseIdentifier(req: any) {
     const email = (req.query.email || req.body.email || "").toString().trim() || null;
     const userId = (req.query.userId || req.query.uid || req.body.userId || req.body.uid || "").toString().trim() || null;
     return { email, userId };
@@ -21,17 +21,45 @@ function parseIdentifier(req:any) {
 // get user by email (used by /User page)
 router.get("/byEmail", async (req, res) => {
     try {
-        const email = (req.query.email || "").toString().trim();
-        if (!email) return res.status(400).json({ success: false, error: "email required" });
+        const email = (req.query.email || "").toString().trim().toLowerCase();
+        if (!email)
+            return res.status(400).json({ success: false, error: "email required" });
 
-        const user = await User.findOne({ email: email.toLowerCase() }).lean();
-        if (!user) return res.status(200).json({ success: true, data: null });
+        // Step 1: Search in main User collection
+        let user = await User.findOne({ email }).lean();
+
+        // Step 2: If user not found → fallback to EmailVerification
+        if (!user) {
+            const ev = await EmailVerification.findOne({ email }).lean();
+
+            if (ev && ev.verified) {
+                // Auto-create & sync user into main User collection  
+                user = await User.findOneAndUpdate(
+                    { email },
+                    {
+                        email,
+                        username: ev.username,
+                        uid: ev.uid,
+                        verified: true,
+                        createdAt: ev.createdAt,
+                    },
+                    { upsert: true, new: true }
+                ).lean();
+            }
+        }
+
+        // Final response
+        if (!user)
+            return res.status(200).json({ success: true, data: null });
+
         res.json({ success: true, data: user });
+
     } catch (err) {
         console.error("byEmail error", err);
         res.status(500).json({ success: false, error: "Server error" });
     }
 });
+
 
 // Overview
 router.get("/dashboard/overview", async (req, res) => {
