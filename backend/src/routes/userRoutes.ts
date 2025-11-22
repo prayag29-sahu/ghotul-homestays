@@ -454,78 +454,156 @@ router.get("/byEmail", async (req, res) => {
 // });
 
 
+// router.get("/dashboard/overview", async (req, res) => {
+//     try {
+//         const { email, userId } = parseIdentifier(req);
+
+//         // Debug log
+//         console.log("OVERVIEW → email:", email, " userId:", userId);
+
+//         if (!email && !userId) {
+//             console.log("❌ OVERVIEW ERROR: email & userId both missing");
+//             return res.status(400).json({ success: false, error: "email or userId required" });
+//         }
+
+//         // If email is given, ensure user exists (auto-create from EmailVerification)
+//         if (email) {
+//             await ensureUserFromEmail(email);
+//         }
+
+//         /* -------------------------
+//            COUNT UPCOMING / COMPLETED BOOKINGS
+//         -------------------------- */
+//         const emailQuery = email ? { email } : {};
+
+//         const upcomingCount = await Booking.countDocuments({
+//             ...emailQuery,
+//             status: "upcoming",
+//         });
+
+//         const completedCount = await Booking.countDocuments({
+//             ...emailQuery,
+//             status: "completed",
+//         });
+
+//         /* -------------------------
+//            TOTAL MONEY SPENT
+//         -------------------------- */
+//         const paymentsAgg = await Booking.aggregate([
+//             {
+//                 $match: {
+//                     ...(email ? { email } : {}),
+//                     "payment.status": "paid",
+//                 },
+//             },
+//             {
+//                 $group: {
+//                     _id: null,
+//                     total: { $sum: { $ifNull: ["$room.totalPrice", 0] } },
+//                 },
+//             },
+//         ]);
+
+//         const totalAmount = paymentsAgg?.[0]?.total || 0;
+
+//         /* -------------------------
+//            COUNT USER REVIEWS
+//         -------------------------- */
+//         let reviewsCount = 0;
+//         let user:any = null;
+
+//         if (userId) {
+//             // 🔥 Correct: find by uid
+//             user = await User.findOne({ uid: userId }).lean();
+//         } else if (email) {
+//             user = await User.findOne({ email }).lean();
+//         }
+
+//         if (user && user._id) {
+//             reviewsCount = await Review.countDocuments({ userId: user._id });
+//         }
+
+//         /* -------------------------
+//            RETURN DASHBOARD DATA
+//         -------------------------- */
+
+//         return res.json({
+//             success: true,
+//             data: {
+//                 upcomingBookings: upcomingCount,
+//                 completedBookings: completedCount,
+//                 totalAmountSpent: totalAmount,
+//                 totalReviews: reviewsCount,
+//             },
+//         });
+//     } catch (err) {
+//         console.error("overview error:", err);
+//         res.status(500).json({ success: false, error: "Server error" });
+//     }
+// });
+
+
 router.get("/dashboard/overview", async (req, res) => {
     try {
         const { email, userId } = parseIdentifier(req);
 
-        // Debug log
-        console.log("OVERVIEW → email:", email, " userId:", userId);
-
+        // Validate
         if (!email && !userId) {
-            console.log("❌ OVERVIEW ERROR: email & userId both missing");
-            return res.status(400).json({ success: false, error: "email or userId required" });
+            return res.status(400).json({
+                success: false,
+                error: "email or userId required"
+            });
         }
 
-        // If email is given, ensure user exists (auto-create from EmailVerification)
-        if (email) {
-            await ensureUserFromEmail(email);
-        }
+        if (email) await ensureUserFromEmail(email);
 
-        /* -------------------------
-           COUNT UPCOMING / COMPLETED BOOKINGS
-        -------------------------- */
+        // Booking count
         const emailQuery = email ? { email } : {};
 
         const upcomingCount = await Booking.countDocuments({
             ...emailQuery,
-            status: "upcoming",
+            status: "upcoming"
         });
 
         const completedCount = await Booking.countDocuments({
             ...emailQuery,
-            status: "completed",
+            status: "completed"
         });
 
-        /* -------------------------
-           TOTAL MONEY SPENT
-        -------------------------- */
+        // Payments sum
         const paymentsAgg = await Booking.aggregate([
             {
                 $match: {
                     ...(email ? { email } : {}),
-                    "payment.status": "paid",
-                },
+                    "payment.status": "paid"
+                }
             },
             {
                 $group: {
                     _id: null,
-                    total: { $sum: { $ifNull: ["$room.totalPrice", 0] } },
-                },
-            },
+                    total: { $sum: { $ifNull: ["$room.totalPrice", 0] } }
+                }
+            }
         ]);
 
         const totalAmount = paymentsAgg?.[0]?.total || 0;
 
-        /* -------------------------
-           COUNT USER REVIEWS
-        -------------------------- */
-        let reviewsCount = 0;
-        let user:any = null;
+        // Reviews count
+        let userDoc: any = null;
 
         if (userId) {
-            // 🔥 Correct: find by uid
-            user = await User.findOne({ uid: userId }).lean();
+            userDoc = (await User.findOne({ uid: userId }).lean()) as any;
         } else if (email) {
-            user = await User.findOne({ email }).lean();
+            userDoc = (await User.findOne({ email }).lean()) as any;
         }
 
-        if (user && user._id) {
-            reviewsCount = await Review.countDocuments({ userId: user._id });
-        }
+        let reviewsCount = 0;
 
-        /* -------------------------
-           RETURN DASHBOARD DATA
-        -------------------------- */
+        if (userDoc && userDoc._id) {
+            reviewsCount = await Review.countDocuments({
+                userId: userDoc._id
+            });
+        }
 
         return res.json({
             success: true,
@@ -533,14 +611,20 @@ router.get("/dashboard/overview", async (req, res) => {
                 upcomingBookings: upcomingCount,
                 completedBookings: completedCount,
                 totalAmountSpent: totalAmount,
-                totalReviews: reviewsCount,
-            },
+                totalReviews: reviewsCount
+            }
         });
+
     } catch (err) {
         console.error("overview error:", err);
-        res.status(500).json({ success: false, error: "Server error" });
+        return res.status(500).json({
+            success: false,
+            error: "Server error"
+        });
     }
 });
+
+
 
 /* -------------------------
    Bookings by status
