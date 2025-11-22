@@ -72,122 +72,20 @@
 
 
 
-// import { Request, Response } from "express";
-// import Booking from "../models/booking.js";
-// import User from "../models/User.js";
-// import Review from "../models/review.js";
-
-// /**
-//  * Dashboard Overview Controller
-//  */
-// export async function dashboardOverview(req: Request, res: Response) {
-//     try {
-//         const email = (req.query.email as string)?.toLowerCase() || null;
-//         const userId = (req.query.userId as string) || null;
-
-//         // ⛔ Only error when BOTH are missing
-//         if (!email && !userId) {
-//             return res.status(400).json({
-//                 success: false,
-//                 error: "email or userId required"
-//             });
-//         }
-
-//         // Load user by email or uid
-//         let user: any = null;
-
-//         if (userId) {
-//             user = await User.findOne({ uid: userId }).lean();
-//         } else if (email) {
-//             user = await User.findOne({ email }).lean();
-//         }
-
-//         if (!user) {
-//             return res.json({
-//                 success: true,
-//                 data: {
-//                     upcomingBookings: 0,
-//                     completedBookings: 0,
-//                     totalAmountSpent: 0,
-//                     totalReviews: 0
-//                 }
-//             });
-//         }
-
-//         // 1️⃣ Count bookings
-//         const upcomingBookings = await Booking.countDocuments({
-//             email: email || undefined,
-//             status: "upcoming"
-//         });
-
-//         const completedBookings = await Booking.countDocuments({
-//             email: email || undefined,
-//             status: "completed"
-//         });
-
-//         // 2️⃣ Payment total
-//         const paymentsAgg = await Booking.aggregate([
-//             {
-//                 $match: {
-//                     ...(email ? { email } : {}),
-//                     "payment.status": "paid"
-//                 }
-//             },
-//             {
-//                 $group: {
-//                     _id: null,
-//                     total: { $sum: { $ifNull: ["$room.totalPrice", 0] } }
-//                 }
-//             }
-//         ]);
-
-//         const totalAmountSpent = paymentsAgg?.[0]?.total || 0;
-
-//         // 3️⃣ Count reviews
-//         const totalReviews = await Review.countDocuments({
-//             userId: user._id
-//         });
-
-//         return res.json({
-//             success: true,
-//             data: {
-//                 upcomingBookings,
-//                 completedBookings,
-//                 totalAmountSpent,
-//                 totalReviews
-//             }
-//         });
-
-//     } catch (err) {
-//         console.error("dashboardOverview error:", err);
-//         return res.status(500).json({
-//             success: false,
-//             error: "Server error"
-//         });
-//     }
-// }
-
-
-
-
-
-
-
 import { Request, Response } from "express";
-import Booking from "../models/booking";
-import User from "../models/User";
-import Review from "../models/review";
+import Booking from "../models/booking.js";
+import User from "../models/User.js";
+import Review from "../models/review.js";
 
 /**
- * Dashboard Overview Controller (final merged version)
- * Supports: ?email= OR ?userId=
+ * Dashboard Overview Controller
  */
 export async function dashboardOverview(req: Request, res: Response) {
     try {
         const email = (req.query.email as string)?.toLowerCase() || null;
         const userId = (req.query.userId as string) || null;
 
-        // ❗Only error when BOTH missing
+        // ⛔ Only error when BOTH are missing
         if (!email && !userId) {
             return res.status(400).json({
                 success: false,
@@ -195,9 +93,7 @@ export async function dashboardOverview(req: Request, res: Response) {
             });
         }
 
-        // ---------------------------------
-        // 1️⃣ Load User (email OR uid)
-        // ---------------------------------
+        // Load user by email or uid
         let user: any = null;
 
         if (userId) {
@@ -206,7 +102,6 @@ export async function dashboardOverview(req: Request, res: Response) {
             user = await User.findOne({ email }).lean();
         }
 
-        // If user does NOT exist → return all zero but still success:true
         if (!user) {
             return res.json({
                 success: true,
@@ -219,27 +114,22 @@ export async function dashboardOverview(req: Request, res: Response) {
             });
         }
 
-        // ---------------------------------
-        // 2️⃣ Count Upcoming & Completed Bookings
-        // Booking schema uses "email", so filter by email only
-        // ---------------------------------
+        // 1️⃣ Count bookings
         const upcomingBookings = await Booking.countDocuments({
-            email: user.email,
+            email: email || undefined,
             status: "upcoming"
         });
 
         const completedBookings = await Booking.countDocuments({
-            email: user.email,
+            email: email || undefined,
             status: "completed"
         });
 
-        // ---------------------------------
-        // 3️⃣ Payment Total (sum of paid bookings)
-        // ---------------------------------
+        // 2️⃣ Payment total
         const paymentsAgg = await Booking.aggregate([
             {
                 $match: {
-                    email: user.email,
+                    ...(email ? { email } : {}),
                     "payment.status": "paid"
                 }
             },
@@ -253,16 +143,11 @@ export async function dashboardOverview(req: Request, res: Response) {
 
         const totalAmountSpent = paymentsAgg?.[0]?.total || 0;
 
-        // ---------------------------------
-        // 4️⃣ Count Reviews for this user
-        // ---------------------------------
+        // 3️⃣ Count reviews
         const totalReviews = await Review.countDocuments({
             userId: user._id
         });
 
-        // ---------------------------------
-        // 5️⃣ Final Dashboard Response
-        // ---------------------------------
         return res.json({
             success: true,
             data: {
