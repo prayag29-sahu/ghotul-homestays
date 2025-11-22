@@ -7,7 +7,7 @@ import Booking from "../models/booking.js";
 import User from "../models/User.js";
 import Room from "../models/Room.js";
 import EmailVerification from "../models/EmailVerification.js";
-import Review from "../models/Review.js";
+import Review from "../models/review.js";
 import Notification from "../models/notification.js";
 
 const router = express.Router();
