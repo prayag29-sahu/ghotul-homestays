@@ -34,20 +34,45 @@ import { Bell, Sun, Moon, ChevronDown } from "lucide-react";
 export default function Topbar({ user }: { user?: any }) {
     const name = user?.displayName || user?.username || (typeof window !== "undefined" ? localStorage.getItem("username") : "User");
     return (
-        <header className="flex items-center justify-between bg-white dark:bg-gray-900 p-4 border-b">
+        // <header className="flex items-center justify-between bg-white dark:bg-gray-900 p-4 border-b">
+        //     <div className="flex items-center gap-4">
+        //         {/* <button className="md:hidden" onClick={onMenuClick}>☰</button> */}
+        //         <h2 className="font-semibold text-lg text-gray-800 dark:text-gray-100">User Dashboard</h2>
+        //     </div>
+
+        //     <div className="flex items-center gap-4">
+        //         <button><Bell /></button>
+        //         <div className="flex items-center gap-2 cursor-pointer">
+        //             <Image src="/Images/ghotul-logo.png" alt="avatar" width={36} height={36} className="rounded-full" />
+        //             <span className="hidden sm:inline">{name}</span>
+        //             <ChevronDown />
+        //         </div>
+        //     </div>
+        // </header>
+        <header className="flex items-center justify-between bg-white p-4 border-b">
             <div className="flex items-center gap-4">
                 {/* <button className="md:hidden" onClick={onMenuClick}>☰</button> */}
-                <h2 className="font-semibold text-lg text-gray-800 dark:text-gray-100">User Dashboard</h2>
+                <h2 className="font-semibold text-lg text-gray-800">User Dashboard</h2>
             </div>
 
             <div className="flex items-center gap-4">
-                <button><Bell /></button>
+                <button className="text-gray-700 hover:text-gray-900">
+                    <Bell />
+                </button>
+
                 <div className="flex items-center gap-2 cursor-pointer">
-                    <Image src="/Images/ghotul-logo.png" alt="avatar" width={36} height={36} className="rounded-full" />
-                    <span className="hidden sm:inline">{name}</span>
-                    <ChevronDown />
+                    <Image
+                        src="/Images/ghotul-logo.png"
+                        alt="avatar"
+                        width={36}
+                        height={36}
+                        className="rounded-full"
+                    />
+                    <span className="hidden sm:inline text-gray-700">{name}</span>
+                    <ChevronDown className="text-gray-700" />
                 </div>
             </div>
         </header>
+
     );
 }

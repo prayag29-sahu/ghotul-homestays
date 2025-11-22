@@ -14,6 +14,7 @@ import ProfileSection from "./Sections/Profile";
 import ReviewsSection from "./Sections/Reviews";
 import NotificationsSection from "./Sections/Notifications";
 import SettingsSection from "./Sections/Settings";
+import "../../app/book-hostels-in-guwahati/Components/landing.css";
 
 export default function UserPageContent() {
     const params = useSearchParams();
@@ -50,25 +51,28 @@ export default function UserPageContent() {
     }, [email]);
 
     // LOADING
-    if (loadingUser) {
-        return <div className="p-10 text-gray-700">Loading user…</div>;
-    }
+   if (loadingUser) {
+    return (
+        <div className="w-full h-screen flex flex-col items-center justify-center bg-gray-50">
+            <div className="flex flex-col items-center gap-4">
+                {/* Loader circle */}
+                <div className="w-10 h-10 border-4 border-gray-300 border-t-blue-600 rounded-full animate-spin" />
+
+                {/* Loading text */}
+                <p className="text-gray-700 text-lg font-medium">
+                    Loading your dashboard…
+                </p>
+            </div>
+        </div>
+    );
+}
+
 
     // USER NOT FOUND
     if (!user) {
         return (
             <div className="p-10 text-red-600 text-lg font-semibold">
                 ❌ User not found
-                <br />
-                (Email: {email || "None"})
-                <br /><br />
-                <div className="text-gray-700 text-sm">
-                    Debug:
-                    <br />
-                    1️⃣ URL email → <b>{String(email)}</b>
-                    <br />
-                    2️⃣ API called → <b>/api/user/byEmail?email={email}</b>
-                </div>
             </div>
         );
     }
@@ -88,7 +92,7 @@ export default function UserPageContent() {
                     />
                 </aside>
 
-                <main className="flex-1 bg-white dark:bg-gray-900">
+                <main className="flex-1 bg-white min-h-screen">
                     <Topbar user={user} />
 
                     <div className="p-6">
