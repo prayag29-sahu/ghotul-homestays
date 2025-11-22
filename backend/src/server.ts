@@ -104,7 +104,7 @@ import revenueRoutes from "./routes/revenueRoutes.js";
 import ownerRoutes from "./routes/ownerRoutes.js";
 import guestRoutes from "./routes/guestRoutes.js";
 import dashboardOverviewRoutes from "./routes/dashboardOverviewRoutes.js";
-
+import userRoutes from "./routes/userRoutes.js";
 
 
 
@@ -233,7 +233,7 @@ app.use("/api", revenueRoutes);
 app.use("/api", ownerRoutes);
 app.use("/api", guestRoutes);
 app.use("/api", dashboardOverviewRoutes);
-
+app.use("/api/user", userRoutes);
 
 
 

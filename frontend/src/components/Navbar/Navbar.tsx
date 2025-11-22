@@ -227,13 +227,13 @@ export default function Navbar({ user }: NavbarProps) {
                                                     Marketing Dashboard
                                                 </Link>
                                             )}
-                                            {/* <Link
+                                            <Link
                                                 href={`/User?email=${user?.email}`}
                                                 onClick={() => setOpen(false)}
                                                 className="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100 text-sm font-medium"
                                             >
                                                 Account
-                                            </Link> */}
+                                            </Link>
 
 
                                         {/* LOGOUT */}
