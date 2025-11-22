@@ -269,10 +269,43 @@ import { Request, Response } from "express";
 
 const router = express.Router();
 
-function parseIdentifier(req: Request) {
-    const emailRaw = req.query.email || req.body.email || req.query.email?.toString() || "";
-    const email = emailRaw ? decodeURIComponent(emailRaw.toString()).trim().toLowerCase() : null;
-    const userId = (req.query.userId || req.query.uid || req.body.userId || req.body.uid || "").toString().trim() || null;
+// function parseIdentifier(req: Request) {
+//     const emailRaw = req.query.email || req.body.email || req.query.email?.toString() || "";
+//     const email = emailRaw ? decodeURIComponent(emailRaw.toString()).trim().toLowerCase() : null;
+//     const userId = (req.query.userId || req.query.uid || req.body.userId || req.body.uid || "").toString().trim() || null;
+//     return { email, userId };
+// }
+
+// --- robust parseIdentifier ---
+function parseIdentifier(req: any) {
+    // Query params can be string | string[] | undefined
+    const qEmail = req.query?.email ?? req.body?.email;
+    let email: string | null = null;
+
+    if (typeof qEmail === "string" && qEmail.trim() !== "") {
+        email = qEmail;
+    } else if (Array.isArray(qEmail) && qEmail.length > 0) {
+        email = qEmail[0];
+    } else if (req.body?.email) {
+        email = String(req.body.email);
+    }
+
+    if (email) {
+        try {
+            // decode if encoded, then normalize
+            email = decodeURIComponent(email).trim().toLowerCase();
+        } catch (e) {
+            email = String(email).trim().toLowerCase();
+        }
+    } else {
+        email = null;
+    }
+
+    const qUid = req.query?.userId ?? req.query?.uid ?? req.body?.userId ?? req.body?.uid;
+    let userId: string | null = null;
+    if (typeof qUid === "string" && qUid.trim() !== "") userId = qUid.trim();
+    else if (Array.isArray(qUid) && qUid.length > 0) userId = qUid[0].trim();
+
     return { email, userId };
 }
 
@@ -375,44 +408,133 @@ router.get("/byEmail", async (req, res) => {
    Overview endpoint
    Accepts ?email= or ?userId=
    ------------------------- */
+// router.get("/dashboard/overview", async (req, res) => {
+//     try {
+//         const { email, userId } = parseIdentifier(req);
+//         if (!email && !userId) return res.status(400).json({ success: false, error: "email or userId required" });
+
+//         // if email provided, ensure we have User (migration)
+//         if (email) await ensureUserFromEmail(email);
+
+//         const emailQuery = email ? { email } : {};
+//         const upcomingCount = await Booking.countDocuments({ ...emailQuery, status: "upcoming" });
+//         const completedCount = await Booking.countDocuments({ ...emailQuery, status: "completed" });
+
+//         // payments: sum room.totalPrice for paid payments
+//         const paymentsAgg = await Booking.aggregate([
+//             { $match: { ...(email ? { email } : {}), "payment.status": "paid" } },
+//             { $group: { _id: null, total: { $sum: { $ifNull: ["$room.totalPrice", 0] } } } }
+//         ]);
+
+//         const totalAmount = (paymentsAgg[0] && paymentsAgg[0].total) || 0;
+
+//         // count reviews by linking to User._id
+//         let reviewsCount = 0;
+//         if (userId) {
+//             const u: any = await User.findOne({ email }).lean();
+//             if (u) reviewsCount = await Review.countDocuments({ userId: u._id });
+//         } else if (email) {
+//             const u: any = await User.findOne({ email }).lean();
+//             if (u) reviewsCount = await Review.countDocuments({ userId: u._id });
+//         }
+
+//         res.json({
+//             success: true,
+//             data: {
+//                 upcomingBookings: upcomingCount,
+//                 completedBookings: completedCount,
+//                 totalAmountSpent: totalAmount,
+//                 totalReviews: reviewsCount
+//             }
+//         });
+//     } catch (err) {
+//         console.error("overview error:", err);
+//         res.status(500).json({ success: false, error: "Server error" });
+//     }
+// });
+
+
 router.get("/dashboard/overview", async (req, res) => {
     try {
         const { email, userId } = parseIdentifier(req);
-        if (!email && !userId) return res.status(400).json({ success: false, error: "email or userId required" });
 
-        // if email provided, ensure we have User (migration)
-        if (email) await ensureUserFromEmail(email);
+        // Debug log
+        console.log("OVERVIEW → email:", email, " userId:", userId);
 
-        const emailQuery = email ? { email } : {};
-        const upcomingCount = await Booking.countDocuments({ ...emailQuery, status: "upcoming" });
-        const completedCount = await Booking.countDocuments({ ...emailQuery, status: "completed" });
-
-        // payments: sum room.totalPrice for paid payments
-        const paymentsAgg = await Booking.aggregate([
-            { $match: { ...(email ? { email } : {}), "payment.status": "paid" } },
-            { $group: { _id: null, total: { $sum: { $ifNull: ["$room.totalPrice", 0] } } } }
-        ]);
-
-        const totalAmount = (paymentsAgg[0] && paymentsAgg[0].total) || 0;
-
-        // count reviews by linking to User._id
-        let reviewsCount = 0;
-        if (userId) {
-            const u: any = await User.findOne({ email }).lean();
-            if (u) reviewsCount = await Review.countDocuments({ userId: u._id });
-        } else if (email) {
-            const u: any = await User.findOne({ email }).lean();
-            if (u) reviewsCount = await Review.countDocuments({ userId: u._id });
+        if (!email && !userId) {
+            console.log("❌ OVERVIEW ERROR: email & userId both missing");
+            return res.status(400).json({ success: false, error: "email or userId required" });
         }
 
-        res.json({
+        // If email is given, ensure user exists (auto-create from EmailVerification)
+        if (email) {
+            await ensureUserFromEmail(email);
+        }
+
+        /* -------------------------
+           COUNT UPCOMING / COMPLETED BOOKINGS
+        -------------------------- */
+        const emailQuery = email ? { email } : {};
+
+        const upcomingCount = await Booking.countDocuments({
+            ...emailQuery,
+            status: "upcoming",
+        });
+
+        const completedCount = await Booking.countDocuments({
+            ...emailQuery,
+            status: "completed",
+        });
+
+        /* -------------------------
+           TOTAL MONEY SPENT
+        -------------------------- */
+        const paymentsAgg = await Booking.aggregate([
+            {
+                $match: {
+                    ...(email ? { email } : {}),
+                    "payment.status": "paid",
+                },
+            },
+            {
+                $group: {
+                    _id: null,
+                    total: { $sum: { $ifNull: ["$room.totalPrice", 0] } },
+                },
+            },
+        ]);
+
+        const totalAmount = paymentsAgg?.[0]?.total || 0;
+
+        /* -------------------------
+           COUNT USER REVIEWS
+        -------------------------- */
+        let reviewsCount = 0;
+        let user:any = null;
+
+        if (userId) {
+            // 🔥 Correct: find by uid
+            user = await User.findOne({ uid: userId }).lean();
+        } else if (email) {
+            user = await User.findOne({ email }).lean();
+        }
+
+        if (user && user._id) {
+            reviewsCount = await Review.countDocuments({ userId: user._id });
+        }
+
+        /* -------------------------
+           RETURN DASHBOARD DATA
+        -------------------------- */
+
+        return res.json({
             success: true,
             data: {
                 upcomingBookings: upcomingCount,
                 completedBookings: completedCount,
                 totalAmountSpent: totalAmount,
-                totalReviews: reviewsCount
-            }
+                totalReviews: reviewsCount,
+            },
         });
     } catch (err) {
         console.error("overview error:", err);
