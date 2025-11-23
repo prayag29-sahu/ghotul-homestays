@@ -1,9 +1,10 @@
 import express from "express";
-import { getReviews, addReview } from "../controllers/reviewController.js";
+import { addReview, getUserReviews, getPropertyReviews } from "../controllers/reviewController.js";
 
 const router = express.Router();
 
-router.get("/", getReviews);
-router.post("/", addReview);
+router.post("/add", addReview);
+router.get("/user", getUserReviews);
+router.get("/property/:roomId", getPropertyReviews);
 
 export default router;
