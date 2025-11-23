@@ -73,13 +73,14 @@ import React, { useEffect, useState } from "react";
 // SINGLE BOOKING CARD (LIGHT MODE)
 // -------------------------------
 function BookingCard({ b }: any) {
+    console.log("Thumbnail coming →", b.room?.thumbnail);
     return (
         <div className="flex gap-4 p-4 bg-white rounded shadow items-center border">
-            <img src={b.room?.thumbnail}
+            <img
+                src={b.room?.thumbnail} 
                 className="w-28 h-20 object-cover rounded"
                 alt="room"
             />
-
             <div className="flex-1">
                 <div className="font-semibold text-gray-800">
                     {b.room?.title || "Room"}
