@@ -156,58 +156,56 @@ import Booking from "../models/booking.js";
 import User from "../models/User.js";
 
 export const addReview = async (req: Request, res: Response) => {
-    try {
-        const { bookingId, rating, review } = req.body;
+  try {
+    const { bookingId, rating, review } = req.body;
 
-        if (!bookingId || !rating || !review) {
-            return res.status(400).json({ success: false, error: "Missing fields" });
-        }
-
-        // Verify booking
-        const booking: any = await Booking.findById(bookingId);
-        if (!booking) return res.status(404).json({ success: false, error: "Invalid booking" });
-
-        // User linked
-        const user = await User.findOne({ email: booking.email });
-        if (!user) return res.status(404).json({ success: false, error: "User not found" });
-
-        const newReview = await Review.create({
-            userId: user._id,
-            bookingId,
-            propertyId: booking.room.id,
-            propertyName: booking.room.title,
-            propertyImage: booking.room.thumbnail,
-            rating,
-            review,
-        });
-
-        return res.json({ success: true, message: "Review added", data: newReview });
-
-    } catch (error) {
-        console.error("addReview error:", error);
-        res.status(500).json({ success: false, error: "Server error" });
+    if (!bookingId || !rating || !review) {
+      return res.status(400).json({ success: false, error: "Missing fields" });
     }
+
+    const booking: any = await Booking.findById(bookingId);
+    if (!booking) return res.status(404).json({ success: false, error: "Invalid booking" });
+
+    const user = await User.findOne({ email: booking.email });
+    if (!user) return res.status(404).json({ success: false, error: "User not found" });
+
+    const newReview = await Review.create({
+      userId: user._id,
+      email: booking.email,               // ✅ Fix added
+      bookingId,
+      propertyId: booking.room.id,
+      propertyName: booking.room.title,
+      propertyImage: booking.room.thumbnail,
+      rating,
+      review,
+    });
+
+    return res.json({ success: true, data: newReview });
+
+  } catch (error) {
+    console.error("addReview error:", error);
+    res.status(500).json({ success: false, error: "Server error" });
+  }
 };
+
 
 
 
 export const getUserReviews = async (req: Request, res: Response) => {
   try {
     const email = req.query.email?.toString().toLowerCase();
-    if (!email) return res.status(400).json({ success: false, error: "Email required" });
+    if (!email)
+      return res.status(400).json({ success: false, error: "Email required" });
 
-    const user: any = await User.findOne({ email });
-    if (!user) return res.json({ success: true, data: [] });
-
-    const reviews = await Review.find({ userId: user._id }).sort({ createdAt: -1 });
+    const reviews = await Review.find({ email }).sort({ createdAt: -1 }).lean();
 
     return res.json({ success: true, data: reviews });
-
   } catch (err) {
     console.error("getUserReviews error:", err);
     res.status(500).json({ success: false, error: "Server error" });
   }
 };
+
 
 
 

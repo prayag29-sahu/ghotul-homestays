@@ -11,6 +11,19 @@
     "createdAt": "2024-11-20T10:15:30.000Z",
     "updatedAt": "2024-11-20T10:15:30.000Z"
   },
+
+  {
+    "_id": "itZ0DC9NGmXG4EnFb5c4HdCoRtl2",
+    "userId": "itZ0DC9NGmXG4EnFb5c4HdCoRtl2",
+    "email": "sahuprayag145@gmail.com",
+    "bookingId": "672dd1afd4a60f0c202fa882",
+    "propertyId": "ROOM001",
+    "propertyName": "Luxury AC Room",
+    "propertyImage": "/images/rooms/ac1.jpg",
+    "rating": 5,
+    "review": "Amazing stay! Highly recommend.",
+    "createdAt": "2025-01-15T10:23:40.000Z"
+  },
   {
     "_id": "67b91efe12aa01b8c6f10222",
     "userId": "67b91e9d12aa01b8c6f10002",
