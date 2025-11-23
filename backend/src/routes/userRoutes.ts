@@ -258,7 +258,7 @@
 // src/routes/userRoutes.js
 import express from "express";
 import mongoose from "mongoose";
-import Booking from "../models/booking.js";
+import Booking from "../models/UserBooking.js";
 import User from "../models/User.js";
 import Room from "../models/UserRoom.js";
 import EmailVerification from "../models/UserVerify.js";
