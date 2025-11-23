@@ -76,7 +76,7 @@ function BookingCard({ b }: any) {
     return (
         <div className="flex gap-4 p-4 bg-white rounded shadow items-center border">
             <img
-                src={b.room?.image}
+                src={b.room?.thumbnail}
                 className="w-28 h-20 object-cover rounded"
                 alt="room"
             />
