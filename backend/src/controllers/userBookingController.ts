@@ -67,7 +67,7 @@
 
 
 import { Request, Response } from "express";
-import Booking from "../models/booking.js";
+import Booking from "../models/UserBooking.js";
 
 /* ============================
    UPCOMING BOOKINGS
