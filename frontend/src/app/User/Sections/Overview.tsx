@@ -72,12 +72,12 @@ export default function OverviewSection({ user }: { user: any }) {
         </div>
     </div>
 
-    <div className="p-4 bg-white rounded shadow border">
+    {/* <div className="p-4 bg-white rounded shadow border">
         <div className="text-sm text-gray-600">Reviews Submitted</div>
         <div className="text-2xl font-semibold text-gray-800">
             {data.totalReviews}
         </div>
-    </div>
+    </div> */}
 
 </div>
 
