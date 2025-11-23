@@ -146,27 +146,29 @@ export const getCompletedBookings = async (req: Request, res: Response) => {
             return res.status(400).json({ success: false, message: "email required" });
         }
 
-        const bookings = await Booking.find(
-            { email, status: "completed" }
-        ).sort({ checkOut: -1 }).lean();
+        let bookings = await Booking.find({
+            email,
+            status: "completed"
+        })
+            .sort({ checkOut: -1 })
+            .lean();
 
-        // ⭐ FORMAT IMAGES for frontend
-        const formatted = bookings.map((b: any) => ({
-            ...b,
-            room: {
-                ...b.room,
-                thumbnail: formatImage(b.room?.thumbnail),
-                image: formatImage(b.room?.image),
+        // 🔥 FIX: PREPEND domain instead of overwriting thumbnail
+        bookings = bookings.map(b => {
+            if (b.room?.thumbnail && !b.room.thumbnail.startsWith("http")) {
+                b.room.thumbnail = `${process.env.BASE_URL}/${b.room.thumbnail}`;
             }
-        }));
+            return b;
+        });
 
-        return res.json({ success: true, data: formatted });
+        return res.json({ success: true, data: bookings });
 
     } catch (e) {
         console.error("getCompletedBookings error:", e);
         return res.status(500).json({ success: false, message: "Server error" });
     }
 };
+
 
 /* ============================
    CANCELLED BOOKINGS

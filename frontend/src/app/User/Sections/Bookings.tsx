@@ -74,13 +74,19 @@ import React, { useEffect, useState } from "react";
 // -------------------------------
 function BookingCard({ b }: any) {
     console.log("Thumbnail coming →", b.room?.thumbnail);
+    
     return (
         <div className="flex gap-4 p-4 bg-white rounded shadow items-center border">
             <img
-                src={b.room?.thumbnail} 
+                src={
+                    b.room?.thumbnail
+                        ? `${process.env.NEXT_PUBLIC_API_URL}/${b.room.thumbnail}`
+                        : "/default-room.jpg"
+                }
                 className="w-28 h-20 object-cover rounded"
                 alt="room"
             />
+
             <div className="flex-1">
                 <div className="font-semibold text-gray-800">
                     {b.room?.title || "Room"}
@@ -97,13 +103,12 @@ function BookingCard({ b }: any) {
 
             <div>
                 <div
-                    className={`px-3 py-1 rounded text-sm font-medium ${
-                        b.status === "cancelled"
+                    className={`px-3 py-1 rounded text-sm font-medium ${b.status === "cancelled"
                             ? "bg-red-100 text-red-600"
                             : b.status === "completed"
-                            ? "bg-green-100 text-green-700"
-                            : "bg-blue-100 text-blue-700"
-                    }`}
+                                ? "bg-green-100 text-green-700"
+                                : "bg-blue-100 text-blue-700"
+                        }`}
                 >
                     {b.status || "upcoming"}
                 </div>
@@ -144,33 +149,30 @@ export default function BookingsSection({ user }: { user: any }) {
             <div className="flex gap-2 mb-4">
                 <button
                     onClick={() => setTab("upcoming")}
-                    className={`px-3 py-1 rounded border ${
-                        tab === "upcoming"
+                    className={`px-3 py-1 rounded border ${tab === "upcoming"
                             ? "bg-blue-600 text-white border-blue-600"
                             : "bg-white text-gray-700"
-                    }`}
+                        }`}
                 >
                     Upcoming
                 </button>
 
                 <button
                     onClick={() => setTab("completed")}
-                    className={`px-3 py-1 rounded border ${
-                        tab === "completed"
+                    className={`px-3 py-1 rounded border ${tab === "completed"
                             ? "bg-blue-600 text-white border-blue-600"
                             : "bg-white text-gray-700"
-                    }`}
+                        }`}
                 >
                     Completed
                 </button>
 
                 <button
                     onClick={() => setTab("cancelled")}
-                    className={`px-3 py-1 rounded border ${
-                        tab === "cancelled"
+                    className={`px-3 py-1 rounded border ${tab === "cancelled"
                             ? "bg-blue-600 text-white border-blue-600"
                             : "bg-white text-gray-700"
-                    }`}
+                        }`}
                 >
                     Cancelled
                 </button>
