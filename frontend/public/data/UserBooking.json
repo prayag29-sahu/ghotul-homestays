@@ -10,7 +10,7 @@
     "title": "Deluxe Room",
     "price": 1200,
     "totalPrice": 1450,
-    "thumbnail": "Images/RoomDetails/PrivateRoom1/1.png"
+    "images": "Images/RoomDetails/PrivateRoom1/1.png"
   },
 
   "checkIn": "2025-11-16",
