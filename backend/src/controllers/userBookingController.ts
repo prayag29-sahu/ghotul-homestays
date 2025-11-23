@@ -102,6 +102,42 @@ export const getUpcomingBookings = async (req: Request, res: Response) => {
 /* ============================
    COMPLETED BOOKINGS
    ============================ */
+// export const getCompletedBookings = async (req: Request, res: Response) => {
+//     try {
+//         const email = (req.query.email as string)?.toLowerCase();
+
+//         if (!email) {
+//             return res.status(400).json({ success: false, message: "email required" });
+//         }
+
+//         const bookings = await Booking.find({
+//             email,
+//             status: "completed"
+//         })
+//             .sort({ checkOut: -1 })
+//             .lean();
+
+//         return res.json({ success: true, data: bookings });
+
+//     } catch (e) {
+//         console.error("getCompletedBookings error:", e);
+//         return res.status(500).json({ success: false, message: "Server error" });
+//     }
+// };
+
+/** Convert thumbnail to full public URL */
+function formatImage(thumbnail: string) {
+    if (!thumbnail) return null;
+
+    // If already full URL (https:// OR http://), return as is
+    if (thumbnail.startsWith("http://") || thumbnail.startsWith("https://")) {
+        return thumbnail;
+    }
+
+    // Otherwise convert relative path → full public path
+    return `${process.env.NEXT_PUBLIC_BASE_URL}/${thumbnail}`;
+}
+
 export const getCompletedBookings = async (req: Request, res: Response) => {
     try {
         const email = (req.query.email as string)?.toLowerCase();
@@ -110,21 +146,27 @@ export const getCompletedBookings = async (req: Request, res: Response) => {
             return res.status(400).json({ success: false, message: "email required" });
         }
 
-        const bookings = await Booking.find({
-            email,
-            status: "completed"
-        })
-            .sort({ checkOut: -1 })
-            .lean();
+        const bookings = await Booking.find(
+            { email, status: "completed" }
+        ).sort({ checkOut: -1 }).lean();
 
-        return res.json({ success: true, data: bookings });
+        // ⭐ FORMAT IMAGES for frontend
+        const formatted = bookings.map((b: any) => ({
+            ...b,
+            room: {
+                ...b.room,
+                thumbnail: formatImage(b.room?.thumbnail),
+                image: formatImage(b.room?.image),
+            }
+        }));
+
+        return res.json({ success: true, data: formatted });
 
     } catch (e) {
         console.error("getCompletedBookings error:", e);
         return res.status(500).json({ success: false, message: "Server error" });
     }
 };
-
 
 /* ============================
    CANCELLED BOOKINGS
