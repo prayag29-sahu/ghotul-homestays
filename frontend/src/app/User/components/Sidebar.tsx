@@ -18,7 +18,7 @@ export default function Sidebar({
         { id: "payments", label: "Payments" },
         { id: "reviews", label: "Reviews" },
         { id: "profile", label: "Profile" },
-        { id: "notifications", label: "Notifications" },
+        // { id: "notifications", label: "Notifications" },
         { id: "settings", label: "Settings" },
     ];
 

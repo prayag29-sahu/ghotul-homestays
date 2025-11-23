@@ -1,37 +1,62 @@
 [
   {
-    "name": "Prayag Sahu",
+    "_id": "itZ0DC9NGmXG4EnFb5c4HdCoRtl2",
+    "userId": "itZ0DC9NGmXG4EnFb5c4HdCoRtl2",
+    "bookingId": "67b8fa2c78b59af83b311111",
+    "propertyId": "DELUXE101",
+    "propertyName": "Deluxe King Room",
+    "propertyImage": "https://example.com/images/deluxe-room.jpg",
     "rating": 5,
-    "text": "Amazing stay! Rooms were clean and the staff was very friendly.",
-    "date": "2025-01-10",
-    "image": "https://i.imgur.com/1.jpg"
+    "review": "Amazing stay! The room was clean, spacious and luxurious. Staff was very friendly.",
+    "createdAt": "2024-11-20T10:15:30.000Z",
+    "updatedAt": "2024-11-20T10:15:30.000Z"
   },
   {
-    "name": "Riya Gupta",
+    "_id": "67b91efe12aa01b8c6f10222",
+    "userId": "67b91e9d12aa01b8c6f10002",
+    "bookingId": "67b8fa2c78b59af83b322222",
+    "propertyId": "COTTAGE202",
+    "propertyName": "Premium Cottage Stay",
+    "propertyImage": "https://example.com/images/cottage.jpg",
     "rating": 4,
-    "text": "Good experience overall, but room service can be faster.",
-    "date": "2025-01-15",
-    "image": "https://i.imgur.com/2.jpg"
+    "review": "Great ambience! Perfect for couples. Only issue was slow Wi-Fi.",
+    "createdAt": "2024-11-18T16:42:00.000Z",
+    "updatedAt": "2024-11-18T16:42:00.000Z"
   },
   {
-    "name": "Kunal Verma",
+    "_id": "67b91efe12aa01b8c6f10333",
+    "userId": "67b91e9d12aa01b8c6f10003",
+    "bookingId": "67b8fa2c78b59af83b333333",
+    "propertyId": "SUITE303",
+    "propertyName": "Royal Suite",
+    "propertyImage": "https://example.com/images/suite.jpg",
     "rating": 5,
-    "text": "Loved the ambience and comfort. Definitely visiting again!",
-    "date": "2025-02-01",
-    "image": "https://i.imgur.com/3.jpg"
+    "review": "One of the best suites I’ve stayed in. Excellent service and stunning view!",
+    "createdAt": "2024-11-15T08:22:10.000Z",
+    "updatedAt": "2024-11-15T08:22:10.000Z"
   },
   {
-    "name": "Sneha Singh",
+    "_id": "67b91efe12aa01b8c6f10444",
+    "userId": "67b91e9d12aa01b8c6f10004",
+    "bookingId": "67b8fa2c78b59af83b344444",
+    "propertyId": "STANDARD404",
+    "propertyName": "Standard Room",
+    "propertyImage": "https://example.com/images/standard-room.jpg",
     "rating": 3,
-    "text": "Average stay. Location is good but cleanliness needs improvement.",
-    "date": "2025-02-05",
-    "image": "https://i.imgur.com/4.jpg"
+    "review": "Decent experience. Room was okay but could be cleaner.",
+    "createdAt": "2024-11-10T14:10:45.000Z",
+    "updatedAt": "2024-11-10T14:10:45.000Z"
   },
   {
-    "name": "Rohit Meena",
+    "_id": "67b91efe12aa01b8c6f10555",
+    "userId": "67b91e9d12aa01b8c6f10005",
+    "bookingId": "67b8fa2c78b59af83b355555",
+    "propertyId": "FAMILY505",
+    "propertyName": "Family Room",
+    "propertyImage": "https://example.com/images/family-room.jpg",
     "rating": 4,
-    "text": "Nice rooms and great service. Worth the price!",
-    "date": "2025-02-07",
-    "image": "https://i.imgur.com/5.jpg"
+    "review": "Good stay with family. Spacious room and delicious breakfast.",
+    "createdAt": "2024-11-05T11:55:00.000Z",
+    "updatedAt": "2024-11-05T11:55:00.000Z"
   }
 ]
