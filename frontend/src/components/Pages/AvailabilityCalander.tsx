@@ -486,9 +486,20 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
     useEffect(() => {
         const fetchData = async () => {
             try {
+                // const roomsRes = await axios.get(`${API_URL}/api/rooms`);
+                // const rooms = roomsRes.data;
+                // setRoomsData(rooms);
                 const roomsRes = await axios.get(`${API_URL}/api/rooms`);
-                const rooms = roomsRes.data;
+
+                let rooms = roomsRes.data?.data || roomsRes.data || [];
+
+                if (!Array.isArray(rooms)) {
+                    console.warn("⚠️ rooms is not an array, resetting to []", rooms);
+                    rooms = [];
+                }
+
                 setRoomsData(rooms);
+
                 if (!dates.length) return;
                 const start = dates[0];
                 const end = dates[dates.length - 1];

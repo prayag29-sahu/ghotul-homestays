@@ -91,7 +91,7 @@ export default function Navbar({ user }: NavbarProps) {
                     {/* Left: Logo */}
                     <Link
                         href="/"
-                        className="text-3xl font-extrabold tracking-wide flex items-center text-[#8B3B0F] drop-shadow-[0_0_2px_rgba(255,255,255,0.8)]"
+                        className="text-4xl font-extrabold tracking-wide flex items-center text-[#8B3B0F] drop-shadow-[0_0_2px_rgba(255,255,255,0.8)]"
                     >
                         <span className="leading-none mr-0 text-[#8B3B0F]">G</span>
                         <div className="relative w-[40px] h-[50px] flex items-start contrast-125">
@@ -266,12 +266,12 @@ export default function Navbar({ user }: NavbarProps) {
 
                             </div>
                         ) : (
-                            <button aria-label="Login" onClick={() => setShowLogin(true)} className={`relative cursor-pointer flex items-center text-lg gap-1 text-white hover:text-[#8B3B0F] ${scrolled ? "text-lg brown-text" : "text-lg text-white group-hover:text-[#A34717]"}`}>
+                            <button aria-label="Login" onClick={() => setShowLogin(true)} className={`relative cursor-pointer flex items-center text-2xl gap-1 text-white hover:text-[#8B3B0F] ${scrolled ? "text-2xl brown-text" : "text-xl text-white group-hover:text-[#A34717]"}`}>
                                 Login / Join
                             </button>
                         )}
 
-                        <button aria-label="Book a stay" onClick={() => setShowDatepicker(true)} className="rounded-lg brown-bg px-6 py-2 font-dm text-lg font-bold brown-text shadow-md transition-transform duration-200 ease-in-out hover:scale-[1.05] hover:bg-[#8B3B0F]/90 hover:text-white">
+                        <button aria-label="Book a stay" onClick={() => setShowDatepicker(true)} className="rounded-lg brown-bg px-6 py-2 font-dm text-2xl font-bold brown-text shadow-md transition-transform duration-200 ease-in-out hover:scale-[1.05] hover:bg-[#8B3B0F]/90 hover:text-white">
                             Book a Stay
                         </button>
                     </div>

@@ -296,14 +296,14 @@ import Image from "next/image";
 import { MagnifyingGlassIcon, XMarkIcon } from "@heroicons/react/24/solid";
 
 const slides = [
-    "/Images/slide/1.png",
-    "/Images/slide/2.png",
-    "/Images/slide/3.png",
-    "/Images/slide/4.png",
-    "/Images/slide/5.png",
-    "/Images/slide/6.png",
-    "/Images/slide/7.png",
-    "/Images/slide/3.png",
+    "/Images/slide/01.jpg",
+    "/Images/slide/02.jpg",
+    "/Images/slide/03.jpg",
+    "/Images/slide/04.jpg",
+    "/Images/slide/05.jpg",
+    "/Images/slide/06.jpg",
+    "/Images/slide/07.jpg",
+    // "/Images/slide/01.jpg",
 ];
 
 const Page1 = () => {
@@ -342,6 +342,24 @@ const Page1 = () => {
     return (
         <div className="w-full min-h-screen relative overflow-hidden">
             {/* Slideshow */}
+            {/* {slides.map((slide, index) => (
+                <div
+                    key={index}
+                    className={`absolute inset-0 w-full h-full transition-opacity duration-[1200ms] ease-in-out ${index === currentSlide ? "opacity-100" : "opacity-0"
+                        }`}
+                >
+                    <Image
+                        src={slide}
+                        alt={`Background ${index + 1}`}
+                        fill
+                        priority={index === 0}
+                        quality={85}
+                        className="object-cover filter brightness-110 saturate-125 contrast-110"
+                        sizes="100vw"
+                    />
+                    <div className="absolute inset-0 bg-black/5" />
+                </div>
+            ))} */}
             {slides.map((slide, index) => (
                 <div
                     key={index}
@@ -354,15 +372,18 @@ const Page1 = () => {
                         fill
                         priority={index === 0}
                         quality={85}
-                        className="object-cover filter brightness-90 saturate-125 contrast-110"
+                        className="object-cover filter brightness-110 saturate-125 contrast-110"
                         sizes="100vw"
                     />
-                    <div className="absolute inset-0 bg-black/10" />
+
+                    {/* 🔥 Top Gradient Overlay for Navbar Visibility */}
+                    <div className="absolute top-0 left-0 w-full h-[35%] bg-gradient-to-b from-black/80 to-transparent" />
+
                 </div>
             ))}
 
             {/* Dark overlay */}
-            <div className="absolute inset-0 bg-black/20"></div>
+            <div className="absolute inset-0 bg-black/5"></div>
 
             {/* Floating Circle Search Button */}
             {!searchOpen && (
