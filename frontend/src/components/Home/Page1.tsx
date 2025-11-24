@@ -296,13 +296,13 @@ import Image from "next/image";
 import { MagnifyingGlassIcon, XMarkIcon } from "@heroicons/react/24/solid";
 
 const slides = [
-    "/Images/slide/01.jpg",
-    "/Images/slide/02.jpg",
-    "/Images/slide/03.jpg",
-    "/Images/slide/04.jpg",
-    "/Images/slide/05.jpg",
-    "/Images/slide/06.jpg",
-    "/Images/slide/07.jpg",
+    "/Images/slide/011.jpg",
+    "/Images/slide/021.jpg",
+    "/Images/slide/031.jpg",
+    "/Images/slide/041.jpg",
+    "/Images/slide/051.jpg",
+    "/Images/slide/061.jpg",
+    "/Images/slide/071.jpg",
     // "/Images/slide/01.jpg",
 ];
 
