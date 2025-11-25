@@ -499,8 +499,6 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
                 }
 
                 setRoomsData(rooms);
-                
-
                 if (!dates.length) return;
                 const start = dates[0];
                 const end = dates[dates.length - 1];
