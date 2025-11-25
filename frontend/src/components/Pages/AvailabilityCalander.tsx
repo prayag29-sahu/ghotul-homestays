@@ -857,8 +857,7 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
             </div>
 
             {/* ---------------------------
-          Bottom datepicker / booking form (single-row responsive)
-         --------------------------- */}
+          Bottom datepicker / booking form (single-row responsive)*/}
             <div className="mt-6 bg-white rounded-xl shadow-md p-4">
                 <h3 className="font-semibold mb-3 brown-text">Quick Book / Search</h3>
 
