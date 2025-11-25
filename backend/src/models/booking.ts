@@ -40,7 +40,8 @@
 
 
 // try 
-// src/models/Booking.js
+// src/models/Booking.js\
+
 import mongoose from "mongoose";
 
 const bookingSchema = new mongoose.Schema(
