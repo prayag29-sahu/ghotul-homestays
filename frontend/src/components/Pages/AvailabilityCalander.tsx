@@ -446,8 +446,6 @@ function iterateDates(startISO: string, endISO: string) {
 
     return dates;
 }
-
-
 const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingComplete, user }) => {
     const router = useRouter();
     const [roomsData, setRoomsData] = useState<Room[]>([]);
