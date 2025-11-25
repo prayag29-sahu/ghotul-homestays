@@ -1046,8 +1046,6 @@ export default AvailabilityCalendar;
 
 
 
-
-
 // /* eslint-disable prefer-const */
 // /* eslint-disable @typescript-eslint/no-explicit-any */
 
