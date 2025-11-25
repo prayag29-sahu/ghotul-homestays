@@ -1021,7 +1021,6 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
                                 Close
                             </button>
                         </div>
-
                         <button className="absolute top-3 right-3 text-gray-500" onClick={() => setShowAlreadyBookedModal(false)}>✕</button>
                     </div>
                 </div>
