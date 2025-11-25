@@ -1014,7 +1014,6 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
 
                             <button
                                 onClick={() => {
-                                    // go to room page to view details
                                     setShowAlreadyBookedModal(false);
                                 }}
                                 className="px-4 py-2 rounded-full brown-bg text-white"
