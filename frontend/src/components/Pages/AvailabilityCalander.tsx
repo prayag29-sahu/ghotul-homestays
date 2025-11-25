@@ -614,7 +614,6 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({ onBookingCo
             setShowAlreadyBookedModal(true);
             return;
         }
-
         // available -> navigate to room detail page (or booking/checkout as per your flow)
         const params = new URLSearchParams({
             checkIn: formCheckIn,
