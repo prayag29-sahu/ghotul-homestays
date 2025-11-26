@@ -152,11 +152,40 @@ app.use("/uploads", express.static("uploads"));
 // =====================================
 // ⭐ RAZORPAY: CREATE ORDER (NEW ROUTE)
 // =====================================
+// app.post("/api/payment/create-order", async (req, res) => {
+//     try {
+//         // @ts-ignore
+//         const RazorpayModule = await import("razorpay");
+//         const Razorpay = RazorpayModule.default;
+
+//         const razorpay = new Razorpay({
+//             key_id: process.env.RAZORPAY_KEY_ID,
+//             key_secret: process.env.RAZORPAY_SECRET,
+//         });
+
+//         const { amount, currency, receipt } = req.body;
+
+//         const order = await razorpay.orders.create({
+//             amount,
+//             currency,
+//             receipt,
+//         });
+
+//         res.json(order);
+//     } catch (error) {
+//         console.log("❌ ORDER ERROR:", error);
+//         res.status(500).json({ success: false });
+//     }
+// });
+
 app.post("/api/payment/create-order", async (req, res) => {
     try {
-        // @ts-ignore
-        const RazorpayModule = await import("razorpay");
-        const Razorpay = RazorpayModule.default;
+        const Razorpay = (await import("razorpay")).default;
+
+        if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_SECRET) {
+            console.log("❌ Razorpay ENV Missing");
+            return res.status(500).json({ error: "Razorpay ENV Missing" });
+        }
 
         const razorpay = new Razorpay({
             key_id: process.env.RAZORPAY_KEY_ID,
@@ -165,19 +194,24 @@ app.post("/api/payment/create-order", async (req, res) => {
 
         const { amount, currency, receipt } = req.body;
 
-        const order = await razorpay.orders.create({
-            amount,
-            currency,
-            receipt,
-        });
+        if (!amount) {
+            return res.status(400).json({ error: "Amount missing" });
+        }
 
-        res.json(order);
+        const options = {
+            amount: Number(amount) * 100, // IMPORTANT
+            currency: currency || "INR",
+            receipt: receipt || `rcpt_${Date.now()}`,
+        };
+
+        const order = await razorpay.orders.create(options);
+
+        res.json({ success: true, order });
     } catch (error) {
         console.log("❌ ORDER ERROR:", error);
-        res.status(500).json({ success: false });
+        res.status(500).json({ success: false, error:"Order Error" });
     }
 });
-
 
 
 // ===============================================
