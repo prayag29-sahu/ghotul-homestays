@@ -388,7 +388,7 @@ export default function Navbar({ user }: NavbarProps) {
 
                         {/* FULLSCREEN LOGIN — no small container */}
                         <div className="w-full h-full relative">
-                            <button
+                            {/* <button
                                 aria-label="back"
                                 onClick={() => setShowLogin(false)}
                                 className="absolute top-4 right-4 flex items-center gap-2 text-[#7b4b2a] font-semibold 
@@ -396,7 +396,16 @@ export default function Navbar({ user }: NavbarProps) {
                shadow-sm hover:bg-[#f4ece5] transition-all z-50"
                             >
                                 Go Back →
-                            </button>
+                            </button> */}
+<button
+    aria-label="back"
+    onClick={() => setShowLogin(false)}
+    className="absolute top-4 left-4 flex items-center gap-2 text-[#7b4b2a] font-semibold 
+    bg-white/80 backdrop-blur-sm border border-[#d7c3ad] px-4 py-2 rounded-full 
+    shadow-sm hover:bg-[#f4ece5] transition-all z-50"
+>
+    <span className="text-xl">←</span> Go Back
+</button>
 
 
 
