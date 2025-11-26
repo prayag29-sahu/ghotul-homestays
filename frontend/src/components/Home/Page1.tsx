@@ -342,7 +342,7 @@ const Page1 = () => {
     return (
         <div className="w-full min-h-screen relative overflow-hidden">
             {/* Slideshow */}
-            {/* {slides.map((slide, index) => (
+            {slides.map((slide, index) => (
                 <div
                     key={index}
                     className={`absolute inset-0 w-full h-full transition-opacity duration-[1200ms] ease-in-out ${index === currentSlide ? "opacity-100" : "opacity-0"
@@ -354,13 +354,14 @@ const Page1 = () => {
                         fill
                         priority={index === 0}
                         quality={85}
-                        className="object-cover filter brightness-110 saturate-125 contrast-110"
+                        className="object-cover filter brightness-100 saturate-125 contrast-110"
                         sizes="100vw"
                     />
                     <div className="absolute inset-0 bg-black/5" />
+                    <div className="absolute top-0 left-0 w-full h-[30%] bg-gradient-to-b from-black/80 to-transparent" />
                 </div>
-            ))} */}
-            {slides.map((slide, index) => (
+            ))}
+            {/* {slides.map((slide, index) => (
                 <div
                     key={index}
                     className={`absolute inset-0 w-full h-full transition-opacity duration-[1200ms] ease-in-out ${index === currentSlide ? "opacity-100" : "opacity-0"
@@ -377,10 +378,10 @@ const Page1 = () => {
                     />
 
                     {/* 🔥 Top Gradient Overlay for Navbar Visibility */}
-                    <div className="absolute top-0 left-0 w-full h-[35%] bg-gradient-to-b from-black/80 to-transparent" />
+                    {/* <div className="absolute top-0 left-0 w-full h-[35%] bg-gradient-to-b from-black/80 to-transparent" />
 
                 </div>
-            ))}
+            ))}  */}
 
             {/* Dark overlay */}
             <div className="absolute inset-0 bg-black/5"></div>
