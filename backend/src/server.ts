@@ -152,31 +152,31 @@ app.use("/uploads", express.static("uploads"));
 // =====================================
 // ⭐ RAZORPAY: CREATE ORDER (NEW ROUTE)
 // =====================================
-// app.post("/api/payment/create-order", async (req, res) => {
-//     try {
-//         // @ts-ignore
-//         const RazorpayModule = await import("razorpay");
-//         const Razorpay = RazorpayModule.default;
+app.post("/api/payment/create-order", async (req, res) => {
+    try {
+        // @ts-ignore
+        const RazorpayModule = await import("razorpay");
+        const Razorpay = RazorpayModule.default;
 
-//         const razorpay = new Razorpay({
-//             key_id: process.env.RAZORPAY_KEY_ID,
-//             key_secret: process.env.RAZORPAY_SECRET,
-//         });
+        const razorpay = new Razorpay({
+            key_id: process.env.RAZORPAY_KEY_ID,
+            key_secret: process.env.RAZORPAY_SECRET,
+        });
 
-//         const { amount, currency, receipt } = req.body;
+        const { amount, currency, receipt } = req.body;
 
-//         const order = await razorpay.orders.create({
-//             amount,
-//             currency,
-//             receipt,
-//         });
+        const order = await razorpay.orders.create({
+            amount,
+            currency,
+            receipt,
+        });
 
-//         res.json(order);
-//     } catch (error) {
-//         console.log("❌ ORDER ERROR:", error);
-//         res.status(500).json({ success: false });
-//     }
-// });
+        res.json(order);
+    } catch (error) {
+        console.log("❌ ORDER ERROR:", error);
+        res.status(500).json({ success: false });
+    }
+});
 
 // app.post("/api/payment/create-order", async (req, res) => {
 //     try {
@@ -213,40 +213,40 @@ app.use("/uploads", express.static("uploads"));
 //     }
 // });
 
-app.post("/api/payment/create-order", async (req, res) => {
-    try {
-        console.log("📥 Incoming Request Body:", req.body);
-        console.log("🔑 Env Keys:", process.env.RAZORPAY_KEY_ID, process.env.RAZORPAY_SECRET);
+// app.post("/api/payment/create-order", async (req, res) => {
+//     try {
+//         console.log("📥 Incoming Request Body:", req.body);
+//         console.log("🔑 Env Keys:", process.env.RAZORPAY_KEY_ID, process.env.RAZORPAY_SECRET);
 
-        const Razorpay = (await import("razorpay")).default;
+//         const Razorpay = (await import("razorpay")).default;
 
-        const razorpay = new Razorpay({
-            key_id: process.env.RAZORPAY_KEY_ID,
-            key_secret: process.env.RAZORPAY_SECRET,
-        });
+//         const razorpay = new Razorpay({
+//             key_id: process.env.RAZORPAY_KEY_ID,
+//             key_secret: process.env.RAZORPAY_SECRET,
+//         });
 
-        const { amount, currency, receipt } = req.body;
+//         const { amount, currency, receipt } = req.body;
 
-        console.log("💰 Creating order with:", {
-            amount: Number(amount) * 100,
-            currency,
-            receipt,
-        });
+//         console.log("💰 Creating order with:", {
+//             amount: Number(amount) * 100,
+//             currency,
+//             receipt,
+//         });
 
-        const order = await razorpay.orders.create({
-            amount: Number(amount) * 100,
-            currency,
-            receipt,
-        });
+//         const order = await razorpay.orders.create({
+//             amount: Number(amount) * 100,
+//             currency,
+//             receipt,
+//         });
 
-        console.log("✅ ORDER CREATED:", order);
+//         console.log("✅ ORDER CREATED:", order);
 
-        res.json({ success: true, order });
-    } catch (error) {
-        console.log("❌ ORDER ERROR:", error);
-        res.status(500).json({ success: false, error: "Order Error" });
-    }
-});
+//         res.json({ success: true, order });
+//     } catch (error) {
+//         console.log("❌ ORDER ERROR:", error);
+//         res.status(500).json({ success: false, error: "Order Error" });
+//     }
+// });
 
 
 // ===============================================
