@@ -1,1 +1,0 @@
-# ghotul-homestays
